@@ -1,0 +1,210 @@
+/* internErasmus: styles for the country and field pages under /internships/.
+   bot/scripts/build_pages.py copies this file to internships/pages.css; edit it here.
+   Colours come from the CSS variables in /style.css, so dark and light mode match the main site. */
+
+.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.page-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.page-nav a:hover,
+.page-nav a:focus-visible {
+    color: var(--text-main);
+}
+
+.container.page {
+    display: block;
+    max-width: 980px;
+}
+
+.breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.breadcrumbs li + li::before {
+    content: "\203A";
+    margin-right: 0.4rem;
+}
+
+.breadcrumbs a {
+    color: var(--text-muted);
+}
+
+.page h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.page h2 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin: 2.5rem 0 1rem;
+}
+
+.lead {
+    max-width: 760px;
+    font-size: 1.05rem;
+    color: var(--text-company);
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.page-actions p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.button {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    background-color: var(--text-main);
+    color: var(--surface-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+    background-color: var(--text-company);
+}
+
+.chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chips a,
+.chips span.chip {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.chips a:hover,
+.chips a:focus-visible {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+.chips span.chip {
+    color: var(--text-muted);
+}
+
+.chips .count {
+    margin-left: 0.25rem;
+    color: var(--text-muted);
+}
+
+.page-note {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.company-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.company {
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+}
+
+.company h3 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.company-meta {
+    margin: 0.2rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.company p {
+    font-size: 0.95rem;
+}
+
+.company .company-req {
+    margin-top: 0.4rem;
+    color: var(--text-company);
+}
+
+.company-req strong {
+    font-weight: 600;
+}
+
+.company .company-link {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.company-link a {
+    color: var(--accent-text);
+    overflow-wrap: anywhere;
+}
+
+.page-foot {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.page-foot p + p {
+    margin-top: 0.5rem;
+}
+
+.page-foot a {
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .page-nav {
+        gap: 0.4rem 1.2rem;
+    }
+
+    .page h1 {
+        font-size: 1.6rem;
+    }
+
+    .company {
+        padding: 1rem;
+    }
+}

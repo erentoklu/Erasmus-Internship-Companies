@@ -13,5 +13,11 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
 - index.html loads chart.js from jsDelivr at a pinned version with an SRI `integrity` hash; when
   updating, change the version and the hash together.
 - The site files (index.html, script.js, style.css) use CRLF line endings; keep them.
+- `bot/scripts/build_pages.py` (settings `bot/pages.yaml`) writes the static SEO pages in `internships/`,
+  `sitemap.xml`, `robots.txt` and the links between the `internerasmus-pages` markers in index.html from
+  the live sheet. `.github/workflows/internerasmus-pages.yml` runs it after each bot run and commits the
+  result. Never edit those generated files by hand; change the script or the settings.
+- Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
+  monthly credits, so avoid needless pushes to main. Bot bookkeeping commits use `[skip netlify]`.
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
 - The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.

@@ -1,0 +1,269 @@
+# Ülke ve alan sayfaları (Google'ın okuyabildiği sade HTML sayfalar) için ayarlar.
+# Sayfaları bot/scripts/build_pages.py üretir; her pazartesi bot çalıştıktan sonra kendiliğinden
+# yenilenir. Bu dosyada yaptığın değişiklik bir sonraki üretimde geçerli olur. Hemen görmek
+# istersen: GitHub → Actions → "internErasmus pages" → Run workflow.
+
+# Sitenin adresi (sonunda / olmadan). Sitemap ve sayfaların "canonical" adresi buradan çıkar.
+site_url: https://internerasmus.com
+
+# Sayfaların duracağı klasör: internerasmus.com/internships/germany/software/ gibi.
+output_dir: internships
+
+# Bir sayfanın açılması için en az kaç şirket gerekir. Daha az şirketi olan ülke ya da alan
+# için sayfa üretilmez (Google çok kısa sayfaları sevmez), genel listede yalnızca sayısı görünür.
+min_companies_per_page: 5
+
+# Cümle içinde başına "the" alan ülkeler ("in the Netherlands").
+countries_with_the:
+  - Netherlands
+  - United Kingdom
+
+# bot/taxonomy.yaml'daki ülke yazımlarına ek olarak tanınan yazımlar (konum sütununda geçerse).
+country_aliases:
+  UK: United Kingdom
+  U.K.: United Kingdom
+  England: United Kingdom
+  Scotland: United Kingdom
+  Wales: United Kingdom
+  Great Britain: United Kingdom
+  Schweiz: Switzerland
+  Suisse: Switzerland
+  Svizzera: Switzerland
+
+# Konum sütununda şehir olmayan kelimeler.
+not_cities:
+  - International
+  - Europe
+  - Worldwide
+  - Global
+  - Remote
+  - Online
+  - EU
+
+# Ana alanlar. Bir şirket birden fazla alanda olabilir.
+#   slug:       adresteki ad (internships/germany/<slug>/), değiştirirsen eski adres kaybolur
+#   name:       listelerde görünen ad
+#   title:      sayfa başlığında görünen kısa ad ("Software Internships in Germany")
+#   phrase:     cümle içinde görünen ad ("152 software and IT companies")
+#   categories: "category" sütununda geçerse şirket bu alana girer (kelime olarak aranır,
+#               büyük/küçük harf fark etmez: ENGINEERING, "Mechanical Engineering"ı da yakalar;
+#               başına = koyarsan virgülle ayrılmış değerin tamamı aynı olmalı: =MANAGEMENT,
+#               "Energy Management"ı yakalamaz)
+#   tags:       "subcategory" ya da "subcategory2" sütununda geçerse şirket bu alana girer
+#   requires:   tags ile eşleşme ancak şirket kategorisiyle bu alanlardan birindeyse geçerli
+#   exclude:    aranmadan önce metinden çıkarılan ifadeler (yanlış eşleşmeleri önler)
+fields:
+  - slug: software
+    name: Software & IT
+    title: Software
+    phrase: software and IT
+    categories: [SOFTWARE, IT, COMPUTER SCIENCE, CYBERSECURITY, AI, COMPUTER VISION, GAMING, FINTECH]
+    tags: [SOFTWARE, IT, INFORMATION TECHNOLOGY, WEB DEVELOPMENT, MOBILE DEVELOPMENT, MOBILE APPS,
+           CYBERSECURITY, CLOUD, CLOUD COMPUTING, DEVOPS, SAAS, ARTIFICIAL INTELLIGENCE,
+           MACHINE LEARNING, DATA ENGINEERING, COMPUTER SCIENCE, GAME DEVELOPMENT, OPEN SOURCE]
+
+  - slug: ai-data-science
+    name: AI & data science
+    title: AI & Data Science
+    phrase: AI and data science
+    categories: [AI, ARTIFICIAL INTELLIGENCE, MACHINE LEARNING, DATA SCIENCE, COMPUTER VISION]
+    tags: [AI, ARTIFICIAL INTELLIGENCE, MACHINE LEARNING, DEEP LEARNING, COMPUTER VISION,
+           DATA SCIENCE, DATA ANALYTICS, DATA & ANALYTICS, DATA ENGINEERING, BIG DATA,
+           BUSINESS INTELLIGENCE, NLP]
+
+  - slug: engineering
+    name: Engineering
+    title: Engineering
+    phrase: engineering
+    categories: [ENGINEERING, ELECTRONICS, ELECTROONICS, ELECTRICAL, HARDWARE, MANUFACTURING,
+                 TELECOM, TELECOMMUNICATIONS, SEMICONDUCTORS, MICROELECTRONICS, PHOTONICS, OPTICAL,
+                 IOT, AUTOMOTIVE, AEROSPACE, ROBOTICS, MECHATRONICS, AUTOMATION, SMART CITY]
+
+  - slug: electrical-engineering
+    name: Electrical & electronics engineering
+    title: Electrical Engineering
+    phrase: electrical and electronics engineering
+    categories: [ELECTRICAL, ELECTRONICS, ELECTROONICS, HARDWARE, SEMICONDUCTORS, MICROELECTRONICS,
+                 TELECOM, TELECOMMUNICATIONS, PHOTONICS, OPTICAL, IOT]
+    tags: [ELECTRICAL, ELECTRONICS, ELECTRONIC, HARDWARE, EMBEDDED, SEMICONDUCTOR, SEMICONDUCTORS,
+           MICROELECTRONICS, TELECOMMUNICATIONS, TELECOM, PHOTONICS, OPTICAL, OPTICS, LASER,
+           LASER TECHNOLOGY, LIGHTING, IOT, INTERNET OF THINGS, POWER ELECTRONICS, PCB, RF, 5G,
+           SENSORS, MEASUREMENT TECHNOLOGY]
+    requires: [engineering, software, research]
+
+  - slug: mechanical-engineering
+    name: Mechanical & automotive engineering
+    title: Mechanical Engineering
+    phrase: mechanical and automotive engineering
+    categories: [MECHANICAL, AUTOMOTIVE, AEROSPACE, MECHATRONICS, ROBOTICS]
+    tags: [MECHANICAL, MECHATRONICS, AUTOMOTIVE, AEROSPACE, ROBOTICS, HVAC, MACHINERY,
+           INDUSTRIAL MACHINERY, METAL FABRICATION, METALWORKING, PRECISION ENGINEERING,
+           MACHINE BUILDING]
+    requires: [engineering, research]
+
+  - slug: industrial-engineering
+    name: Industrial engineering & automation
+    title: Industrial Engineering
+    phrase: industrial engineering and automation
+    categories: [MANUFACTURING, INDUSTRIAL, AUTOMATION]
+    tags: [INDUSTRIAL, MANUFACTURING, AUTOMATION, INDUSTRY 4.0, PRODUCTION, PROCESS AUTOMATION,
+           PRECISION MANUFACTURING, LEAN]
+    requires: [engineering]
+    exclude: [INDUSTRIAL DESIGN, INDUSTRIAL SOFTWARE]
+
+  - slug: energy
+    name: Energy & sustainability
+    title: Energy
+    phrase: energy and sustainability
+    categories: [ENERGY, SUSTAINABILITY, CLEANTECH, RENEWABLE, ENVIRONMENTAL, SMART CITY]
+    tags: [ENERGY, RENEWABLE, SOLAR, PHOTOVOLTAICS, WIND, HYDROGEN, CLEANTECH, SUSTAINABILITY,
+           ENVIRONMENTAL, BATTERY, BATTERIES, E-MOBILITY, ELECTROMOBILITY, CLIMATE, CIRCULAR ECONOMY]
+
+  - slug: civil-engineering
+    name: Civil engineering & construction
+    title: Civil Engineering
+    phrase: civil engineering and construction
+    categories: [CIVIL, CONSTRUCTION]
+    tags: [CIVIL, CONSTRUCTION, STRUCTURAL ENGINEERING, GEOTECHNICAL, SURVEYING]
+
+  - slug: chemistry
+    name: Chemistry & materials
+    title: Chemistry
+    phrase: chemistry and materials
+    categories: [CHEMICAL, CHEMICALS, CHEMISTRY, MATERIALS, NANOTECHNOLOGY]
+    tags: [CHEMICAL, CHEMICALS, CHEMISTRY, MATERIALS, POLYMER, POLYMERS, PLASTICS, COATINGS,
+           NANOTECHNOLOGY]
+
+  - slug: business
+    name: Business & management
+    title: Business
+    phrase: business and management
+    categories: [BUSINESS, MANAGEMENT, STARTUP, INNOVATION, REAL ESTATE, CONSULTING,
+                 ENTREPRENEURSHIP, HUMAN RESOURCES]
+    tags: [=MANAGEMENT, PROJECT MANAGEMENT, INNOVATION MANAGEMENT, CONSULTING, STRATEGY,
+           BUSINESS DEVELOPMENT, ENTREPRENEURSHIP, HUMAN RESOURCES, HR, RECRUITMENT, OPERATIONS,
+           VENTURE CAPITAL, ADVISORY, TRADE]
+    exclude: [BRAND STRATEGY]
+
+  - slug: sales-marketing
+    name: Sales & marketing
+    title: Marketing & Sales
+    phrase: sales and marketing
+    categories: [MARKETING, ADVERTISING, SALES, COMMUNICATIONS, PUBLIC RELATIONS]
+    tags: [MARKETING, SALES, ADVERTISING, BRANDING, BRAND STRATEGY, PUBLIC RELATIONS, PR,
+           COMMUNICATIONS, SOCIAL MEDIA, SEO, E-COMMERCE, DIGITAL COMMERCE, MARKET RESEARCH]
+
+  - slug: finance
+    name: Finance & fintech
+    title: Finance
+    phrase: finance and fintech
+    categories: [FINANCE, FINTECH, BANKING, ACCOUNTING, INSURANCE, INVESTMENT]
+    tags: [FINANCE, FINANCIAL, FINTECH, BANKING, ACCOUNTING, INSURANCE, INVESTMENT,
+           VENTURE CAPITAL, PAYMENTS, AUDIT, TAX]
+
+  - slug: logistics
+    name: Logistics & supply chain
+    title: Logistics
+    phrase: logistics and supply chain
+    categories: [LOGISTICS, TRANSPORTATION, TRANSPORT, SUPPLY CHAIN, SHIPPING]
+    tags: [LOGISTICS, SUPPLY CHAIN, TRANSPORT, TRANSPORTATION, SHIPPING, FREIGHT, WAREHOUSING,
+           PROCUREMENT]
+
+  - slug: design
+    name: Design
+    title: Design
+    phrase: design
+    categories: [DESIGN]
+    tags: [UX, UI, USER EXPERIENCE, GRAPHIC DESIGN, SERVICE DESIGN, STRATEGIC DESIGN,
+           INDUSTRIAL DESIGN, PRODUCT DESIGN, INTERIOR DESIGN, BRAND DESIGN, DIGITAL DESIGN,
+           WEB DESIGN, FASHION DESIGN, EXHIBITION DESIGN, COMMUNICATION DESIGN,
+           VISUAL COMMUNICATION, CREATIVE AGENCY]
+
+  - slug: architecture
+    name: Architecture
+    title: Architecture
+    phrase: architecture
+    categories: [ARCHITECTURE]
+    tags: [ARCHITECTURE, URBAN PLANNING, URBAN DESIGN, LANDSCAPE ARCHITECTURE]
+    exclude: [SOFTWARE ARCHITECTURE, CLOUD ARCHITECTURE, SYSTEM ARCHITECTURE, SYSTEMS ARCHITECTURE]
+
+  - slug: art
+    name: Art, galleries & museums
+    title: Art & Gallery
+    phrase: art, gallery and museum
+    categories: [ART, ARTS, GALLERY, MUSEUM, CURATION, CULTURE]
+    tags: [ART, ARTS, CONTEMPORARY ART, GALLERY, MUSEUM, CURATION, CURATORIAL]
+
+  - slug: photography
+    name: Photography
+    title: Photography
+    phrase: photography
+    categories: [PHOTOGRAPHY]
+    tags: [PHOTOGRAPHY, PHOTO]
+
+  - slug: media
+    name: Media, film & publishing
+    title: Media & Publishing
+    phrase: media, film and publishing
+    categories: [MEDIA, CREATIVE, FILM, ANIMATION, PUBLISHING, PRINTING, PRINT, GAMING,
+                 BROADCASTING, JOURNALISM, EVENT TECHNOLOGY]
+    tags: [MEDIA, FILM PRODUCTION, FILMMAKING, VIDEO PRODUCTION, ANIMATION, POST-PRODUCTION,
+           PUBLISHING, BROADCASTING, JOURNALISM, MUSIC, GAME DEVELOPMENT, PRINT PRODUCTION,
+           EDITORIAL, EVENT TECHNOLOGY]
+    exclude: [SOCIAL MEDIA]
+
+  - slug: research
+    name: Research & science
+    title: Research
+    phrase: research and science
+    categories: [RESEARCH, SCIENCE, SCIENCES, NANOTECHNOLOGY, MATERIALS SCIENCE, MICROBIOLOGY,
+                 PHYSICS]
+    tags: [RESEARCH, SCIENTIFIC, SCIENCE, SCIENCES, LABORATORY, R&D, PHYSICS, QUANTUM, METROLOGY]
+    exclude: [MARKET RESEARCH, UX RESEARCH, COMPUTER SCIENCE, DATA SCIENCE]
+
+  - slug: biotech
+    name: Biotech & life sciences
+    title: Biotech
+    phrase: biotech and life sciences
+    categories: [BIOTECH, BIOTECHNOLOGY, LIFE SCIENCES, MICROBIOLOGY, PHARMA, PHARMACEUTICAL,
+                 PHARMACEUTICALS, BIOLOGY, GENETICS]
+    tags: [BIOTECH, BIOTECHNOLOGY, LIFE SCIENCES, MICROBIOLOGY, PHARMA, PHARMACEUTICAL,
+           PHARMACEUTICALS, BIOLOGY, GENETICS, BIOINFORMATICS, DRUG DISCOVERY]
+
+  - slug: healthcare
+    name: Healthcare & medtech
+    title: Healthcare & Medtech
+    phrase: healthcare and medical technology
+    categories: [HEALTHCARE, HEALTH, MEDICINE, MEDICAL, MEDTECH, BIOMEDICAL]
+    tags: [HEALTHCARE, HEALTH, HEALTHTECH, MEDTECH, MEDICAL, MEDICINE, BIOMEDICAL, CLINICAL,
+           DIAGNOSTICS, HOSPITAL, DENTAL]
+
+  - slug: education
+    name: Education
+    title: Education
+    phrase: education
+    categories: [EDUCATION, EDTECH, TRAINING]
+    tags: [EDUCATION, EDTECH, E-LEARNING, TEACHING, LANGUAGE SCHOOL]
+
+  - slug: law
+    name: Law
+    title: Law
+    phrase: law and legal
+    categories: [LAW, LEGAL]
+    tags: [LAW, LEGAL, INTELLECTUAL PROPERTY, PATENT, PATENTS]
+
+  - slug: nonprofit
+    name: NGOs, associations & public sector
+    title: NGO & Public Sector
+    phrase: NGO, association and public sector
+    categories: [NON-PROFIT, NONPROFIT, NGO, ORGANIZATION, ORGANISATION, ASSOCIATION, GOVERNMENT,
+                 PUBLIC SECTOR, FOUNDATION, CHARITY]
+    tags: [NON-PROFIT, NONPROFIT, NGO, ASSOCIATION, INDUSTRY ASSOCIATION, FOUNDATION, CHARITY,
+           GOVERNMENT, PUBLIC SECTOR]
+
+  - slug: tourism
+    name: Tourism & hospitality
+    title: Tourism
+    phrase: tourism and hospitality
+    categories: [TOURISM, HOSPITALITY, TRAVEL, HOTEL, HOTELS]
+    tags: [TOURISM, HOSPITALITY, TRAVEL, HOTEL, HOTELS, RESTAURANT, CATERING]

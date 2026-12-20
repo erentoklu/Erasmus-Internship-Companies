@@ -74,6 +74,51 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
   istemezsen Apps Script'te `ieBot_publishApprovedNow` fonksiyonunu çalıştır.
 - **Kategoriler** `bot/taxonomy.yaml` dosyasında. Bot yalnızca bu listedeki ana kategorileri kullanır.
 
+## Ülke ve alan sayfaları (Google için)
+
+Site şirketleri sayfa açıldıktan sonra JavaScript ile yüklediği için Google ana sayfada şirket göremez.
+Bu yüzden `bot/scripts/build_pages.py` aynı tablodan sade HTML sayfalar üretir:
+
+| Adres | İçerik |
+|---|---|
+| `internerasmus.com/internships/` | bütün ülkeler ve alanlar |
+| `internerasmus.com/internships/germany/` | bir ülkedeki bütün şirketler |
+| `internerasmus.com/internships/germany/software/` | bir ülkede bir alan |
+| `internerasmus.com/internships/software/` | bir alan, bütün ülkeler |
+
+Ayrıca `sitemap.xml`, `robots.txt` ve ana sayfanın altındaki "Browse internships by country / field"
+bağlantılarını da o yazar.
+
+- **Ne zaman güncellenir?** Her pazartesi bot bittikten sonra **internErasmus pages** iş akışı kendiliğinden
+  çalışır: canlı listeyi indirir, sayfaları yeniden üretir ve değişiklik varsa repoya kaydeder; Netlify bu
+  kaydı yayınlar. Tabloda elle değişiklik yaptıysan ve hemen yansısın istiyorsan: **Actions → internErasmus
+  pages → Run workflow**. Değişiklik yoksa hiçbir şey kaydedilmez ve Netlify yeni yayın yapmaz.
+- **Netlify kredisi:** Netlify hesabın krediye dayalı ücretsiz plandaysa (Eylül 2025'ten sonra açılan
+  hesaplar) her canlı yayın 15 kredi harcar, ayda 300 kredi vardır ve bitince site durur. Sayfalar haftada
+  en fazla bir kez yayınlanır (ayda yaklaşık 60-75 kredi). Repoya yaptığın her kayıt da bir yayın sayılır.
+- **Ayarlar** `bot/pages.yaml` dosyasında: bir sayfa için en az kaç şirket gerektiği
+  (`min_companies_per_page`, şimdi 5) ve 25 alanın hangi kategori yazımlarını topladığı (`fields`).
+  Çalışma özetinde "Hiçbir alana girmeyen kategori yazımları" görürsen o yazımı uygun alanın
+  `categories` listesine ekle.
+- `internships/` klasörünü, `sitemap.xml`, `robots.txt` dosyalarını ve `index.html` içindeki
+  `internerasmus-pages` işaretleri arasını elle düzenleme; bir sonraki üretimde üzerine yazılır.
+  `index.html`'i bilgisayarındaki eski bir kopyayla değiştirirsen işaretler silinir ve ana sayfadaki
+  bağlantılar güncellenmez (çalışma özeti bunu "UYARI" ile söyler).
+
+### Google Search Console (bir kez, yaklaşık 10 dakika)
+
+1. <https://search.google.com/search-console> → **Mülk ekle** → **URL ön eki** → `https://internerasmus.com/`
+   → **Devam**.
+2. Doğrulama yöntemi olarak **HTML etiketi**ni seç ve verilen `<meta name="google-site-verification" ...>`
+   satırını kopyala. GitHub'da `index.html`'i açıp kalem simgesiyle düzenle, satırı `<meta charset="UTF-8">`
+   satırının hemen altına yapıştır ve kaydet.
+3. Netlify yayını bitince (birkaç dakika) Search Console'da **Doğrula**'ya bas.
+4. Soldaki **Site haritaları** → `sitemap.xml` yaz → **Gönder**.
+5. İstersen **URL denetimi** → `https://internerasmus.com/internships/` → **Dizine eklenmesini iste**.
+
+Sayfaların Google'da görünmesi birkaç hafta ile birkaç ay sürer; Search Console'daki **Sayfalar** raporu
+kaç sayfanın dizine girdiğini gösterir.
+
 ## Güvenlik
 
 - Yapay zekânın çalıştığı işin repoya yazma izni ve Google Sheets anahtarı yoktur. Sadece `bot/scripts`
@@ -105,5 +150,6 @@ bash bot/run_agents.sh                      # ajanlar (ANTHROPIC_API_KEY ya da C
 python3 bot/scripts/validate.py gate        # doğrulama
 python3 bot/scripts/publish.py append       # tabloya yaz (SHEET_BOT_TOKEN gerekir)
 python3 bot/scripts/finalize.py             # rapor
+python3 bot/scripts/build_pages.py          # ülke ve alan sayfaları (--check: sadece rapor)
 python3 -m unittest discover -s bot/tests   # testler
 ```
