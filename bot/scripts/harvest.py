@@ -204,6 +204,18 @@ def cmd_resolve(args):
             done += 1
         else:
             failed += 1
+    # A website shared by several companies is the park's or directory's, not theirs.
+    counts = {}
+    for it in items:
+        dom = registrable_domain(it.get("website", ""))
+        if dom:
+            counts[dom] = counts.get(dom, 0) + 1
+    shared = {d for d, n in counts.items() if n >= 2}
+    for it in items:
+        if registrable_domain(it.get("website", "")) in shared:
+            it["website"] = ""
+    if shared:
+        print(f"cleared websites shared by several companies: {', '.join(sorted(shared))}")
     write_jsonl(path, items)
     missing = sum(1 for it in items if not it.get("website"))
     print(f"resolved {done}, not found {failed}, still without website {missing} of {len(items)}")

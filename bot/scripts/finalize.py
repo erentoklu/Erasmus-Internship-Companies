@@ -108,7 +108,8 @@ def main():
     if dry_run:
         lines.append("- Deneme modu: Google Sheets'e hiçbir şey yazılmadı (SHEET_BOT_TOKEN yok ya da dry run).")
     target = "inceleme sayfasına" if mode == "review" else "siteye"
-    lines.append(f"- Yeni şirket: {len(publish.get('added', []))} tanesi {target} yazıldı"
+    verb = "yazılacaktı (deneme olduğu için yazılmadı)" if dry_run else "yazıldı"
+    lines.append(f"- Yeni şirket: {len(publish.get('added', []) or validated)} tanesi {target} {verb}"
                  f" ({len(validated)} doğrulamadan geçti, {len(rejected)} reddedildi)")
     if publish.get("skipped"):
         lines.append(f"- Zaten tabloda olduğu için atlanan: {len(publish['skipped'])}")

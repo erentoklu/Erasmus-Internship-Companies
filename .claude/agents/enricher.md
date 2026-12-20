@@ -15,6 +15,9 @@ file first, then run `python3 bot/scripts/stats.py categories` once.
 
 1. **Website.** Use `website` from the queue. If it is empty or does not load, search with
    WebSearch (`"Company name" country official website`) and pick the company's own domain.
+   Check that the site really belongs to the company (its name appears there): directories
+   sometimes list the park's or a parent group's website instead. If the company was renamed
+   or merged into another company, use the current name and say so in `notes`.
 2. **What they do.** `python3 bot/scripts/page.py WEBSITE` (add `--offset 6000` for more).
    Decide whether it fits the site (see DATA_RULES). If not, write a skip row.
 3. **Location and contacts.** `python3 bot/scripts/page.py WEBSITE --contact`. It reads the
