@@ -86,8 +86,8 @@ Bu yüzden `bot/scripts/build_pages.py` aynı tablodan sade HTML sayfalar üreti
 | `internerasmus.com/internships/germany/software/` | bir ülkede bir alan |
 | `internerasmus.com/internships/software/` | bir alan, bütün ülkeler |
 
-Ayrıca `sitemap.xml`, `robots.txt` ve ana sayfanın altındaki "Browse internships by country / field"
-bağlantılarını da o yazar.
+Ayrıca `sitemap.xml`, `robots.txt`, ana sayfanın altındaki "Browse internships by country / field"
+bağlantılarını ve ana sayfanın Google açıklamasını da o yazar.
 
 - **Ne zaman güncellenir?** Her pazartesi bot bittikten sonra **internErasmus pages** iş akışı kendiliğinden
   çalışır: canlı listeyi indirir, sayfaları yeniden üretir ve değişiklik varsa repoya kaydeder; Netlify bu
@@ -100,8 +100,15 @@ bağlantılarını da o yazar.
   (`min_companies_per_page`, şimdi 5) ve 25 alanın hangi kategori yazımlarını topladığı (`fields`).
   Çalışma özetinde "Hiçbir alana girmeyen kategori yazımları" görürsen o yazımı uygun alanın
   `categories` listesine ekle.
+- **Ana sayfanın Google açıklaması** (arama sonucunda başlığın altındaki satırlar): metin `bot/pages.yaml`
+  içindeki `home_description` ayarında. `{companies}` yerine şirket sayısı aşağı yuvarlanarak yazılır
+  (1.773 şirket → "1,700+"), sayı yüzlük basamak atlayınca açıklama kendiliğinden güncellenir. Google
+  yaklaşık 155 karakterden sonrasını keser; daha uzun yazarsan çalışma özeti uyarır. Google yeni açıklamayı
+  sayfayı tekrar taradığında gösterir; hızlandırmak için Search Console'da üstteki arama kutusuna
+  `https://internerasmus.com/` yaz → **Dizine eklenmesini iste**.
 - `internships/` klasörünü, `sitemap.xml`, `robots.txt` dosyalarını ve `index.html` içindeki
-  `internerasmus-pages` işaretleri arasını elle düzenleme; bir sonraki üretimde üzerine yazılır.
+  `internerasmus-pages` ve `internerasmus-meta` işaretleri arasını elle düzenleme; bir sonraki üretimde
+  üzerine yazılır.
   `index.html`'i bilgisayarındaki eski bir kopyayla değiştirirsen işaretler silinir ve ana sayfadaki
   bağlantılar güncellenmez (çalışma özeti bunu "UYARI" ile söyler).
 

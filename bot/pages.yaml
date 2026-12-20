@@ -6,6 +6,14 @@
 # Sitenin adresi (sonunda / olmadan). Sitemap ve sayfaların "canonical" adresi buradan çıkar.
 site_url: https://internerasmus.com
 
+# Ana sayfanın Google sonuçlarında başlığın altında görünen açıklaması. Script bunu her çalışmada
+# index.html'e yazar (internerasmus-meta işaretlerinin arası). {companies} yerine şirket sayısı aşağı
+# yuvarlanarak gelir: 1.773 şirket varsa "1,700+". Kısa tut, Google yaklaşık 155 karakterden sonrasını
+# keser. Site İngilizce olduğu için açıklama da İngilizce.
+home_description: >-
+  Find a company for your Erasmus+ internship in Europe. Browse {companies} companies by country
+  and field, with free cold email templates.
+
 # Sayfaların duracağı klasör: internerasmus.com/internships/germany/software/ gibi.
 output_dir: internships
 
