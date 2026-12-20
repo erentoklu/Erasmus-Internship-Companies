@@ -5,6 +5,7 @@ Run from the repository root:  python3 -m unittest discover -s bot/tests -v
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import datetime as dt
 import io
 import json
@@ -46,7 +47,10 @@ SITE_CATEGORIES = [
 ]
 
 INDEX_HTML = (
-    "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<body>\r\n    <main class=\"container\"></main>\r\n\r\n"
+    "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n"
+    "    <!-- internerasmus-meta:start: generated description -->\r\n"
+    "    <!-- internerasmus-meta:end -->\r\n"
+    "</head>\r\n<body>\r\n    <main class=\"container\"></main>\r\n\r\n"
     "    <!-- internerasmus-pages:start: generated links -->\r\n"
     "    <!-- internerasmus-pages:end -->\r\n\r\n"
     "    <script src=\"script.js\"></script>\r\n</body>\r\n</html>"
@@ -221,10 +225,54 @@ class TestBuild(unittest.TestCase):
             self.assertNotIn("\n", index.replace("\r\n", ""), "index.html must keep CRLF line endings")
             self.assertIn('<a href="/internships/germany/">Germany <span>(12)</span></a>', index)
             self.assertIn('<a href="/internships/software/">Software &amp; IT', index)
-            self.assertTrue(index.startswith(INDEX_HTML.split("    <!-- internerasmus-pages:start")[0]))
+            self.assertTrue(index.startswith(INDEX_HTML.split("    <!-- internerasmus-meta:start")[0]))
             self.assertTrue(index.endswith("    <!-- internerasmus-pages:end -->\r\n\r\n"
                                            "    <script src=\"script.js\"></script>\r\n</body>\r\n</html>"))
             self.assertTrue(result.index_updated)
+            self.assertTrue(result.browse_updated)
+
+    def test_main_page_description(self):
+        with site() as root:
+            plan, result = build(root, sample_rows())
+            self.assertEqual(len(plan.companies), 22)
+            text = bp.home_page_description(plan)
+            self.assertIn(" 20+ ", text)
+            self.assertNotIn("{companies}", text)
+            index = (root / "index.html").read_bytes().decode("utf-8")
+            self.assertIn("    <!-- internerasmus-meta:start: generated description -->\r\n"
+                          f'    <meta name="description" content="{bp.e(text)}">\r\n'
+                          f'    <meta property="og:description" content="{bp.e(text)}">\r\n'
+                          "    <!-- internerasmus-meta:end -->\r\n</head>", index)
+            self.assertTrue(result.description_updated)
+
+            # three more companies: still "20+", so the description stays as it is
+            more = sample_rows() + [row(40 + i, f"Extra Soft {i}", "Berlin, Germany", "SOFTWARE") for i in range(3)]
+            _, again = build(root, more, day="2027-01-04")
+            self.assertTrue(again.browse_updated)
+            self.assertFalse(again.description_updated)
+            # seven more (32 in all): "30+"
+            more += [row(50 + i, f"Extra Chips {i}", "Munich, Germany", "ENGINEERING") for i in range(7)]
+            plan, again = build(root, more, day="2027-01-11")
+            self.assertTrue(again.description_updated)
+            self.assertIn(" 30+ ", bp.home_page_description(plan))
+            self.assertIn(" 30+ ", (root / "index.html").read_text(encoding="utf-8"))
+
+    def test_rounded_company_count(self):
+        for n, shown in ((1773, "1,700+"), (1700, "1,700+"), (1699, "1,600+"), (250, "200+"), (199, "190+"),
+                         (22, "20+"), (7, "7"), (0, "0")):
+            with self.subTest(n=n):
+                self.assertEqual(bp.at_least(n), shown)
+
+    def test_no_description_setting_leaves_the_head_alone(self):
+        with site() as root:
+            settings = dataclasses.replace(bp.load_settings(), home_description="")
+            plan = bp.make_plan(bp.load_companies(sample_rows(), settings), settings)
+            result = bp.build(plan, root, dt.date(2026, 12, 21), write=True)
+            index = (root / "index.html").read_bytes().decode("utf-8")
+            self.assertIn("    <!-- internerasmus-meta:start: generated description -->\r\n"
+                          "    <!-- internerasmus-meta:end -->\r\n", index)
+            self.assertEqual(result.description, "")
+            self.assertFalse(result.meta_missing_markers)
 
     def test_page_content(self):
         with site() as root:
@@ -315,6 +363,8 @@ class TestBuild(unittest.TestCase):
         with site(plain) as root:
             _, result = build(root, sample_rows())
             self.assertTrue(result.index_missing_markers)
+            self.assertTrue(result.meta_missing_markers)
+            self.assertFalse(result.index_updated)
             self.assertEqual((root / "index.html").read_bytes().decode("utf-8"), plain)
 
     def test_check_mode_writes_nothing(self):
@@ -332,9 +382,18 @@ class TestBuild(unittest.TestCase):
 class TestRepositoryFiles(unittest.TestCase):
     def test_index_html_has_the_markers(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(index.count(bp.BLOCK_START), 1)
-        self.assertEqual(index.count(bp.BLOCK_END), 1)
-        self.assertLess(index.index(bp.BLOCK_START), index.index(bp.BLOCK_END))
+        for start, end in ((bp.BLOCK_START, bp.BLOCK_END), (bp.META_START, bp.META_END)):
+            with self.subTest(marker=start):
+                self.assertEqual(index.count(start), 1)
+                self.assertEqual(index.count(end), 1)
+                self.assertLess(index.index(start), index.index(end))
+        self.assertLess(index.index(bp.META_END), index.index("</head>"), "the description belongs in <head>")
+
+    def test_home_description_fits_in_search_results(self):
+        settings = bp.load_settings()
+        longest = settings.home_description.replace("{companies}", bp.at_least(99_999))
+        self.assertGreater(len(longest), 50)
+        self.assertLessEqual(len(longest), bp.DESCRIPTION_MAX, "shorten home_description in bot/pages.yaml")
 
     def test_index_html_points_search_engines_to_the_site(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
