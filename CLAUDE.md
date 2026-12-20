@@ -17,6 +17,8 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   `sitemap.xml`, `robots.txt` and the links between the `internerasmus-pages` markers in index.html from
   the live sheet. `.github/workflows/internerasmus-pages.yml` runs it after each bot run and commits the
   result. Never edit those generated files by hand; change the script or the settings.
+- `google96b74d28b3bbc6f6.html` in the root verifies the site in Google Search Console, which checks it
+  again from time to time: never delete, rename or edit it (`test_site.py` checks it).
 - Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
   monthly credits, so avoid needless pushes to main. Bot bookkeeping commits use `[skip netlify]`.
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).

@@ -105,16 +105,17 @@ bağlantılarını da o yazar.
   `index.html`'i bilgisayarındaki eski bir kopyayla değiştirirsen işaretler silinir ve ana sayfadaki
   bağlantılar güncellenmez (çalışma özeti bunu "UYARI" ile söyler).
 
-### Google Search Console (bir kez, yaklaşık 10 dakika)
+### Google Search Console
 
-1. <https://search.google.com/search-console> → **Mülk ekle** → **URL ön eki** → `https://internerasmus.com/`
-   → **Devam**.
-2. Doğrulama yöntemi olarak **HTML etiketi**ni seç ve verilen `<meta name="google-site-verification" ...>`
-   satırını kopyala. GitHub'da `index.html`'i açıp kalem simgesiyle düzenle, satırı `<meta charset="UTF-8">`
-   satırının hemen altına yapıştır ve kaydet.
-3. Netlify yayını bitince (birkaç dakika) Search Console'da **Doğrula**'ya bas.
-4. Soldaki **Site haritaları** → `sitemap.xml` yaz → **Gönder**.
-5. İstersen **URL denetimi** → `https://internerasmus.com/internships/` → **Dizine eklenmesini iste**.
+Site, Search Console'a `https://internerasmus.com/` (URL öneki) olarak eklendi. Sahiplik, ana klasördeki
+`google96b74d28b3bbc6f6.html` dosyasıyla doğrulanır. Google bu dosyayı ara ara yeniden kontrol eder:
+**dosyayı silme, adını ya da içeriğini değiştirme**, yoksa doğrulama düşer. (`bot/tests/test_site.py`
+dosyanın yerinde durduğunu kontrol eder.)
+
+1. Dosya yayına girince Search Console'da **Doğrula**'ya bas.
+2. Soldaki **Site haritaları** → `sitemap.xml` yaz → **Gönder**. Bir kez yeterli, Google sonra kendisi okur.
+3. İstersen üstteki arama kutusuna `https://internerasmus.com/internships/` yaz →
+   **Dizine eklenmesini iste**.
 
 Sayfaların Google'da görünmesi birkaç hafta ile birkaç ay sürer; Search Console'daki **Sayfalar** raporu
 kaç sayfanın dizine girdiğini gösterir.

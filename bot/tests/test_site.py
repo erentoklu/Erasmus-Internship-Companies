@@ -112,5 +112,17 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(out["link"], list(self.LINKS.values()) + [""])
 
 
+class TestSearchConsole(unittest.TestCase):
+    def test_google_verification_file_is_kept(self):
+        """Google Search Console checks this file now and then; without it the site loses its verification."""
+        files = sorted(ROOT.glob("google*.html"))
+        self.assertTrue(files, "the Google Search Console verification file (google<code>.html) is missing")
+        for path in files:
+            with self.subTest(file=path.name):
+                self.assertRegex(path.name, r"^google[0-9a-f]{16}\.html$")
+                self.assertEqual(path.read_text(encoding="utf-8").strip(),
+                                 f"google-site-verification: {path.name}")
+
+
 if __name__ == "__main__":
     unittest.main()
