@@ -11,10 +11,6 @@ on:
     workflows: ["internErasmus bot"]
     types: [completed]
   workflow_dispatch:
-  # Temporary, removed before merging: builds real pages on this pull request's branch so the
-  # Netlify preview shows them.
-  push:
-    branches: [claude/project-thread-dmbrgz]
 
 # Same group as the bot, so the two never push to the repository at the same time.
 concurrency:
