@@ -1,0 +1,45 @@
+# internErasmus bot ayarları
+# Bu dosyayı GitHub'da düzenleyip kaydetmen yeterli; bir sonraki çalışmada geçerli olur.
+
+# live:   yeni şirketler doğrudan ana tabloya (siteye) yazılır. Sadece güveni "high" veya
+#         "medium" olanlar geçer; her eklenen şirket ayrıca "Bot İnceleme" sekmesine kaydedilir.
+# review: yeni şirketler önce "Bot İnceleme" sekmesine yazılır; onay kutusunu
+#         işaretlediklerin bir sonraki çalışmada siteye eklenir.
+publish_mode: live
+
+# Her haftalık çalışmada en fazla kaç yeni şirket eklensin.
+max_new_companies_per_run: 30
+
+# Kaşif (scout) yeni kaynak listesi ararken kuyrukta en az kaç kaynak dursun.
+min_new_sources_in_queue: 3
+
+# Bir çalışmada en fazla kaç kaynak (dizin sayfası) taransın.
+max_sources_per_run: 2
+
+# Zenginleştirici ajan başına kaç şirket.
+enricher_batch_size: 8
+
+# Aynı anda en fazla kaç zenginleştirici çalışsın.
+parallel_enrichers: 4
+
+# Öncelikli ülkeler. Boş bırakırsan bot, sitede en az şirketi olan ülkelere kendisi öncelik verir.
+# Örnek: [Spain, Czechia, Sweden]
+target_countries_priority: []
+
+# Hiç aranmayacak ülkeler.
+excluded_countries: []
+
+# Ajanların kullanacağı model. "inherit" = Claude Code'un varsayılanı (ya da BOT_MODEL değişkeni).
+# Maliyeti düşürmek istersen örneğin enricher için "sonnet" veya "haiku" yazabilirsin.
+models:
+  scout: inherit
+  harvester: inherit
+  enricher: inherit
+  checker: inherit
+
+# Bir çalışmanın harcayabileceği en yüksek tutar (ABD doları). Aşılırsa ajanlar durur,
+# o ana kadar bulunanlar yine de doğrulanıp yazılır.
+max_budget_usd: 10
+
+# Ajanların en fazla kaç tur çalışabileceği (güvenlik sınırı).
+max_turns: 400

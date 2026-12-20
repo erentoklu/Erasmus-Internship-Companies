@@ -1,0 +1,144 @@
+# Botun kullanabileceği ana kategoriler, ülkeler ve yasaklı link alan adları.
+# Sitedeki kategori menüsü veriden oluştuğu için bot yalnızca bu listedeki kategorileri yazar.
+# Yeni bir kategori eklemek istersen listeye eklemen yeterli.
+
+categories:
+  - ENGINEERING
+  - SOFTWARE
+  - BUSINESS
+  - MARKETING
+  - FINANCE
+  - LOGISTICS
+  - DESIGN
+  - ARCHITECTURE
+  - CREATIVE
+  - MEDIA
+  - ART GALLERY
+  - ART PUBLISHING
+  - PHOTOGRAPHY GALLERY
+  - PHOTOGRAPHY ORGANIZATION
+  - RESEARCH
+  - BIOTECH
+  - HEALTHCARE
+  - EDUCATION
+  - LAW
+  - TOURISM
+
+# Bir şirkete en fazla kaç ana kategori yazılabilir (virgülle ayrılır).
+max_categories_per_company: 2
+
+# Sitedeki konum filtresindeki ülkeler (index.html ile aynı yazım).
+countries:
+  - Austria
+  - Belgium
+  - Bulgaria
+  - Croatia
+  - Cyprus
+  - Czechia
+  - Denmark
+  - Estonia
+  - Finland
+  - France
+  - Germany
+  - Greece
+  - Hungary
+  - Iceland
+  - Ireland
+  - Italy
+  - Latvia
+  - Liechtenstein
+  - Lithuania
+  - Luxembourg
+  - Malta
+  - Netherlands
+  - North Macedonia
+  - Norway
+  - Poland
+  - Portugal
+  - Romania
+  - Serbia
+  - Slovakia
+  - Slovenia
+  - Spain
+  - Sweden
+  - Türkiye
+  - Ukraine
+
+# Farklı yazımları sitedeki yazıma çevirir.
+country_aliases:
+  Czech Republic: Czechia
+  Cesko: Czechia
+  Česko: Czechia
+  Turkey: Türkiye
+  Turkiye: Türkiye
+  The Netherlands: Netherlands
+  Holland: Netherlands
+  Nederland: Netherlands
+  Deutschland: Germany
+  España: Spain
+  Espana: Spain
+  Italia: Italy
+  Polska: Poland
+  Österreich: Austria
+  Osterreich: Austria
+  Macedonia: North Macedonia
+  Republic of Ireland: Ireland
+  Sverige: Sweden
+  Danmark: Denmark
+  Suomi: Finland
+  Norge: Norway
+  Magyarország: Hungary
+  Hrvatska: Croatia
+  Slovensko: Slovakia
+  Slovenija: Slovenia
+  România: Romania
+  Ελλάδα: Greece
+  Hellas: Greece
+  Lietuva: Lithuania
+  Latvija: Latvia
+  Eesti: Estonia
+  Belgique: Belgium
+  België: Belgium
+  Belgie: Belgium
+
+# Sitede filtresi olmayan ama izin verilen ülkeler (mevcut veride var).
+# Bot bunları yazabilir ama öncelik vermez.
+extra_countries:
+  - United Kingdom
+  - Switzerland
+
+# Link olarak kabul edilmeyen alan adları (dizin siteleri, sosyal medya, iş ilanı siteleri).
+# Kaynak dizinlerin alan adları çalışma sırasında otomatik eklenir.
+blocked_link_domains:
+  - hightechcampus.com
+  - dutchdigitalagencies.com
+  - photolondon.org
+  - uptec.up.pt
+  - ppnt.poznan.pl
+  - linkedin.com
+  - facebook.com
+  - instagram.com
+  - twitter.com
+  - x.com
+  - youtube.com
+  - tiktok.com
+  - crunchbase.com
+  - wikipedia.org
+  - google.com
+  - goo.gl
+  - glassdoor.com
+  - indeed.com
+  - xing.com
+  - kununu.com
+  - northdata.com
+  - northdata.de
+  - dnb.com
+  - bloomberg.com
+  - europages.com
+  - kompass.com
+  - yelp.com
+  - zoominfo.com
+  - dealroom.co
+  - f6s.com
+  - pitchbook.com
+  - erasmusintern.org
