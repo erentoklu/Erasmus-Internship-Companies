@@ -123,7 +123,9 @@
         <input type="text" name="company_id" />
     </form>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- chart.js sürümü sabit; integrity özeti dosya değişirse tarayıcının onu çalıştırmamasını sağlar.
+         Sürümü güncellerken özeti de birlikte değiştir (bkz. bot/tests/test_site.py). -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
     <script src="script.js"></script>
 </body>
 </html>

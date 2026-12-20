@@ -716,6 +716,29 @@ function cleanCompanyName(name) {
     return cleaned;
 }
 
+// Tablodan gelen her değer sayfaya düz metin olarak basılır: içinde HTML ya da kod olsa bile
+// tarayıcı onu çalıştırmaz, sadece yazı olarak gösterir. innerHTML ile eklenen her tablo
+// değeri bu fonksiyondan geçmeli.
+function escapeHTML(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Şirket bağlantısı sadece http(s) adresiyse bağlantı olur. "javascript:" gibi değerler ve
+// "[Link Not Found]" gibi adres olmayan yazılar bağlantıya dönüşmez. "www.ornek.com" gibi
+// başında http olmayan adreslere https:// eklenir.
+function safeLink(value) {
+    const link = String(value === null || value === undefined ? '' : value).trim();
+    if (/^https?:\/\//i.test(link)) return link;
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#:]|$)/i.test(link)) return 'https://' + link;
+    return '';
+}
+
 const savedTheme = localStorage.getItem('theme');
 if (savedTheme === 'dark' || savedTheme === null) {
     document.body.classList.add('dark-mode');
@@ -808,7 +831,7 @@ function populateDropdowns() {
     
     let catHTML = `<li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Categories</span></label></li>`;
     uniqueCategories.forEach(cat => {
-        catHTML += `<li><label><input type="checkbox" value="${cat}"> <span class="loc-text">${toTitleCase(cat)}</span></label></li>`;
+        catHTML += `<li><label><input type="checkbox" value="${escapeHTML(cat)}"> <span class="loc-text">${escapeHTML(toTitleCase(cat))}</span></label></li>`;
     });
     
     categoryItems.innerHTML = catHTML;
@@ -854,7 +877,7 @@ function updateSubcategoryDropdown() {
     
     let subHTML = `<li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Subcategories</span></label></li>`;
     uniqueSubs.forEach(sub => {
-        subHTML += `<li><label><input type="checkbox" value="${sub}"> <span class="loc-text">${toTitleCase(sub)}</span></label></li>`;
+        subHTML += `<li><label><input type="checkbox" value="${escapeHTML(sub)}"> <span class="loc-text">${escapeHTML(toTitleCase(sub))}</span></label></li>`;
     });
     
     subItems.innerHTML = subHTML;
@@ -1333,8 +1356,8 @@ function renderJobs(resetPage = true) {
     jobsToRender.forEach(job => {
         const isSaved = savedJobs.includes(job.id);
 
-        const subcategoriesHTML = job.subcategory.map(sub => `<span class="job-subcategory-tag">${sub}</span>`).join('');
-        const subcategories2HTML = job.subcategory2.map(sub => `<span class="job-subcategory-tag">${sub}</span>`).join('');
+        const subcategoriesHTML = job.subcategory.map(sub => `<span class="job-subcategory-tag">${escapeHTML(sub)}</span>`).join('');
+        const subcategories2HTML = job.subcategory2.map(sub => `<span class="job-subcategory-tag">${escapeHTML(sub)}</span>`).join('');
 
         const card = document.createElement('div');
         card.className = 'job-card';
@@ -1348,7 +1371,7 @@ function renderJobs(resetPage = true) {
             <div class="job-header">
                 <div class="job-tags-top">
                     <div class="tags-group-primary">
-                        ${job.category ? `<span class="job-category">${job.category}</span>` : ''}
+                        ${job.category ? `<span class="job-category">${escapeHTML(job.category)}</span>` : ''}
                         ${subcategoriesHTML}
                     </div>
                     ${subcategories2HTML ? `<div class="tags-group-secondary">${subcategories2HTML}</div>` : ''}
@@ -1356,11 +1379,11 @@ function renderJobs(resetPage = true) {
             </div>
             <h3 class="job-title">
                 ${companySVG}
-                ${job.company || 'UNKNOWN COMPANY'}
+                ${escapeHTML(job.company || 'UNKNOWN COMPANY')}
             </h3>
             <div class="job-footer" style="margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem;">
-                <span class="job-location" style="font-size: 0.85rem; color: var(--text-main); font-weight: 500;">${job.location || 'LOCATION NOT SPECIFIED'}</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; font-weight: 500;">#${job.id}</span>
+                <span class="job-location" style="font-size: 0.85rem; color: var(--text-main); font-weight: 500;">${escapeHTML(job.location || 'LOCATION NOT SPECIFIED')}</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; font-weight: 500;">#${escapeHTML(job.id)}</span>
             </div>
         `;
         jobContainer.appendChild(card);
@@ -1460,7 +1483,7 @@ function openModal(jobId) {
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                     CONTACT INFO
                 </h4>
-                <p style="font-family: monospace; font-size: 0.95rem;">${job.contact}</p>
+                <p style="font-family: monospace; font-size: 0.95rem;">${escapeHTML(job.contact)}</p>
             </div>
         `;
     }
@@ -1468,17 +1491,17 @@ function openModal(jobId) {
     let contentHTML = `
         <h2 class="modal-title">
             ${companySVG}
-            ${job.company}
+            ${escapeHTML(job.company)}
         </h2>
-        <div class="modal-company">${subCategoriesText} — ${job.location}</div>
+        <div class="modal-company">${escapeHTML(subCategoriesText)} — ${escapeHTML(job.location)}</div>
         
         <div class="modal-section">
             <h4>DESCRIPTION</h4>
-            <p>${job.description || 'No description provided.'}</p>
+            <p>${escapeHTML(job.description || 'No description provided.')}</p>
         </div>
         <div class="modal-section">
             <h4>REQUIREMENTS & DETAILS</h4>
-            <p>${job.requirements || 'Not specified.'}</p>
+            <p>${escapeHTML(job.requirements || 'Not specified.')}</p>
         </div>
         
         ${contactHTML}
@@ -1501,20 +1524,21 @@ function openModal(jobId) {
                     <option value="technical">Technical Focus</option>
                     <option value="enthusiastic">Highly Enthusiastic</option>
                 </select>
-                <div class="mail-template-box" id="mail-text">${templates.standard}</div>
+                <div class="mail-template-box" id="mail-text">${escapeHTML(templates.standard)}</div>
                 <button class="copy-btn" id="copy-btn" style="margin-bottom: 1rem;">COPY TEMPLATE</button>
             </div>
         `;
     }
 
     if (job.link && job.link.trim() !== "") {
+        const websiteLink = safeLink(job.link);
         contentHTML += `
             <div class="modal-section" style="margin-top: 1.5rem; text-align: center;">
-                <a href="${job.link}" target="_blank" rel="noopener noreferrer" class="copy-btn" style="display: block; text-decoration: none; background-color: var(--text-main);">
+                ${websiteLink ? `<a href="${escapeHTML(websiteLink)}" target="_blank" rel="noopener noreferrer" class="copy-btn" style="display: block; text-decoration: none; background-color: var(--text-main);">
                     GO TO WEBSITE
-                </a>
+                </a>` : ''}
                 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; word-break: break-all;">
-                    🔗 ${job.link}
+                    🔗 ${escapeHTML(job.link)}
                 </div>
             </div>
         `;
@@ -1525,7 +1549,7 @@ function openModal(jobId) {
             <button class="modal-nav-btn" onclick="navigateModal(-1)" aria-label="Previous">
                 ${leftArrowSVG} <span class="nav-text"><kbd>A</kbd> / <kbd>←</kbd> PREV</span>
             </button>
-            <button id="modal-report-btn" class="report-btn" data-company="${job.company}" data-id="${job.id}" aria-label="Report an issue">
+            <button id="modal-report-btn" class="report-btn" data-company="${escapeHTML(job.company)}" data-id="${escapeHTML(job.id)}" aria-label="Report an issue">
                 ${flagSVG} REPORT
             </button>
             <button class="modal-nav-btn" onclick="navigateModal(1)" aria-label="Next">
