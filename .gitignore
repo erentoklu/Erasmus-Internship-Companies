@@ -1,0 +1,4 @@
+# internErasmus bot: per-run scratch files
+bot/work/
+__pycache__/
+*.pyc

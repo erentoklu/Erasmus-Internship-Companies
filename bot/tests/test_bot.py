@@ -1,0 +1,349 @@
+"""Tests for the deterministic parts of the bot (no network, no AI).
+
+Run from the repository root:  python3 -m unittest discover -s bot/tests -v
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "bot" / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+LIVE = [
+    {"id": 1, "company": "Phoenix Contact GmbH & Co. KG", "location": "Blomberg, Germany", "category": "ENGINEERING",
+     "subcategory": "Electrical", "subcategory2": "Industrial", "link": "https://www.phoenixcontact.com"},
+    {"id": 2, "company": "Acme Labs", "location": "Eindhoven, Netherlands", "category": "ENGINEERING, SOFTWARE",
+     "subcategory": "Robotics", "subcategory2": "Machine Vision", "link": "https://www.hightechcampus.com/acme"},
+    {"id": 3, "company": "Studio Norte", "location": "Porto, Portugal", "category": "DESIGN",
+     "subcategory": "Graphic Design", "subcategory2": "Branding", "link": "https://studionorte.pt"},
+] + [{"id": 10 + i, "company": f"Filler {i}", "location": "Berlin, Germany", "category": "BUSINESS",
+      "link": f"https://filler{i}.de"} for i in range(120)]
+
+GOOD = {
+    "company": "Brno Vision Systems",
+    "location": "Brno, Czech Republic",
+    "category": "engineering, software",
+    "subcategory": "machine vision, automation",
+    "subcategory2": "quality inspection",
+    "description": "Develops machine-vision systems for quality inspection in automotive and electronics factories",
+    "requirements": "Suitable for electrical engineering or computer science students interested in computer vision.",
+    "contacts": "info@brnovision.cz, jan.novak@brnovision.cz, +420 541 123 456",
+    "link": "https://brnovision.cz",
+    "evidence_url": "https://brnovision.cz/kontakt",
+    "source_url": "https://techpark.example/companies",
+    "confidence": "high",
+}
+
+
+class Env:
+    """Temporary work/state/runs folders shared by the scripts through environment variables."""
+
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.work, self.state, self.runs = base / "work", base / "state", base / "runs"
+        for p in (self.work, self.state, self.runs):
+            p.mkdir()
+        (self.work / "live.json").write_text(json.dumps(LIVE), encoding="utf-8")
+        (self.state / "sources.yaml").write_text(
+            "sources:\n- url: https://techpark.example/companies\n  name: Tech Park\n  country: Czechia\n"
+            "  sector: Technology\n  status: todo\n", encoding="utf-8")
+        self.env = dict(os.environ, BOT_WORK_DIR=str(self.work), BOT_STATE_DIR=str(self.state),
+                        BOT_RUNS_DIR=str(self.runs), BOT_RUN_ID="test-run", PYTHONPATH=str(SCRIPTS))
+        self.env.pop("SHEET_BOT_TOKEN", None)
+        self.env.pop("BOT_MAX_NEW", None)
+
+    def run(self, script, *args, check=True):
+        res = subprocess.run([sys.executable, str(SCRIPTS / script), *args], env=self.env, cwd=ROOT,
+                             capture_output=True, text=True)
+        if check and res.returncode != 0:
+            raise AssertionError(f"{script} {args} failed:\n{res.stdout}\n{res.stderr}")
+        return res
+
+    def close(self):
+        self.tmp.cleanup()
+
+
+class TestCommon(unittest.TestCase):
+    def test_name_key_strips_legal_forms(self):
+        from common import name_key
+        self.assertEqual(name_key("Phoenix Contact GmbH & Co. KG"), name_key("PHOENIX CONTACT"))
+        self.assertEqual(name_key("Acme sp. z o.o."), "acme")
+        self.assertEqual(name_key("Škoda Auto a.s."), "skodaauto")
+        self.assertEqual(name_key("Nexperia B.V."), "nexperia")
+
+    def test_registrable_domain(self):
+        from common import registrable_domain
+        self.assertEqual(registrable_domain("https://www.phoenixcontact.com/en/"), "phoenixcontact.com")
+        self.assertEqual(registrable_domain("https://shop.bbc.co.uk/x"), "bbc.co.uk")
+        self.assertEqual(registrable_domain("jobs.example.com.tr"), "example.com.tr")
+
+    def test_role_email(self):
+        from common import is_role_email
+        for e in ("info@x.de", "jobs-berlin@x.de", "hr@x.de", "karriere@x.de", "office.vienna@x.at"):
+            self.assertTrue(is_role_email(e), e)
+        for e in ("michael.smith@x.de", "j.doe@x.com", "hilary@x.de"):
+            self.assertFalse(is_role_email(e), e)
+
+
+class TestValidate(unittest.TestCase):
+    def setUp(self):
+        self.e = Env()
+        os.environ["BOT_WORK_DIR"] = str(self.e.work)
+        os.environ["BOT_STATE_DIR"] = str(self.e.state)
+
+    def tearDown(self):
+        os.environ.pop("BOT_WORK_DIR", None)
+        os.environ.pop("BOT_STATE_DIR", None)
+        self.e.close()
+
+    def check(self, row, mode="review"):
+        import importlib
+        import common
+        import validate
+        importlib.reload(common)
+        importlib.reload(validate)
+        cfg = common.load_config()
+        cfg["publish_mode"] = mode
+        return validate.check_row(row, common.load_taxonomy(), cfg, common.blocked_domains())
+
+    def test_good_row_is_cleaned(self):
+        r = self.check(dict(GOOD))
+        self.assertEqual(r.errors, [])
+        self.assertEqual(r.out["location"], "Brno, Czechia")
+        self.assertEqual(r.out["category"], "ENGINEERING, SOFTWARE")
+        self.assertEqual(r.out["subcategory"], "Machine Vision, Automation")
+        self.assertTrue(r.out["description"].endswith("."))
+        self.assertEqual(r.out["contacts"], "info@brnovision.cz, +420 541 123 456")
+        self.assertTrue(any("personal-looking" in w for w in r.warnings))
+
+    def test_html_and_quotes_are_removed(self):
+        row = dict(GOOD, company='Brno <b>Vision</b> "Systems"', description=GOOD["description"] + " <script>x</script>")
+        r = self.check(row)
+        for value in r.out.values():
+            self.assertNotIn("<", value)
+            self.assertNotIn(">", value)
+            self.assertNotIn('"', value)
+
+    def test_script_urls_rejected(self):
+        r = self.check(dict(GOOD, link="javascript:alert(1)"))
+        self.assertTrue(r.errors)
+
+    def test_directory_link_rejected(self):
+        r = self.check(dict(GOOD, link="https://www.hightechcampus.com/companies/brno"))
+        self.assertTrue(any("directory" in e for e in r.errors))
+        r = self.check(dict(GOOD, link="https://techpark.example/companies/brno"))
+        self.assertTrue(any("directory" in e for e in r.errors))
+
+    def test_contacts_need_evidence(self):
+        r = self.check(dict(GOOD, evidence_url=""))
+        self.assertEqual(r.out["contacts"], "")
+
+    def test_location_needs_allowed_country_and_city(self):
+        self.assertTrue(self.check(dict(GOOD, location="Boston, USA")).errors)
+        self.assertTrue(self.check(dict(GOOD, location="Czechia")).errors)
+
+    def test_unknown_category_dropped(self):
+        r = self.check(dict(GOOD, category="SPACE PIRACY"))
+        self.assertTrue(any("category" in e for e in r.errors))
+
+    def test_low_confidence_only_in_review_mode(self):
+        self.assertEqual(self.check(dict(GOOD, confidence="low"), mode="review").errors, [])
+        self.assertTrue(self.check(dict(GOOD, confidence="low"), mode="live").errors)
+
+    def test_skip_row(self):
+        r = self.check({"company": "Gone GmbH", "skip": True, "notes": "Website down"})
+        self.assertIn("skipped by agent: Website down", r.errors)
+
+    def test_gate_end_to_end(self):
+        e = self.e
+        enriched = e.work / "enriched"
+        enriched.mkdir()
+        dup = dict(GOOD, company="Phoenix Contact", link="https://www.phoenixcontact.com/cz")
+        bad = dict(GOOD, company="No City Ltd", location="Spain", link="https://nocity.es")
+        second = dict(GOOD, company="Valencia Robotics", location="Valencia, España", link="https://valenciarobotics.es",
+                      contacts="hola@valenciarobotics.es", evidence_url="https://valenciarobotics.es/contacto",
+                      confidence="medium")
+        (enriched / "batch-1.json").write_text(json.dumps([GOOD, dup, bad]), encoding="utf-8")
+        (enriched / "batch-2.json").write_text(json.dumps([second, {"company": "Dead Co", "skip": True}]), encoding="utf-8")
+        e.run("validate.py", "gate")
+        valid = [json.loads(x) for x in (e.work / "validated.jsonl").read_text().splitlines()]
+        rejected = [json.loads(x) for x in (e.work / "rejected.jsonl").read_text().splitlines()]
+        self.assertEqual([v["company"] for v in valid], ["Brno Vision Systems", "Valencia Robotics"])
+        self.assertEqual(valid[1]["location"], "Valencia, Spain")
+        reasons = {r["company"]: " ".join(r["errors"]) for r in rejected}
+        self.assertIn("already known", reasons["Phoenix Contact"])
+        self.assertIn("city", reasons["No City Ltd"])
+        self.assertIn("skipped", reasons["Dead Co"])
+
+        # The checker can veto an accepted row and replace another.
+        fixed = [{"company": "Valencia Robotics", "skip": True, "notes": "Not a real office"},
+                 dict(bad, location="Madrid, Spain")]
+        (e.work / "fixed.json").write_text(json.dumps(fixed), encoding="utf-8")
+        e.run("validate.py", "gate")
+        valid = [json.loads(x)["company"] for x in (e.work / "validated.jsonl").read_text().splitlines()]
+        self.assertEqual(valid, ["Brno Vision Systems", "No City Ltd"])
+
+    def test_gate_respects_limit(self):
+        e = self.e
+        (e.work / "enriched").mkdir()
+        rows = [dict(GOOD, company=f"Company {chr(65 + i)} Works", link=f"https://company{i}.cz") for i in range(5)]
+        (e.work / "enriched" / "batch-1.json").write_text(json.dumps(rows), encoding="utf-8")
+        e.env["BOT_MAX_NEW"] = "3"
+        e.run("validate.py", "gate")
+        self.assertEqual(len((e.work / "validated.jsonl").read_text().splitlines()), 3)
+        self.assertIn("per-run limit", (e.work / "rejected.jsonl").read_text())
+
+
+class TestBacklogAndFinalize(unittest.TestCase):
+    def setUp(self):
+        self.e = Env()
+
+    def tearDown(self):
+        self.e.close()
+
+    def test_backlog_dedupes_and_take_writes_batches(self):
+        e = self.e
+        harvest = e.work / "harvest.jsonl"
+        items = [{"company": "Acme Labs B.V.", "website": "https://acme.example"},          # on the site by name
+                 {"company": "Studio Nord", "website": "https://studionorte.pt/about"},    # on the site by domain
+                 {"company": "New One", "website": "https://newone.cz"},
+                 {"company": "New One s.r.o.", "website": ""},                              # duplicate in batch
+                 {"company": "Directory Linked", "website": "https://techpark.example/x"}]  # source domain dropped
+        harvest.write_text("\n".join(json.dumps(i) for i in items), encoding="utf-8")
+        out = e.run("backlog.py", "add", "--file", str(harvest), "--country", "Czechia").stdout
+        self.assertIn("added 2", out)
+        rows = [json.loads(x) for x in (e.state / "backlog.jsonl").read_text().splitlines()]
+        self.assertEqual([r["company"] for r in rows], ["New One", "Directory Linked"])
+        self.assertEqual(rows[1]["website"], "")
+        e.run("backlog.py", "take", "2", "--batches", "2")
+        self.assertTrue((e.work / "queue-1.jsonl").exists())
+        self.assertTrue((e.work / "queue-2.jsonl").exists())
+
+    def test_finalize_records_seen_and_trims_backlog(self):
+        e = self.e
+        (e.state / "backlog.jsonl").write_text(json.dumps({"company": "Brno Vision Systems", "website": ""}) + "\n" +
+                                               json.dumps({"company": "Later Co", "website": "https://later.cz"}) + "\n")
+        (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, company="Brno Vision Systems", confidence="high",
+                                                                location="Brno, Czechia", category="ENGINEERING")) + "\n")
+        (e.work / "rejected.jsonl").write_text("")
+        (e.work / "publish_result.json").write_text(json.dumps({"ok": True, "added": ["Brno Vision Systems"], "skipped": []}))
+        e.run("finalize.py")
+        seen = (e.state / "seen.jsonl").read_text()
+        self.assertIn("Brno Vision Systems", seen)
+        backlog = (e.state / "backlog.jsonl").read_text()
+        self.assertNotIn("Brno Vision", backlog)
+        self.assertIn("Later Co", backlog)
+        report = list(e.runs.glob("*.md"))[0].read_text()
+        self.assertIn("Brno Vision Systems", report)
+
+    def test_finalize_dry_run_marks_nothing(self):
+        e = self.e
+        (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
+        (e.work / "publish_result.json").write_text(json.dumps({"ok": True, "dry_run": True, "added": ["Brno Vision Systems"]}))
+        e.run("finalize.py")
+        self.assertFalse((e.state / "seen.jsonl").exists() and (e.state / "seen.jsonl").read_text().strip())
+
+    def test_publish_without_token_is_dry_run(self):
+        e = self.e
+        (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
+        out = e.run("publish.py", "append").stdout
+        self.assertIn("dry run", out)
+        self.assertTrue(json.loads((e.work / "publish_result.json").read_text())["dry_run"])
+
+
+class TestPageParsing(unittest.TestCase):
+    HTML = b"""<html lang="cs"><head><title>Brno Vision Systems</title>
+    <meta name="description" content="Machine vision for factories">
+    <script type="application/ld+json">{"@type":"Organization","name":"Brno Vision Systems",
+      "address":{"streetAddress":"Technicka 12","postalCode":"616 00","addressLocality":"Brno","addressCountry":"CZ"}}</script>
+    </head><body>
+    <nav><a href="/kontakt">Kontakt</a> <a href="/kariera">Kariera</a> <a href="https://linkedin.com/company/x">in</a></nav>
+    <p>Write to info [at] brnovision.cz or <a href="mailto:jobs@brnovision.cz">jobs</a>.</p>
+    <p>Tel: +420 541 123 456</p><p>Technicka 12, 616 00 Brno</p>
+    <img src="logo@2x.png"><script>var x = "ignore@me.js";</script>
+    </body></html>"""
+
+    def test_extracts_contacts(self):
+        import page
+        soup = page.soup_of(self.HTML)
+        info = page.meta(soup)
+        self.assertEqual(info["title"], "Brno Vision Systems")
+        self.assertEqual(page.ld_addresses(soup)[0]["city"], "Brno")
+        text = page.page_text(page.soup_of(self.HTML))
+        emails = page.emails_in(page.soup_of(self.HTML), text)
+        self.assertIn("info@brnovision.cz", emails)
+        self.assertIn("jobs@brnovision.cz", emails)
+        self.assertFalse(any(e.endswith(".png") or e.endswith(".js") for e in emails))
+        self.assertIn("+420 541 123 456", page.phones_in(page.soup_of(self.HTML), text))
+        self.assertTrue(any("616 00 Brno" in a for a in page.address_lines(text)))
+
+    def test_refuses_private_addresses(self):
+        import page
+        for url in ("http://127.0.0.1/", "http://localhost/", "file:///etc/passwd", "http://169.254.169.254/latest"):
+            with self.assertRaises(page.FetchError):
+                page.check_public(url)
+
+
+class TestHarvestHelpers(unittest.TestCase):
+    def test_name_from_generic_link(self):
+        import harvest
+        self.assertEqual(harvest.name_from("Read more", "https://park.cz/companies/acme-robotics/"), "Acme Robotics")
+        self.assertEqual(harvest.name_from("Acme Robotics s.r.o.", "https://park.cz/x"), "Acme Robotics s.r.o.")
+
+    def test_best_website_prefers_company_domain(self):
+        import harvest
+        html = b"""<a href="https://facebook.com/acme">fb</a><a href="https://partner.com">Partner</a>
+                   <a href="https://www.acme-robotics.cz/">www.acme-robotics.cz</a>"""
+        site = harvest.best_website("https://park.cz/companies/acme", html, "Acme Robotics", {"park.cz"})
+        self.assertEqual(site, "https://www.acme-robotics.cz/")
+
+
+class TestPrepareRun(unittest.TestCase):
+    def test_agents_and_prompt(self):
+        e = Env()
+        try:
+            e.run("prepare_run.py")
+            agents = json.loads((e.work / "agents.json").read_text())
+            self.assertEqual(sorted(agents), ["checker", "enricher", "harvester", "scout"])
+            for a in agents.values():
+                self.assertEqual(a["permissionMode"], "dontAsk")
+                self.assertTrue(a["prompt"])
+            prompt = (e.work / "prompt.md").read_text()
+            self.assertNotIn("{{", prompt)
+            self.assertIn("BOT_MAX_TURNS", (e.work / "run.env").read_text())
+        finally:
+            e.close()
+
+
+class TestImportArtifact(unittest.TestCase):
+    def test_only_known_files_are_imported(self):
+        e = Env()
+        try:
+            art = Path(e.tmp.name) / "artifact"
+            (art / "work" / "enriched").mkdir(parents=True)
+            (art / "state").mkdir()
+            (art / "work" / "enriched" / "batch-1.json").write_text("[]")
+            (art / "work" / "evil.sh").write_text("rm -rf /")
+            (art / "state" / "backlog.jsonl").write_text('{"company": "X", "website": "https://x.cz", "extra": 1}\nnot json\n')
+            (art / "state" / "sources.yaml").write_text("sources:\n- url: https://a.cz\n  name: A\n  status: todo\n  injected: yes\n")
+            e.run("import_artifact.py", str(art))
+            self.assertTrue((e.work / "enriched" / "batch-1.json").exists())
+            self.assertFalse((e.work / "evil.sh").exists())
+            backlog = [json.loads(x) for x in (e.state / "backlog.jsonl").read_text().splitlines()]
+            self.assertEqual(backlog, [{"company": "X", "website": "https://x.cz", "profile_url": "", "source_url": "",
+                                        "country_hint": "", "added": ""}])
+            self.assertNotIn("injected", (e.state / "sources.yaml").read_text())
+        finally:
+            e.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

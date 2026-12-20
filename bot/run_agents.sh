@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Runs the internErasmus agent network once with Claude Code in headless mode.
+# Used by .github/workflows/internerasmus-bot.yml; you can also run it locally from the
+# repository root after `python3 bot/scripts/fetch_live.py`.
+#
+# Safety: Claude may only run the helper scripts in bot/scripts, search and read the web,
+# and write files under bot/work/. It never sees the Google Sheets token (that is used in a
+# later job) and cannot read credentials, git config or files outside the repository.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# GitHub passes unset secrets as empty strings. An empty ANTHROPIC_API_KEY would still
+# take precedence over the subscription token, so drop empty values.
+if [ -z "${ANTHROPIC_API_KEY:-}" ]; then unset ANTHROPIC_API_KEY; fi
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then unset CLAUDE_CODE_OAUTH_TOKEN; fi
+if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+  echo "::error::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set. See bot/README.md, step 3."
+  exit 1
+fi
+
+python3 bot/scripts/prepare_run.py
+# shellcheck disable=SC1091
+source bot/work/run.env
+
+MODEL_ARGS=()
+if [ -n "${BOT_MODEL:-}" ]; then
+  MODEL_ARGS=(--model "$BOT_MODEL")
+fi
+
+ALLOWED=(
+  "Agent" "Task"
+  "Read(./**)" "Glob" "Grep"
+  "WebSearch" "WebFetch"
+  "Edit(./bot/work/**)"
+  "Bash(python3 bot/scripts/page.py *)"
+  "Bash(python3 bot/scripts/harvest.py *)"
+  "Bash(python3 bot/scripts/sources.py *)"
+  "Bash(python3 bot/scripts/backlog.py *)"
+  "Bash(python3 bot/scripts/stats.py *)"
+  "Bash(python3 bot/scripts/validate.py *)"
+)
+DENIED=(
+  "Read(./.git/**)" "Read(//proc/**)" "Read(//sys/**)" "Read(//etc/**)"
+  "Read(~/.claude/**)" "Read(~/.claude.json)" "Read(~/.config/**)" "Read(~/.ssh/**)"
+  "Bash(curl *)" "Bash(wget *)" "Bash(env *)" "Bash(printenv *)" "Bash(git *)"
+)
+
+# Remove credentials from the environment of every command Claude runs. On Linux this needs a
+# working bubblewrap (the workflow installs it); without it the other limits above still apply.
+if [ -z "${CLAUDE_CODE_SUBPROCESS_ENV_SCRUB:-}" ]; then
+  if command -v bwrap >/dev/null 2>&1 && bwrap --dev-bind / / --unshare-pid true >/dev/null 2>&1; then
+    export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
+  else
+    echo "::warning::bubblewrap is not usable here, so commands run without credential scrubbing."
+    export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=0
+  fi
+fi
+export DISABLE_AUTOUPDATER=1
+
+echo "Starting agents at $(date -u +%H:%M) UTC"
+set +e
+claude -p \
+  --agents bot/work/agents.json \
+  --permission-mode dontAsk \
+  --allowedTools "${ALLOWED[@]}" \
+  --disallowedTools "${DENIED[@]}" \
+  --max-turns "$BOT_MAX_TURNS" \
+  --max-budget-usd "$BOT_MAX_BUDGET_USD" \
+  --output-format stream-json --verbose \
+  --no-session-persistence \
+  "${MODEL_ARGS[@]}" \
+  < bot/work/prompt.md > bot/work/transcript.jsonl 2> bot/work/claude-stderr.log
+status=$?
+set -e
+echo "Agents finished at $(date -u +%H:%M) UTC with exit code $status"
+
+# Short log for the Actions page: the final result event.
+python3 - <<'PY'
+import json
+last = None
+with open("bot/work/transcript.jsonl", encoding="utf-8", errors="replace") as fh:
+    for line in fh:
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "result":
+            last = ev
+if last:
+    print(f"result: {last.get('subtype')}, turns {last.get('num_turns')}, "
+          f"cost ${last.get('total_cost_usd') or 0:.2f}, {round((last.get('duration_ms') or 0) / 60000, 1)} min")
+    print((last.get("result") or "")[:1500])
+else:
+    print("no result event in transcript")
+PY
+
+if [ "$status" -ne 0 ]; then
+  tail -n 20 bot/work/claude-stderr.log || true
+  if ! ls bot/work/enriched/*.json >/dev/null 2>&1; then
+    echo "::error::Claude Code exited with $status and produced no rows."
+    exit "$status"
+  fi
+  echo "::warning::Claude Code exited with $status; keeping the rows it produced."
+fi

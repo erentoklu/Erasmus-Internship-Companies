@@ -1,0 +1,48 @@
+# Directory pages the bot harvests companies from. Managed by bot/scripts/sources.py.
+# status: todo (not started), partial (more pages left), done, failed (could not be read).
+sources:
+- url: https://www.hightechcampus.com
+  name: High Tech Campus Eindhoven
+  country: Netherlands
+  sector: Technology
+  status: done
+  added: '2026-12-20'
+  estimated_companies: 312
+  harvested: 312
+  notes: Collected by hand before the bot existed.
+- url: https://dutchdigitalagencies.com
+  name: Dutch Digital Agencies
+  country: Netherlands
+  sector: Digital agencies
+  status: done
+  added: '2026-12-20'
+  estimated_companies: 147
+  harvested: 147
+  notes: Collected by hand before the bot existed.
+- url: https://photolondon.org
+  name: Photo London
+  country: United Kingdom
+  sector: Photography
+  status: done
+  added: '2026-12-20'
+  estimated_companies: 118
+  harvested: 118
+  notes: Collected by hand before the bot existed.
+- url: https://uptec.up.pt
+  name: UPTEC Porto
+  country: Portugal
+  sector: Technology
+  status: done
+  added: '2026-12-20'
+  estimated_companies: 83
+  harvested: 83
+  notes: Collected by hand before the bot existed.
+- url: https://ppnt.poznan.pl
+  name: Poznan Science and Technology Park
+  country: Poland
+  sector: Technology
+  status: done
+  added: '2026-12-20'
+  estimated_companies: 50
+  harvested: 50
+  notes: Collected by hand before the bot existed.
