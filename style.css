@@ -472,3 +472,60 @@ body {
         font-size: 1.1rem;
     }
 }
+
+/* "Browse by country / field" links under the company list. index.html gets the links from
+   bot/scripts/build_pages.py; the pages they open use internships/pages.css. */
+.site-browse {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 5% 3rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.site-browse h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 1.5rem 0 0.8rem;
+}
+
+.site-browse h2:first-child {
+    margin-top: 0;
+}
+
+.site-browse-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.site-browse-links a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.site-browse-links a:hover,
+.site-browse-links a:focus-visible {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+.site-browse-links span {
+    color: var(--text-muted);
+}
+
+.site-browse-all {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+}
+
+.site-browse-all a {
+    color: var(--accent-text);
+}
