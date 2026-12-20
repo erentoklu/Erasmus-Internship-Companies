@@ -61,8 +61,10 @@ countries:
   - Slovenia
   - Spain
   - Sweden
+  - Switzerland
   - Türkiye
   - Ukraine
+  - United Kingdom
 
 # Farklı yazımları sitedeki yazıma çevirir.
 country_aliases:
@@ -100,12 +102,15 @@ country_aliases:
   Belgique: Belgium
   België: Belgium
   Belgie: Belgium
+  UK: United Kingdom
+  Great Britain: United Kingdom
+  Schweiz: Switzerland
+  Suisse: Switzerland
+  Svizzera: Switzerland
 
-# Sitede filtresi olmayan ama izin verilen ülkeler (mevcut veride var).
-# Bot bunları yazabilir ama öncelik vermez.
-extra_countries:
-  - United Kingdom
-  - Switzerland
+# Sitede filtresi olmayan ama izin verilen ülkeler. Bot bunları yazabilir ama öncelik vermez.
+# (İngiltere ve İsviçre 2027'de Erasmus+'a döndüğü için filtreye taşındı.)
+extra_countries: []
 
 # Link olarak kabul edilmeyen alan adları (dizin siteleri, sosyal medya, iş ilanı siteleri).
 # Kaynak dizinlerin alan adları çalışma sırasında otomatik eklenir.

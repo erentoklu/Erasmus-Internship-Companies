@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-from common import (WORK, blocked_domains, bot_path, domain_matches, is_role_email, known_index,
+from common import (WORK, blocked_domains, bot_path, host_of, is_blocked_link, is_role_email, known_index,
                     load_config, load_taxonomy, max_new, name_key, registrable_domain, write_json,
                     write_jsonl)
 
@@ -167,9 +167,8 @@ def check_row(raw: dict, tax: dict, cfg: dict, blocked: set[str]) -> Row:
         row.errors.append("link missing or not a valid http(s) URL")
         link = ""
     else:
-        dom = registrable_domain(link)
-        if any(domain_matches(dom, b) for b in blocked):
-            row.errors.append(f"link points to a directory or social site ({dom}); use the company's own website")
+        if is_blocked_link(link, blocked):
+            row.errors.append(f"link points to a directory or social site ({host_of(link)}); use the company's own website")
     row.out["link"] = link
     for key in ("website", "careers_url", "source_url", "evidence_url"):
         u = clean_url(r[key])

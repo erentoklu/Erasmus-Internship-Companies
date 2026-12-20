@@ -17,9 +17,10 @@ import collections
 import math
 import sys
 
-from common import (STATE, WORK, blocked_domains, bot_path, domain_matches, known_index,
+from common import (STATE, WORK, blocked_domains, bot_path, is_blocked_link, known_index,
                     load_config, name_key, read_jsonl, registrable_domain, today, write_jsonl,
                     append_jsonl)
+from stats import focus_countries
 
 PATH = STATE / "backlog.jsonl"
 
@@ -43,7 +44,7 @@ def add_items(items: list[dict], country: str, source: str | None) -> int:
         if not company:
             continue
         website = str(it.get("website", "")).strip()
-        if website and any(domain_matches(registrable_domain(website), b) for b in blocked):
+        if website and is_blocked_link(website, blocked):
             website = ""
         row = {
             "company": company,
@@ -100,6 +101,7 @@ def cmd_take(args):
     rows = read_jsonl(PATH)
     idx = known_index(include_backlog=False)
     prio = [c.lower() for c in (cfg.get("target_countries_priority") or [])]
+    focus = [c.lower() for c in focus_countries(cfg)]
     excluded = {c.lower() for c in (cfg.get("excluded_countries") or [])}
     fresh = []
     for r in rows:
@@ -111,7 +113,7 @@ def cmd_take(args):
 
     def rank(r):
         country = (r.get("country_hint") or "").lower()
-        return (0 if country in prio else 1, 0 if r.get("website") else 1, r.get("added", ""))
+        return (0 if country in focus else 1 if country in prio else 2, 0 if r.get("website") else 1, r.get("added", ""))
 
     fresh.sort(key=rank)
     chosen = fresh[: args.n]

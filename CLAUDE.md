@@ -23,5 +23,11 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   again from time to time: never delete, rename or edit it (`test_site.py` checks it).
 - Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
   monthly credits, so avoid needless pushes to main. Bot bookkeeping commits use `[skip netlify]`.
+- `bot/scripts/upkeep.py` fixes rows already on the site (directory-page links, empty contacts) before the
+  agents run; leftovers go to the `fixer` agent and every fix passes `upkeep.py gate`. The Apps Script
+  (`update_live`) writes compare-and-set only: a link only while the cell still holds the old link,
+  contacts only into an empty cell, each change logged with its old value in "Bot Güncellemeler". Keep
+  that rule; never overwrite a value the owner typed. `bot/tests/test_apps_script.py` runs the .gs in Node.
+- The location filter in index.html must list exactly the `countries` of `bot/taxonomy.yaml` (tested).
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
 - The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.

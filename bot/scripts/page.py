@@ -86,6 +86,11 @@ def check_public(url: str) -> None:
 
 
 def polite_wait(host: str) -> None:
+    """Keep HOST_GAP_SECONDS between two requests to the same host, across processes and threads.
+
+    The next free time slot for the host is reserved while the file is locked, and the wait
+    happens after the lock is released, so requests to other hosts are not held up.
+    """
     path = WORK / ".host_times.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a+", encoding="utf-8") as fh:
@@ -95,17 +100,17 @@ def polite_wait(host: str) -> None:
             data = json.loads(fh.read() or "{}")
         except json.JSONDecodeError:
             data = {}
-        last = float(data.get(host, 0))
-        gap = HOST_GAP_SECONDS - (time.time() - last)
-        if gap > 0:
-            time.sleep(gap)
-        data[host] = time.time()
+        now = time.time()
+        slot = max(now, float(data.get(host, 0)) + HOST_GAP_SECONDS)
+        data[host] = slot
         if len(data) > 5000:
             data = dict(sorted(data.items(), key=lambda kv: kv[1])[-2000:])
         fh.seek(0)
         fh.truncate()
         fh.write(json.dumps(data))
         fcntl.flock(fh, fcntl.LOCK_UN)
+    if slot > now:
+        time.sleep(slot - now)
 
 
 def robots_allows(url: str) -> bool:
@@ -263,6 +268,17 @@ def emails_in(soup: BeautifulSoup, text: str) -> list[str]:
     return out
 
 
+def tel_links(soup: BeautifulSoup) -> list[str]:
+    """Phone numbers from tel: links, the most reliable kind."""
+    out = []
+    for a in soup.find_all("a", href=True):
+        if a["href"].lower().startswith("tel:"):
+            p = clean(a["href"][4:].replace("%20", " "))
+            if 8 <= len(re.sub(r"\D", "", p)) <= 15 and p not in out:
+                out.append(p)
+    return out
+
+
 def phones_in(soup: BeautifulSoup, text: str) -> list[str]:
     found = []
     for a in soup.find_all("a", href=True):
@@ -343,8 +359,13 @@ def mode_links(url, args):
         print(f"{item['text'] or '-'} | {item['url']}")
 
 
-def mode_contact(url, args):
-    final, body, _ = fetch(url)
+def contact_info(url: str, max_pages: int = 4, first: tuple[str, bytes] | None = None) -> dict:
+    """E-mails, phones, addresses and careers links from a site's page and its contact pages.
+
+    `first` is the (final_url, body) of `url` when it was already fetched. Raises FetchError when
+    the first page cannot be read.
+    """
+    final, body = first if first else fetch(url)[:2]
     soup = soup_of(body)
     own = registrable_domain(final)
     all_links = links(soup, final)
@@ -360,7 +381,7 @@ def mode_contact(url, args):
             career_pages.append(item["url"])
     careers = [i for i in all_links if CAREERS_RE.search(urlparse(i["url"]).path + " " + i["text"])][:8]
     errors = []
-    for extra in (contact_pages[:3] + career_pages[:1])[: args.max_pages]:
+    for extra in (contact_pages[:3] + career_pages[:1])[:max_pages]:
         try:
             f2, b2, _ = fetch(extra)
             pages.append((f2, soup_of(b2)))
@@ -373,6 +394,7 @@ def mode_contact(url, args):
     for page_url, s in pages:
         result["pages_checked"].append(page_url)
         result["structured_addresses"] += ld_addresses(s)
+        tels = tel_links(s)
         text = page_text(s)
         for e in emails_in(s, text):
             if e not in seen_e:
@@ -383,14 +405,20 @@ def mode_contact(url, args):
         for p in phones_in(s, text):
             if p not in seen_p:
                 seen_p.add(p)
-                result["phones"].append({"phone": p, "source": page_url})
+                result["phones"].append({"phone": p, "source": page_url, "tel_link": clean(p) in tels})
         for line in address_lines(text):
             result["addresses"].append({"text": line, "source": page_url})
     result["addresses"] = result["addresses"][:8]
+    return result
+
+
+def mode_contact(url, args):
+    result = contact_info(url, args.max_pages)
+    careers = result["careers_links"]
     if args.json:
         print(json.dumps(result, ensure_ascii=False))
         return
-    print(f"URL: {final}")
+    print(f"URL: {result['url']}")
     print("Pages checked: " + ", ".join(result["pages_checked"]))
     print("E-mails (role = shared mailbox such as info@ or jobs@; only role mailboxes may be published):")
     for e in result["emails"] or [{"email": "none found"}]:
@@ -409,7 +437,7 @@ def mode_contact(url, args):
     print("Careers links:")
     for c in careers or [{"text": "none found", "url": ""}]:
         print(f"  {c['text'] or '-'} | {c['url']}")
-    for err in errors:
+    for err in result["errors"]:
         print(f"Could not read: {err}")
 
 

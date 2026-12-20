@@ -324,13 +324,17 @@ class TestPrepareRun(unittest.TestCase):
         try:
             e.run("prepare_run.py")
             agents = json.loads((e.work / "agents.json").read_text())
-            self.assertEqual(sorted(agents), ["checker", "enricher", "harvester", "scout"])
+            self.assertEqual(sorted(agents), ["checker", "enricher", "fixer", "harvester", "scout"])
+            self.assertIn("Write", agents["fixer"]["tools"])
             self.assertIn("Write", agents["scout"]["tools"])
             for a in agents.values():
                 self.assertEqual(a["permissionMode"], "dontAsk")
                 self.assertTrue(a["prompt"])
             prompt = (e.work / "prompt.md").read_text()
             self.assertNotIn("{{", prompt)
+            # no company in Spain, Italy, France or Ireland yet: the first three priority countries
+            self.assertIn("Focus countries for this run: Spain, Italy, France", prompt)
+            self.assertIn("fix-queue-N.jsonl", prompt)
             self.assertIn("BOT_MAX_TURNS", (e.work / "run.env").read_text())
         finally:
             e.close()

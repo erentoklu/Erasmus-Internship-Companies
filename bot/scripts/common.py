@@ -240,6 +240,17 @@ def domain_matches(domain: str, blocked: str) -> bool:
     return domain == blocked or domain.endswith("." + blocked)
 
 
+def is_blocked_link(url: str, blocked) -> bool:
+    """True when a link points to a blocked site: a directory, social network or job board.
+
+    Compares the full host as well as the registrable domain, so an entry such as
+    uptec.up.pt blocks https://uptec.up.pt/... without blocking every site under up.pt.
+    """
+    host = host_of(url)
+    dom = registrable_domain(url)
+    return any(domain_matches(host, b) or domain_matches(dom, b) for b in blocked if b)
+
+
 # ---------------------------------------------------------------- live data
 
 def load_live() -> list[dict]:
@@ -264,7 +275,7 @@ def known_index(include_backlog: bool = False) -> dict:
         if key and key not in names:
             names[key] = origin
         dom = registrable_domain(link or "")
-        if dom and not any(domain_matches(dom, b) for b in blocked) and dom not in domains:
+        if dom and not is_blocked_link(link or "", blocked) and dom not in domains:
             domains[dom] = origin
 
     if (WORK / "live.json").exists():

@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import argparse
 import collections
+import re
 import sys
 
-from common import known_index, load_config, load_live, load_taxonomy, name_key, registrable_domain
+from common import WORK, known_index, load_config, load_live, load_taxonomy, name_key, registrable_domain
 
 
 def country_of(location: str, countries: list[str], aliases: dict) -> str | None:
@@ -24,9 +25,37 @@ def country_of(location: str, countries: list[str], aliases: dict) -> str | None
         if c.upper() in upper:
             return c
     for alias, target in aliases.items():
-        if alias.upper() in upper:
+        # whole words only, so that "UK" does not match "Bukarest"
+        if re.search(rf"(?<![A-Z0-9]){re.escape(alias.upper())}(?![A-Z0-9])", upper):
             return target
     return None
+
+
+def country_counts(rows: list[dict], tax: dict) -> collections.Counter:
+    countries = tax["countries"] + tax.get("extra_countries", [])
+    aliases = tax.get("country_aliases", {})
+    counts = collections.Counter()
+    for r in rows:
+        c = country_of(str(r.get("location", "")), countries, aliases)
+        if c:
+            counts[c] += 1
+    return counts
+
+
+def focus_countries(cfg: dict | None = None, tax: dict | None = None) -> list[str]:
+    """The owner's priority countries with the fewest companies on the site (this run's focus)."""
+    cfg = cfg if cfg is not None else load_config()
+    tax = tax if tax is not None else load_taxonomy()
+    excluded = {c.lower() for c in (cfg.get("excluded_countries") or [])}
+    prio = [c for c in (cfg.get("target_countries_priority") or []) if c.lower() not in excluded]
+    if not prio:
+        return []
+    try:
+        n = max(1, int(cfg.get("focus_countries_per_run") or 3))
+    except (TypeError, ValueError):
+        n = 3
+    counts = country_counts(load_live(), tax) if (WORK / "live.json").exists() else collections.Counter()
+    return sorted(prio, key=lambda c: (counts[c], prio.index(c)))[:n]
 
 
 def cmd_coverage(_args):
@@ -56,7 +85,8 @@ def cmd_coverage(_args):
         print("Locations that match no country:", ", ".join(f"{k} ({v})" for k, v in other.most_common(12)))
     prio = cfg.get("target_countries_priority") or []
     if prio:
-        print("Owner's priority countries:", ", ".join(prio))
+        print("Owner's priority countries:", ", ".join(f"{c} ({counts[c]})" for c in prio))
+        print("Focus this run (priority countries with the fewest companies):", ", ".join(focus_countries(cfg, tax)))
     else:
         low = [c for c in sorted(countries, key=lambda x: (counts[x], x)) if c not in excluded][:10]
         print("Suggested focus (fewest companies):", ", ".join(low))
