@@ -345,5 +345,31 @@ class TestImportArtifact(unittest.TestCase):
             e.close()
 
 
+
+class TestCommandSandbox(unittest.TestCase):
+    """The agents must never run on GitHub Actions without Claude Code's command sandbox."""
+
+    def test_workflow_installs_bubblewrap_and_socat(self):
+        import yaml
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "internerasmus-bot.yml").read_text())
+        runs = " ".join(step.get("run", "") for step in wf["jobs"]["agents"]["steps"])
+        self.assertRegex(runs, r"apt-get install[^\n]*\bbubblewrap\b")
+        self.assertRegex(runs, r"apt-get install[^\n]*\bsocat\b")
+
+    def test_run_agents_stops_on_ci_without_sandbox(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            # A PATH with only what the script needs before its sandbox check: no bwrap, no socat.
+            for tool in ("bash", "dirname", "python3"):
+                os.symlink(shutil.which(tool), Path(tmp) / tool)
+            env = {"PATH": tmp, "HOME": tmp, "GITHUB_ACTIONS": "true",
+                   "CLAUDE_CODE_OAUTH_TOKEN": "test-token-not-real", "BOT_MAX_NEW": "1"}
+            res = subprocess.run([str(Path(tmp) / "bash"), str(ROOT / "bot" / "run_agents.sh")],
+                                 cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("command sandbox is not usable", res.stdout)
+        self.assertNotIn("Starting agents", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

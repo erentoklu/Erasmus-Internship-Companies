@@ -52,10 +52,12 @@ jobs:
           curl -fsSL https://claude.ai/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Install bubblewrap (keeps credentials away from the commands Claude runs)
+      - name: Install the command sandbox (keeps credentials away from the commands Claude runs)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
+          # Claude Code's Linux sandbox needs both: bubblewrap isolates each command,
+          # socat carries its network traffic. Without socat no command can run at all.
+          sudo apt-get install -y -qq bubblewrap socat
           # Ubuntu 24.04 blocks unprivileged user namespaces, which bubblewrap needs.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
