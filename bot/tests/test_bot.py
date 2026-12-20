@@ -244,6 +244,18 @@ class TestBacklogAndFinalize(unittest.TestCase):
         report = list(e.runs.glob("*.md"))[0].read_text()
         self.assertIn("Brno Vision Systems", report)
 
+    def test_finalize_reports_clock_minutes_and_refused_calls(self):
+        e = self.e
+        (e.work / "transcript.jsonl").write_text(json.dumps({"type": "result", "num_turns": 3, "duration_ms": 30000}) + "\n")
+        (e.work / "agents_meta.json").write_text(json.dumps({
+            "status": "success", "turns": 10, "cost_usd": 0.76, "minutes": 4.7, "refused_total": 1,
+            "refused": [{"tool": "Bash", "call": "python3 bot/scripts/sources.py add --notes `x` | tail"}]}))
+        e.run("finalize.py")
+        report = list(e.runs.glob("*.md"))[0].read_text()
+        self.assertIn("10 tur, 4.7 dk, maliyet ~0.76 $", report)
+        self.assertIn("## İzin verilmeyen komutlar", report)
+        self.assertIn("- Bash: `python3 bot/scripts/sources.py add --notes 'x' | tail`", report)
+
     def test_finalize_dry_run_marks_nothing(self):
         e = self.e
         (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
@@ -313,6 +325,7 @@ class TestPrepareRun(unittest.TestCase):
             e.run("prepare_run.py")
             agents = json.loads((e.work / "agents.json").read_text())
             self.assertEqual(sorted(agents), ["checker", "enricher", "harvester", "scout"])
+            self.assertIn("Write", agents["scout"]["tools"])
             for a in agents.values():
                 self.assertEqual(a["permissionMode"], "dontAsk")
                 self.assertTrue(a["prompt"])
@@ -331,11 +344,13 @@ class TestImportArtifact(unittest.TestCase):
             (art / "work" / "enriched").mkdir(parents=True)
             (art / "state").mkdir()
             (art / "work" / "enriched" / "batch-1.json").write_text("[]")
+            (art / "work" / "agents_meta.json").write_text('{"minutes": 4.7}')
             (art / "work" / "evil.sh").write_text("rm -rf /")
             (art / "state" / "backlog.jsonl").write_text('{"company": "X", "website": "https://x.cz", "extra": 1}\nnot json\n')
             (art / "state" / "sources.yaml").write_text("sources:\n- url: https://a.cz\n  name: A\n  status: todo\n  injected: yes\n")
             e.run("import_artifact.py", str(art))
             self.assertTrue((e.work / "enriched" / "batch-1.json").exists())
+            self.assertTrue((e.work / "agents_meta.json").exists())
             self.assertFalse((e.work / "evil.sh").exists())
             backlog = [json.loads(x) for x in (e.state / "backlog.jsonl").read_text().splitlines()]
             self.assertEqual(backlog, [{"company": "X", "website": "https://x.cz", "profile_url": "", "source_url": "",
@@ -344,6 +359,80 @@ class TestImportArtifact(unittest.TestCase):
         finally:
             e.close()
 
+
+
+class TestSourcesImport(unittest.TestCase):
+    """The scout adds sources from a JSON file, so free text never goes through the shell."""
+
+    def setUp(self):
+        self.e = Env()
+
+    def tearDown(self):
+        self.e.close()
+
+    def test_import_adds_new_sources(self):
+        e = self.e
+        items = [
+            {"url": "https://park.example/companies", "name": 'Park "A" & Co; $(x)', "country": "Spain",
+             "sector": "Technology", "est": "120", "notes": "links /companies/<slug>/; ?page=2 | JS: no"},
+            {"url": "https://techpark.example/companies/", "name": "Tech Park", "country": "Czechia",
+             "sector": "Technology"},
+            {"url": "https://x.example", "name": "", "country": "Spain", "sector": "Tech"},
+            "not an object",
+        ]
+        path = e.work / "new-sources.json"
+        path.write_text(json.dumps(items), encoding="utf-8")
+        out = e.run("sources.py", "import", str(path)).stdout
+        self.assertIn('added: Park "A" & Co; $(x) https://park.example/companies', out)
+        self.assertIn("already listed: https://techpark.example/companies/", out)
+        self.assertIn("item 3: missing name, skipped", out)
+        self.assertIn("item 4: not a JSON object, skipped", out)
+        self.assertIn("1 new source(s) saved", out)
+        import yaml
+        sources = yaml.safe_load((e.state / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+        self.assertEqual(len(sources), 2)
+        self.assertEqual(sources[1]["status"], "todo")
+        self.assertEqual(sources[1]["estimated_companies"], 120)
+        self.assertEqual(sources[1]["notes"], "links /companies/<slug>/; ?page=2 | JS: no")
+
+    def test_import_refuses_files_outside_work(self):
+        outside = Path(self.e.tmp.name) / "elsewhere.json"
+        outside.write_text("[]", encoding="utf-8")
+        res = self.e.run("sources.py", "import", str(outside), check=False)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("refusing path outside", res.stdout + res.stderr)
+
+
+class TestAgentLog(unittest.TestCase):
+    def test_clock_minutes_and_refused_calls(self):
+        e = Env()
+        try:
+            events = [
+                {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": {
+                    "command": "python3 bot/scripts/sources.py add --url https://a.example --notes \"x | y\""}}]}},
+                {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t1", "is_error": True,
+                                                          "content": "Permission to use Bash has been denied."}]}},
+                {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "t2", "name": "Bash",
+                                                               "input": {"command": "python3 bot/scripts/page.py 'https://b.example'"}}]}},
+                {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t2", "is_error": True,
+                                                          "content": [{"type": "text", "text": "HTTP 404 for https://b.example"}]}]}},
+                {"type": "result", "subtype": "success", "num_turns": 10, "total_cost_usd": 0.76, "duration_ms": 30000,
+                 "result": "4 companies accepted\n::error::text from the agent",
+                 "permission_denials": [{"tool_name": "Bash", "tool_use_id": "t1", "tool_input": {"command": "same call"}},
+                                        {"tool_name": "WebFetch", "tool_use_id": "t3", "tool_input": {"url": "https://c.example"}}]},
+            ]
+            (e.work / "transcript.jsonl").write_text("\n".join(json.dumps(ev) for ev in events) + "\nnot json\n")
+            out = e.run("agent_log.py", "1000", "1282").stdout
+            meta = json.loads((e.work / "agents_meta.json").read_text())
+            self.assertEqual((meta["minutes"], meta["turns"], meta["cost_usd"]), (4.7, 10, 0.76))
+            self.assertEqual([(r["tool"], r["call"]) for r in meta["refused"]], [
+                ("Bash", 'python3 bot/scripts/sources.py add --url https://a.example --notes "x | y"'),
+                ("WebFetch", "https://c.example")])
+            self.assertIn("result: success, turns 10, cost $0.76, 4.7 min", out)
+            self.assertIn("::warning::2 tool call(s) were refused", out)
+            self.assertNotIn("\n::error::", out)  # agent text cannot become a workflow command
+        finally:
+            e.close()
 
 
 class TestCommandSandbox(unittest.TestCase):

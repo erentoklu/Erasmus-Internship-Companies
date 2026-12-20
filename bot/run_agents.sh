@@ -66,6 +66,7 @@ fi
 export DISABLE_AUTOUPDATER=1
 
 echo "Starting agents at $(date -u +%H:%M) UTC"
+started=$(date +%s)
 set +e
 claude -p \
   --agents bot/work/agents.json \
@@ -80,27 +81,12 @@ claude -p \
   < bot/work/prompt.md > bot/work/transcript.jsonl 2> bot/work/claude-stderr.log
 status=$?
 set -e
+finished=$(date +%s)
 echo "Agents finished at $(date -u +%H:%M) UTC with exit code $status"
 
-# Short log for the Actions page: the final result event.
-python3 - <<'PY'
-import json
-last = None
-with open("bot/work/transcript.jsonl", encoding="utf-8", errors="replace") as fh:
-    for line in fh:
-        try:
-            ev = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if ev.get("type") == "result":
-            last = ev
-if last:
-    print(f"result: {last.get('subtype')}, turns {last.get('num_turns')}, "
-          f"cost ${last.get('total_cost_usd') or 0:.2f}, {round((last.get('duration_ms') or 0) / 60000, 1)} min")
-    print((last.get("result") or "")[:1500])
-else:
-    print("no result event in transcript")
-PY
+# Short log for the Actions page (result, cost, minutes, refused tool calls) and
+# bot/work/agents_meta.json for the run report.
+python3 bot/scripts/agent_log.py "$started" "$finished"
 
 if [ "$status" -ne 0 ]; then
   tail -n 20 bot/work/claude-stderr.log || true
