@@ -92,6 +92,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `Main sheet not found` | Apps Script → **Proje Ayarları → Komut dosyası özellikleri** → `MAIN_SHEET_NAME` = ana sekmenin adı. |
 | `not attached to a spreadsheet` | Aynı yere `SPREADSHEET_ID` = tablonun adresindeki uzun kimlik. |
 | `Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY` | 3. adımdaki Claude anahtarı eksik. |
+| `command sandbox is not usable` | Ajanların komut kutusu (bubblewrap ve socat) kurulamamış. Actions kaydında "Install the command sandbox" adımına bak. Bot bu durumda güvenlik için hiç çalışmaz. |
 | Web uygulamasının adresi değişti | Repo → Settings → Secrets and variables → Actions → **Variables** → `SHEET_WEBAPP_URL` = yeni adres (sitedeki `script.js` de güncellenmeli). |
 
 ## Elle çalıştırma (isteğe bağlı)

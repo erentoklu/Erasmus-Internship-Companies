@@ -47,11 +47,19 @@ DENIED=(
 
 # Remove credentials from the environment of every command Claude runs. On Linux this needs a
 # working bubblewrap (the workflow installs it); without it the other limits above still apply.
+# Credential scrubbing runs every command Claude starts in Claude Code's sandbox, which on
+# Linux needs bubblewrap and socat. On GitHub Actions the agents never run without it: the
+# Claude token would otherwise be visible to those commands. Locally, a missing sandbox only
+# prints a warning (set CLAUDE_CODE_SUBPROCESS_ENV_SCRUB yourself to choose).
 if [ -z "${CLAUDE_CODE_SUBPROCESS_ENV_SCRUB:-}" ]; then
-  if command -v bwrap >/dev/null 2>&1 && bwrap --dev-bind / / --unshare-pid true >/dev/null 2>&1; then
+  if command -v bwrap >/dev/null 2>&1 && command -v socat >/dev/null 2>&1 \
+      && bwrap --dev-bind / / --unshare-pid true >/dev/null 2>&1; then
     export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
+  elif [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+    echo "::error::The command sandbox is not usable (bubblewrap or socat missing, or bubblewrap blocked). Stopping so the Claude token is never exposed to commands."
+    exit 1
   else
-    echo "::warning::bubblewrap is not usable here, so commands run without credential scrubbing."
+    echo "warning: the command sandbox is not usable here, so commands run without credential scrubbing." >&2
     export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=0
   fi
 fi
