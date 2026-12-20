@@ -18,9 +18,9 @@ file first, then run `python3 bot/scripts/stats.py categories` once.
    Check that the site really belongs to the company (its name appears there): directories
    sometimes list the park's or a parent group's website instead. If the company was renamed
    or merged into another company, use the current name and say so in `notes`.
-2. **What they do.** `python3 bot/scripts/page.py WEBSITE` (add `--offset 6000` for more).
+2. **What they do.** `python3 bot/scripts/page.py 'WEBSITE'` (add `--offset 6000` for more).
    Decide whether it fits the site (see DATA_RULES). If not, write a skip row.
-3. **Location and contacts.** `python3 bot/scripts/page.py WEBSITE --contact`. It reads the
+3. **Location and contacts.** `python3 bot/scripts/page.py 'WEBSITE' --contact`. It reads the
    contact, imprint and careers pages too. Take the city and country of the office in the
    target country from the structured address or the address lines. Take only shared
    mailboxes (`role=True`, preferably `same_domain=True`) and the main phone number, and set

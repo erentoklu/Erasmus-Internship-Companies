@@ -24,7 +24,14 @@ def load_json(path):
 
 
 def agent_stats() -> dict:
-    """Cost, turns and duration from the final 'result' event of the Claude Code transcript."""
+    """Turns, cost, minutes and refused tool calls of the agents run.
+
+    bot/work/agents_meta.json (written by agent_log.py) is preferred. Without it, fall back to
+    the transcript's final 'result' event, whose duration can be much shorter than the run.
+    """
+    meta = load_json(WORK / "agents_meta.json")
+    if isinstance(meta, dict) and meta:
+        return meta
     stats = {}
     path = WORK / "transcript.jsonl"
     if not path.exists():
@@ -50,6 +57,11 @@ def agent_stats() -> dict:
 
 def md_cell(value: str) -> str:
     return str(value or "").replace("|", "/").replace("\n", " ")
+
+
+def md_code(value: str) -> str:
+    """Inline code for a list item: one line, no backticks."""
+    return "`" + " ".join(str(value or "").split()).replace("`", "'")[:300] + "`"
 
 
 def main():
@@ -137,6 +149,17 @@ def main():
         lines += ["## Reddedilenler", ""]
         for r in rejected[:60]:
             lines.append(f"- {md_cell(r.get('company', '?'))}: {md_cell('; '.join(r.get('errors', [])))}")
+        lines.append("")
+    refused = [r for r in (stats.get("refused") or []) if isinstance(r, dict)]
+    if refused:
+        lines += ["## İzin verilmeyen komutlar", "",
+                  "Ajanlar bu araç çağrılarını çalıştıramadı. Çoğu zaman komutun yazılışından olur; "
+                  "her hafta tekrar ederse bot ayarlarına bakmak gerekir.", ""]
+        for r in refused:
+            lines.append(f"- {md_cell(r.get('tool'))}: {md_code(r.get('call'))}")
+        total = stats.get("refused_total")
+        if isinstance(total, int) and total > len(refused):
+            lines.append(f"- ... ve {total - len(refused)} tane daha")
         lines.append("")
     agent_note = WORK / "summary.md"
     if agent_note.exists():

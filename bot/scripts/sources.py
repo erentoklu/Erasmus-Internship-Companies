@@ -3,6 +3,7 @@
 
   sources.py list [--status todo]
   sources.py add --url URL --name NAME --country COUNTRY --sector SECTOR [--est N] [--notes TEXT]
+  sources.py import bot/work/FILE.json   add every source in a JSON array (written by the scout)
   sources.py update --url URL --status todo|partial|done|failed [--harvested N] [--notes TEXT]
 
 The list lives in bot/state/sources.yaml and is committed after every run.
@@ -10,11 +11,12 @@ The list lives in bot/state/sources.yaml and is committed after every run.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 import yaml
 
-from common import STATE, die, load_yaml, registrable_domain, today
+from common import STATE, WORK, bot_path, die, load_yaml, registrable_domain, rel, today
 
 PATH = STATE / "sources.yaml"
 STATUSES = ("todo", "partial", "done", "failed")
@@ -61,26 +63,71 @@ def cmd_list(args):
               f"{s['url']} | harvested {s.get('harvested', 0)} | {s.get('notes', '')}")
 
 
-def cmd_add(args):
-    sources = load()
-    if find(sources, args.url):
-        print(f"already listed: {args.url}")
-        return 0
-    same_domain = [s for s in sources if registrable_domain(s["url"]) == registrable_domain(args.url)]
+def add_source(sources, url, name, country, sector, est=0, notes="") -> bool:
+    """Append one source unless its URL is already listed. Prints what happened."""
+    if find(sources, url):
+        print(f"already listed: {url}")
+        return False
+    same_domain = [s for s in sources if registrable_domain(s["url"]) == registrable_domain(url)]
     sources.append({
-        "url": norm_url(args.url),
-        "name": args.name.strip(),
-        "country": args.country.strip(),
-        "sector": args.sector.strip(),
+        "url": norm_url(url),
+        "name": name.strip(),
+        "country": country.strip(),
+        "sector": sector.strip(),
         "status": "todo",
         "added": today(),
-        "estimated_companies": args.est,
+        "estimated_companies": est,
         "harvested": 0,
-        "notes": (args.notes or "").strip(),
+        "notes": (notes or "").strip(),
     })
-    save(sources)
     note = f" (note: {len(same_domain)} other source(s) on the same site)" if same_domain else ""
-    print(f"added: {args.name} {args.url}{note}")
+    print(f"added: {name} {url}{note}")
+    return True
+
+
+def cmd_add(args):
+    sources = load()
+    if add_source(sources, args.url, args.name, args.country, args.sector, args.est, args.notes):
+        save(sources)
+    return 0
+
+
+def cmd_import(args):
+    """Add the sources from a JSON file under bot/work/.
+
+    The scout writes the file with its Write tool, so names and notes never have to pass
+    through a shell command line (where quotes or special characters get a command refused).
+    """
+    path = bot_path(args.file, must_be_under=WORK)
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        die(f"cannot read {rel(path)}: {exc}")
+    if isinstance(items, dict):
+        items = [items]
+    if not isinstance(items, list):
+        die(f"{rel(path)}: expected a JSON array of sources")
+    sources = load()
+    added = 0
+    for n, item in enumerate(items, 1):
+        if not isinstance(item, dict):
+            print(f"item {n}: not a JSON object, skipped")
+            continue
+        fields = {k: str(item.get(k) or "").strip() for k in ("url", "name", "country", "sector")}
+        missing = [k for k, v in fields.items() if not v]
+        if missing:
+            print(f"item {n}: missing {', '.join(missing)}, skipped")
+            continue
+        try:
+            est = int(item.get("est") or item.get("estimated_companies") or 0)
+        except (TypeError, ValueError):
+            est = 0
+        if add_source(sources, fields["url"], fields["name"][:200], fields["country"], fields["sector"][:200],
+                      est, str(item.get("notes") or "")[:500]):
+            added += 1
+    if added:
+        save(sources)
+    print(f"{added} new source(s) saved")
     return 0
 
 
@@ -114,6 +161,9 @@ def main():
     p.add_argument("--est", type=int, default=0)
     p.add_argument("--notes")
     p.set_defaults(fn=cmd_add)
+    p = sub.add_parser("import")
+    p.add_argument("file")
+    p.set_defaults(fn=cmd_import)
     p = sub.add_parser("update")
     p.add_argument("--url", required=True)
     p.add_argument("--status", required=True, choices=STATUSES)

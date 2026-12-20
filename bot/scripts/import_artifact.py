@@ -3,7 +3,7 @@
 
   import_artifact.py ARTIFACT_DIR
 
-Copies the batch files, the agents' summary and transcript into bot/work/, and the
+Copies the batch files, the agents' summary, transcript and run figures into bot/work/, and the
 updated source list and backlog into bot/state/ after checking that they parse.
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ def main():
         if small_file(p) and p.name.replace("-", "").replace("_", "").replace(".json", "").isalnum():
             shutil.copyfile(p, WORK / "enriched" / p.name)
             copied.append(f"enriched/{p.name}")
-    for name in ("fixed.json", "summary.md", "transcript.jsonl", "claude-stderr.log"):
+    for name in ("fixed.json", "summary.md", "transcript.jsonl", "claude-stderr.log", "agents_meta.json"):
         p = work_in / name
         if small_file(p):
             shutil.copyfile(p, WORK / name)

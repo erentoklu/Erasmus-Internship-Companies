@@ -125,7 +125,7 @@ def bot_path(arg: str, must_be_under: Path = BOT) -> Path:
     if not p.is_absolute():
         p = ROOT / p
     if not inside(p, must_be_under):
-        die(f"refusing path outside {must_be_under.relative_to(ROOT)}: {arg}")
+        die(f"refusing path outside {rel(must_be_under)}: {arg}")
     return p
 
 

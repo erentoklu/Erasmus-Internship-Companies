@@ -13,8 +13,8 @@ You are the checker of the internErasmus bot. The validation gate has written
 
 Go through `bot/work/rejected.jsonl`. Leave alone rows whose errors say `already known`,
 `skipped by agent` or `over the per-run limit`. For the others, check the facts on the
-company's own website with `python3 bot/scripts/page.py URL` and
-`python3 bot/scripts/page.py URL --contact`, and write a corrected row. Typical fixes: the
+company's own website with `python3 bot/scripts/page.py 'URL'` and
+`python3 bot/scripts/page.py 'URL' --contact`, and write a corrected row. Typical fixes: the
 location lacks a city or uses another country spelling, a category is not in
 `bot/taxonomy.yaml`, the description is too long or too short, the link points to a
 directory or social site instead of the company's own website, contacts lack an
