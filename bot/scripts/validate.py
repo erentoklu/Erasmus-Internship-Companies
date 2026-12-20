@@ -6,8 +6,9 @@
                            bot/work/validated.jsonl, bot/work/rejected.jsonl and
                            bot/work/validation_summary.json
 
-The website shows these values without escaping, so anything that could be read
-as HTML or script is removed or rejected here. This step does not use an LLM.
+The website escapes these values itself (escapeHTML in script.js), but anything that
+could be read as HTML or script is still removed or rejected here, as a second layer.
+This step does not use an LLM.
 """
 from __future__ import annotations
 
