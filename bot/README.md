@@ -3,20 +3,33 @@
 Her pazartesi sabahı (İstanbul saatiyle 07:17) kendiliğinden çalışır, sitede olmayan yeni şirketleri
 bulur, her birini kendi web sitesinde kontrol eder ve doğrudan Google Sheets'teki ana tabloya yazar.
 Site zaten o tablodan beslendiği için yeni şirketler "Recently Added" sekmesinde görünür.
+Ayrıca sitede zaten olan şirketlerin eksiklerini kapatır: linki bir dizin sayfasına giden şirketlere
+kendi sitesini, iletişim bilgisi boş olanlara kendi sitesindeki genel e-postayı yazar.
 Sitenin kendi dosyalarına (index.html, script.js, style.css) dokunmaz.
 
 ## Nasıl çalışır
 
-1. **Kaşif** (`scout`): sitede az şirket olan ülkelerde teknoloji parkı, küme (cluster), kuluçka merkezi,
-   tasarım derneği gibi şirket listesi yayınlayan sayfaları bulur.
-2. **Toplayıcı** (`harvester`): bu listelerden şirket adlarını ve web sitelerini çeker, sitede zaten
-   olanları eler, kalanları kuyruğa (`bot/state/backlog.jsonl`) koyar.
-3. **Zenginleştirici** (`enricher`, aynı anda 4 tane): kuyruktaki her şirketin kendi sitesini okur;
+1. **Bakım** (yapay zekâ yok, `bot/scripts/upkeep.py`): sitedeki şirketlerden linki bir dizin sayfasına
+   (High Tech Campus, Dutch Digital Agencies, Photo London, UPTEC, PPNT profil sayfaları) gidenlerin
+   kendi sitesini o profil sayfasından bulur ve sitenin gerçekten o şirkete ait olduğunu kontrol eder.
+   İletişim bilgisi boş olan şirketlerin kendi sitesinde `careers@`, `jobs@`, `info@` gibi ortak
+   e-postaları arar. Her çalışmada en fazla 80 link ve 80 iletişim.
+2. **Kaşif** (`scout`): öncelikli ülkelerde (`bot/config.yaml`, şimdi İspanya, İtalya, Fransa, İrlanda)
+   teknoloji parkı, küme (cluster), kuluçka merkezi, tasarım derneği gibi şirket listesi yayınlayan
+   sayfaları bulur. Her çalışmada bu ülkelerden sitede en az şirketi olan üçüne odaklanır.
+3. **Toplayıcı** (`harvester`): bu listelerden şirket adlarını ve web sitelerini çeker, sitede zaten
+   olanları eler, kalanları kuyruğa (`bot/state/backlog.jsonl`) koyar. Kuyruktan önce odak ülkelerin
+   şirketleri alınır.
+4. **Zenginleştirici** (`enricher`, aynı anda 4 tane): kuyruktaki her şirketin kendi sitesini okur;
    şehir, ülke, kategori, açıklama, uygun bölümler, `info@` gibi ortak e-posta, telefon ve linki yazar.
-4. **Doğrulama** (yapay zekâ yok, `bot/scripts/validate.py`): HTML ve script temizliği, ülke ve kategori
-   kontrolü, dizin ya da sosyal medya linklerini reddetme, kişisel e-postaları silme, tekrar kontrolü.
-5. **Denetçi** (`checker`): reddedilen ama düzeltilebilen kayıtları düzeltir, birkaç kaydı yeniden kontrol eder.
-6. **Yayıncı** (`bot/scripts/publish.py`): kayıtları Apps Script üzerinden tabloya yazar.
+5. **Düzeltici** (`fixer`): bakım adımının bulamadığı linkleri (profil sayfasında site yazmayan şirketler,
+   linki hiç olmayanlar) web'de arayarak bulur. Her çalışmada en fazla 15 şirket.
+6. **Doğrulama** (yapay zekâ yok, `bot/scripts/validate.py` ve `upkeep.py gate`): HTML ve script temizliği,
+   ülke ve kategori kontrolü, dizin ya da sosyal medya linklerini reddetme, kişisel e-postaları silme,
+   tekrar kontrolü. Düzeltmelerde ayrıca: şirket adı sitedekiyle aynı mı, e-posta şirketin kendi alan
+   adında mı, iki şirkete aynı site verilmiş mi.
+7. **Denetçi** (`checker`): reddedilen ama düzeltilebilen kayıtları düzeltir, birkaç kaydı yeniden kontrol eder.
+8. **Yayıncı** (`bot/scripts/publish.py`): yeni şirketleri ve düzeltmeleri Apps Script üzerinden tabloya yazar.
 
 Ajanların talimatları `.claude/agents/` klasöründe, veri kuralları `bot/DATA_RULES.md` dosyasında.
 
@@ -73,6 +86,42 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
   sekmesine yazar; `onay` kutusunu işaretlediklerini bir sonraki çalışmada siteye taşır. Beklemek
   istemezsen Apps Script'te `ieBot_publishApprovedNow` fonksiyonunu çalıştır.
 - **Kategoriler** `bot/taxonomy.yaml` dosyasında. Bot yalnızca bu listedeki ana kategorileri kullanır.
+- **Ülkeler** de `bot/taxonomy.yaml` dosyasında (`countries`). Sitedeki konum filtresi bu listeden üretilir
+  (aşağıdaki "Filtre ayarları"). İngiltere ve İsviçre 2027'de Erasmus+'a geri döndüğü için listede.
+
+## Sitedeki şirketlerin düzeltilmesi
+
+- **Senin yazdığın hiçbir değer değişmez.** Link yalnızca hücrede hâlâ eski dizin linki duruyorsa, iletişim
+  yalnızca hücre boşsa yazılır. Bot çalışırken sen o hücreyi değiştirdiysen dokunmaz ve raporda söyler.
+- **Ne değişti?** Her değişiklik, eski değeriyle birlikte tablodaki **Bot Güncellemeler** sekmesine yazılır
+  (tarih, site_id, şirket, alan, eski, yeni, kanıt sayfası). Raporun "Mevcut şirketlerin bakımı" bölümünde
+  sayılar ve bu sekmenin linki var.
+- **Bir düzeltmeyi geri almak için** Bot Güncellemeler'deki `eski` değeri kopyalayıp ana tablodaki aynı
+  hücreye yapıştır. Bot o şirketin o alanına bir daha dokunmaz.
+- **Ayarlar** `bot/config.yaml` dosyasında: `upkeep_links_per_run` ve `upkeep_contacts_per_run` (bir
+  çalışmada en fazla kaç link ve iletişim, şimdi 80), `upkeep_agent_per_run` (düzelticiye en fazla kaç
+  şirket, şimdi 15; Claude kullanımından düşer). 0 yazarsan o iş yapılmaz.
+- `publish_mode: review` iken düzeltmeler ana tabloya yazılmaz, yalnızca Bot Güncellemeler'e `öneri`
+  olarak listelenir.
+
+### Apps Script'i güncelle (bu özellik için bir kez)
+
+Düzeltmeleri tabloya yazabilmesi için Apps Script'teki `BotWebhook` dosyasının yeni sürümü gerekir.
+Güncellemezsen bot hiçbir şeyi bozmaz: düzeltmeler `bot/state/pending_updates.jsonl` dosyasında bekler,
+rapor "Apps Script güncellemesi gerekiyor" der ve güncellediğin haftaki çalışmada yazılır.
+
+1. GitHub'da repoyu aç → `bot` klasörü → `apps_script` → `BotWebhook.gs` dosyasına tıkla.
+2. Dosyanın sağ üstündeki **Copy raw file** düğmesine bas (üst üste iki kare simgesi). Bütün dosya kopyalanır.
+3. Sitenin verisinin olduğu Google Sheets dosyasını aç → üst menüden **Uzantılar** → **Apps Script**.
+4. Soldaki **Dosyalar** listesinde **BotWebhook.gs** dosyasına tıkla.
+5. Kodun içine tıkla, **Ctrl+A** ile hepsini seç, **Delete** ile sil, **Ctrl+V** ile yeni kodu yapıştır.
+6. Üstteki **Projeyi kaydet** (disket simgesi) düğmesine bas ya da **Ctrl+S**.
+7. Sağ üstteki mavi **Dağıt** düğmesi → **Dağıtımları yönet**.
+8. Açılan pencerede solda mevcut web uygulaması seçili olur; üstteki **kalem simgesine (Düzenle)** bas.
+9. **Sürüm** kutusunu aç → **Yeni sürüm** seç → alttaki **Dağıt** düğmesine bas → **Bitti**.
+   **Yeni dağıtım** oluşturma; o yeni bir adres verir ve site bozulur.
+
+`ieBot_setup`'ı yeniden çalıştırmana gerek yok: anahtar aynı kalır, yeni izin istenmez.
 
 ## Ülke ve alan sayfaları (Google için)
 
@@ -139,6 +188,7 @@ kaç sayfanın dizine girdiğini gösterir.
   içindeki yardımcıları çalıştırabilir, web'de arama yapıp sayfa okuyabilir ve `bot/work/` klasörüne yazabilir.
 - Tabloya yazan ikinci iş yapay zekâ kullanmaz; yalnızca doğrulamadan geçen satırları gönderir.
 - Bot sadece `info@`, `jobs@`, `hr@` gibi ortak e-postaları yazar, kişilere ait e-postaları siler.
+  Sitedeki bir şirkete e-posta eklerken yalnızca şirketin kendi alan adındaki ortak adresleri kullanır.
 - Web sayfası okurken `robots.txt` kurallarına uyar ve aynı siteye arka arkaya istek atmaz.
 - `SHEET_BOT_TOKEN` sızdıysa Apps Script'te `ieBot_rotateToken` çalıştır ve GitHub'daki secret'ı yeni anahtarla değiştir.
 
@@ -153,6 +203,8 @@ kaç sayfanın dizine girdiğini gösterir.
 | `Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY` | 3. adımdaki Claude anahtarı eksik. |
 | `command sandbox is not usable` | Ajanların komut kutusu (bubblewrap ve socat) kurulamamış. Actions kaydında "Install the command sandbox" adımına bak. Bot bu durumda güvenlik için hiç çalışmaz. |
 | Raporda "İzin verilmeyen komutlar" bölümü | Ajanlar bir komutu yazılışı yüzünden çalıştıramamış; komut bölümde yazılı. Bir kez görünmesi sorun değil, her hafta tekrar ederse ajan talimatı ya da `bot/run_agents.sh` içindeki izinler düzeltilmeli. |
+| Raporda "Apps Script güncellemesi gerekiyor" | "Apps Script'i güncelle" adımları yapılmamış ya da 9. adımda yeni sürüm dağıtılmamış. |
+| Raporda "iletişim (contacts) sütunu yok" | O şirketin satırı `contacts` sütunu olmayan bir sekmede. İstersen o sekmeye `contacts` başlıklı bir sütun ekle. |
 | Web uygulamasının adresi değişti | Repo → Settings → Secrets and variables → Actions → **Variables** → `SHEET_WEBAPP_URL` = yeni adres (sitedeki `script.js` de güncellenmeli). |
 
 ## Elle çalıştırma (isteğe bağlı)
@@ -160,9 +212,12 @@ kaç sayfanın dizine girdiğini gösterir.
 ```bash
 pip install -r bot/requirements.txt
 python3 bot/scripts/fetch_live.py          # canlı listeyi indir
+python3 bot/scripts/upkeep.py auto         # sitedeki şirketlerin linki ve iletişimi (yapay zekâ yok)
 bash bot/run_agents.sh                      # ajanlar (ANTHROPIC_API_KEY ya da CLAUDE_CODE_OAUTH_TOKEN gerekir)
 python3 bot/scripts/validate.py gate        # doğrulama
 python3 bot/scripts/publish.py append       # tabloya yaz (SHEET_BOT_TOKEN gerekir)
+python3 bot/scripts/upkeep.py gate          # düzeltmelerin kontrolü
+python3 bot/scripts/publish.py update      # düzeltmeleri tabloya yaz (SHEET_BOT_TOKEN gerekir)
 python3 bot/scripts/finalize.py             # rapor
 python3 bot/scripts/build_pages.py          # ülke ve alan sayfaları (--check: sadece rapor)
 python3 -m unittest discover -s bot/tests   # testler

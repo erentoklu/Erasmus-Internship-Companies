@@ -3,8 +3,9 @@
 
   import_artifact.py ARTIFACT_DIR
 
-Copies the batch files, the agents' summary, transcript and run figures into bot/work/, and the
-updated source list and backlog into bot/state/ after checking that they parse.
+Copies the batch files, the fixes for existing companies, the agents' summary, transcript and run
+figures into bot/work/, and the updated source list and backlog into bot/state/ after checking that
+they parse.
 """
 from __future__ import annotations
 
@@ -42,12 +43,14 @@ def main():
     work_in, state_in = root / "work", root / "state"
     copied = []
 
-    (WORK / "enriched").mkdir(parents=True, exist_ok=True)
-    for p in sorted((work_in / "enriched").glob("*.json")) if (work_in / "enriched").is_dir() else []:
-        if small_file(p) and p.name.replace("-", "").replace("_", "").replace(".json", "").isalnum():
-            shutil.copyfile(p, WORK / "enriched" / p.name)
-            copied.append(f"enriched/{p.name}")
-    for name in ("fixed.json", "summary.md", "transcript.jsonl", "claude-stderr.log", "agents_meta.json"):
+    for folder in ("enriched", "updates"):
+        (WORK / folder).mkdir(parents=True, exist_ok=True)
+        for p in sorted((work_in / folder).glob("*.json")) if (work_in / folder).is_dir() else []:
+            if small_file(p) and p.name.replace("-", "").replace("_", "").replace(".json", "").isalnum():
+                shutil.copyfile(p, WORK / folder / p.name)
+                copied.append(f"{folder}/{p.name}")
+    for name in ("fixed.json", "summary.md", "transcript.jsonl", "claude-stderr.log", "agents_meta.json",
+                 "upkeep_misses.jsonl", "upkeep_summary.json"):
         p = work_in / name
         if small_file(p):
             shutil.copyfile(p, WORK / name)

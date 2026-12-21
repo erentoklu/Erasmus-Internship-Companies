@@ -38,6 +38,7 @@ ALLOWED=(
   "Bash(python3 bot/scripts/backlog.py *)"
   "Bash(python3 bot/scripts/stats.py *)"
   "Bash(python3 bot/scripts/validate.py *)"
+  "Bash(python3 bot/scripts/upkeep.py *)"
 )
 DENIED=(
   "Read(./.git/**)" "Read(//proc/**)" "Read(//sys/**)" "Read(//etc/**)"
@@ -64,6 +65,12 @@ if [ -z "${CLAUDE_CODE_SUBPROCESS_ENV_SCRUB:-}" ]; then
   fi
 fi
 export DISABLE_AUTOUPDATER=1
+
+# Upkeep of companies already on the site, without AI: the company's own website instead of a
+# directory page, shared e-mail addresses for empty contacts. Links it cannot find go to the fixer
+# agent through bot/work/fix-queue-N.jsonl. A failure here must not stop the search for new companies.
+echo "Upkeep without AI started at $(date -u +%H:%M) UTC"
+python3 bot/scripts/upkeep.py auto || echo "::warning::upkeep.py auto failed; the agents run without it."
 
 echo "Starting agents at $(date -u +%H:%M) UTC"
 started=$(date +%s)

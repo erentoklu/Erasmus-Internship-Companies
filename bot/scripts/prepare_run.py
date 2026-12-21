@@ -18,6 +18,7 @@ import sys
 import yaml
 
 from common import BOT, ROOT, WORK, load_config, max_new, today
+from stats import focus_countries
 
 
 def parse_agent(path):
@@ -58,6 +59,7 @@ def render_prompt(cfg: dict) -> str:
         "PARALLEL": str(cfg.get("parallel_enrichers", 4)),
         "MAX_SOURCES": str(cfg.get("max_sources_per_run", 2)),
         "MIN_SOURCES": str(cfg.get("min_new_sources_in_queue", 3)),
+        "FOCUS": ", ".join(focus_countries(cfg)) or "none set (choose by coverage)",
         "PRIORITY": ", ".join(cfg.get("target_countries_priority") or []) or "none (choose by coverage)",
         "EXCLUDED": ", ".join(cfg.get("excluded_countries") or []) or "none",
     }

@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
-from common import (WORK, blocked_domains, bot_path, domain_matches, name_key, read_jsonl,
+from common import (WORK, blocked_domains, bot_path, is_blocked_link, name_key, read_jsonl,
                     registrable_domain, rel, write_jsonl)
 from page import FetchError, clean, fetch, links, soup_of
 
@@ -54,7 +54,7 @@ def is_candidate_website(url: str, blocked: set[str]) -> bool:
     dom = registrable_domain(url)
     if not dom or any(s in url.lower() for s in SOCIAL):
         return False
-    return not any(domain_matches(dom, b) for b in blocked)
+    return not is_blocked_link(url, blocked)
 
 
 def page_urls(args) -> list[str]:

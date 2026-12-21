@@ -6,17 +6,29 @@
  * Step-by-step guide: bot/README.md in the GitHub repository.
  *
  * The GitHub Actions bot sends POST requests with JSON: {token, action, run_id, rows}.
- *   ping              -> checks the token, returns sheet names and the review sheet link
+ *   ping              -> checks the token, returns sheet names, the review sheet link and the
+ *                        actions this version knows
  *   append_review     -> writes new companies to the "Bot İnceleme" sheet for your approval
  *   append_live       -> writes new companies straight to the main sheet (publish_mode: live)
  *   publish_approved  -> moves the rows you ticked in "Bot İnceleme" to the main sheet
+ *   update_live       -> fixes companies already on the site: replaces a link that still points
+ *                        to a directory page, fills contacts that are still empty. Every change
+ *                        is listed in the "Bot Güncellemeler" sheet with the old value.
+ *   update_review     -> lists the same fixes in "Bot Güncellemeler" without changing the main
+ *                        sheet (publish_mode: review)
  *
  * Nothing here changes your doGet, so the website keeps working exactly as before.
  * Written in plain ES5 so it runs on both Apps Script runtimes.
  */
 
 var IEBOT = {
+  VERSION: 2,
   REVIEW_SHEET_NAME: 'Bot İnceleme',
+  UPDATE_SHEET_NAME: 'Bot Güncellemeler',
+  UPDATE_HEADERS: ['tarih', 'durum', 'site_id', 'company', 'alan', 'eski', 'yeni', 'kanit', 'guven',
+    'notlar', 'run_id'],
+  STATUS_UPDATED: 'güncellendi',
+  STATUS_SUGGESTED: 'öneri',
   REVIEW_HEADERS: ['onay', 'durum', 'company', 'location', 'category', 'subcategory', 'subcategory2',
     'description', 'requirements', 'contacts', 'link', 'careers_url', 'source_url', 'evidence_url',
     'confidence', 'notes', 'run_id', 'added_at', 'site_id'],
@@ -47,6 +59,8 @@ function doPost(e) {
       else if (body.action === 'append_review') out = ieBot_appendReview_(rows, runId);
       else if (body.action === 'append_live') out = ieBot_appendLive_(rows, runId);
       else if (body.action === 'publish_approved') out = ieBot_publishApproved_();
+      else if (body.action === 'update_live') out = ieBot_updateRows_(rows, runId, true);
+      else if (body.action === 'update_review') out = ieBot_updateRows_(rows, runId, false);
       else out = {ok: false, error: 'unknown action'};
     } finally {
       lock.releaseLock();
@@ -119,6 +133,8 @@ function ieBot_ping_() {
   var review = ieBot_reviewSheet_(false);
   return {
     ok: true,
+    version: IEBOT.VERSION,
+    actions: ['ping', 'append_review', 'append_live', 'publish_approved', 'update_live', 'update_review'],
     main_sheet: main.getName(),
     main_rows: main.getLastRow() - 1,
     review_url: review ? review.getParent().getUrl() + '#gid=' + review.getSheetId() : '',
@@ -205,6 +221,89 @@ function ieBot_publishApproved_() {
   }), duplicates: dupes.length};
 }
 
+/**
+ * Fixes companies that are already on the site. Each row: {id, company, old_link, link, contacts,
+ * evidence_url, confidence, notes}. A link is only replaced while the cell still holds old_link,
+ * and contacts are only written into an empty cell, so nothing you typed is overwritten.
+ * The row is looked up by id in every sheet with id, company and link columns, and the company
+ * name must still match. apply=false only lists the fixes in the "Bot Güncellemeler" sheet.
+ */
+function ieBot_updateRows_(rows, runId, apply) {
+  var byId = {};
+  var sheets = ieBot_dataSheets_();
+  for (var s = 0; s < sheets.length; s++) {
+    var sh = sheets[s];
+    if (sh.getLastRow() < 2) continue;
+    var table = {sheet: sh, hdr: ieBot_headers_(sh),
+      data: sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues()};
+    for (var i = 0; i < table.data.length; i++) {
+      var key = ieBot_trim_(table.data[i][table.hdr.id]);
+      if (!key) continue;
+      if (!byId['#' + key]) byId['#' + key] = [];
+      byId['#' + key].push({table: table, idx: i});
+    }
+  }
+  var updated = [], skipped = [], log = [];
+  var now = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Europe/Istanbul', 'yyyy-MM-dd HH:mm');
+  for (var k = 0; k < rows.length; k++) {
+    var u = rows[k] || {};
+    var id = ieBot_trim_(u.id);
+    var hits = id ? byId['#' + id] || [] : [];
+    if (!hits.length) { skipped.push({id: id, field: '', reason: 'id not found'}); continue; }
+    var hit = null;
+    for (var h = 0; h < hits.length && !hit; h++) {
+      var name = hits[h].table.data[hits[h].idx][hits[h].table.hdr.company];
+      if (ieBot_nameKey_(u.company) && ieBot_nameKey_(name) === ieBot_nameKey_(u.company)) hit = hits[h];
+    }
+    if (!hit) { skipped.push({id: id, field: '', reason: 'company changed'}); continue; }
+    var hdr = hit.table.hdr;
+    var row = hit.table.data[hit.idx];
+    var changes = [];
+    var link = ieBot_clean_(u.link);
+    if (link) {
+      if (!/^https?:\/\/[^\s]+$/i.test(link)) {
+        skipped.push({id: id, field: 'link', reason: 'bad link'});
+      } else if (ieBot_trim_(row[hdr.link]) !== ieBot_trim_(u.old_link)) {
+        skipped.push({id: id, field: 'link', reason: 'changed'});
+      } else {
+        changes.push({field: 'link', col: hdr.link, value: link});
+      }
+    }
+    var contacts = ieBot_clean_(u.contacts);
+    if (contacts) {
+      if (hdr.contacts === undefined) {
+        skipped.push({id: id, field: 'contacts', reason: 'no contacts column'});
+      } else if (ieBot_trim_(row[hdr.contacts]) !== '') {
+        skipped.push({id: id, field: 'contacts', reason: 'changed'});
+      } else {
+        changes.push({field: 'contacts', col: hdr.contacts, value: contacts});
+      }
+    }
+    for (var c = 0; c < changes.length; c++) {
+      var ch = changes[c];
+      var old = String(row[ch.col] === null || row[ch.col] === undefined ? '' : row[ch.col]);
+      if (apply) {
+        var cell = hit.table.sheet.getRange(hit.idx + 2, ch.col + 1);
+        cell.setNumberFormat('@');
+        cell.setValue(ch.value);
+        row[ch.col] = ch.value;
+      }
+      updated.push({id: id, field: ch.field, old: old, value: ch.value});
+      log.push([now, apply ? IEBOT.STATUS_UPDATED : IEBOT.STATUS_SUGGESTED, id, ieBot_clean_(row[hdr.company]),
+        ch.field, old, ch.value, ieBot_clean_(u.evidence_url), ieBot_clean_(u.confidence),
+        ieBot_clean_(u.notes), runId]);
+    }
+  }
+  var sheet = ieBot_updateSheet_(log.length > 0);
+  if (sheet && log.length) {
+    var start = sheet.getLastRow() + 1;
+    sheet.getRange(start, 1, log.length, IEBOT.UPDATE_HEADERS.length).setNumberFormat('@');
+    sheet.getRange(start, 1, log.length, IEBOT.UPDATE_HEADERS.length).setValues(log);
+  }
+  return {ok: true, applied: apply, updated: updated, skipped: skipped,
+    log_url: sheet ? sheet.getParent().getUrl() + '#gid=' + sheet.getSheetId() : ''};
+}
+
 // ------------------------------------------------------------------ sheets
 
 function ieBot_mainSpreadsheet_() {
@@ -227,15 +326,31 @@ function ieBot_mainSheet_() {
   var best = null;
   var sheets = ss.getSheets();
   for (var i = 0; i < sheets.length; i++) {
-    var sh = sheets[i];
-    if (sh.getName().indexOf(IEBOT.REVIEW_SHEET_NAME) === 0 || sh.getLastColumn() < 3) continue;
-    var h = ieBot_headers_(sh);
-    if (h.id !== undefined && h.company !== undefined && h.link !== undefined) {
-      if (!best || sh.getLastRow() > best.getLastRow()) best = sh;
-    }
+    if (ieBot_isDataSheet_(sheets[i]) && (!best || sheets[i].getLastRow() > best.getLastRow())) best = sheets[i];
   }
   if (!best) throw new Error('Main sheet not found (needs id, company and link columns): add the script property MAIN_SHEET_NAME.');
   return best;
+}
+
+/** The main sheet first, then every other sheet with id, company and link columns (for fixes). */
+function ieBot_dataSheets_() {
+  var main = ieBot_mainSheet_();
+  var out = [main];
+  var sheets = main.getParent().getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getSheetId() !== main.getSheetId() && ieBot_isDataSheet_(sheets[i])) out.push(sheets[i]);
+  }
+  return out;
+}
+
+/** A sheet with id, company and link columns that is not one of the bot's own sheets. */
+function ieBot_isDataSheet_(sheet) {
+  var name = sheet.getName();
+  if (name.indexOf(IEBOT.REVIEW_SHEET_NAME) === 0 || name === IEBOT.UPDATE_SHEET_NAME || sheet.getLastColumn() < 3) {
+    return false;
+  }
+  var h = ieBot_headers_(sheet);
+  return h.id !== undefined && h.company !== undefined && h.link !== undefined;
 }
 
 function ieBot_reviewSheet_(create) {
@@ -252,6 +367,21 @@ function ieBot_reviewSheet_(create) {
     if (rid && single.length > 1 && single[0].getName() !== IEBOT.REVIEW_SHEET_NAME && single[0].getLastRow() === 0) {
       ss.deleteSheet(single[0]);
     }
+  }
+  return sh;
+}
+
+/** The change log. It lives next to the review sheet, so it never shows on the website. */
+function ieBot_updateSheet_(create) {
+  var rid = PropertiesService.getScriptProperties().getProperty('REVIEW_SPREADSHEET_ID');
+  var ss = rid ? SpreadsheetApp.openById(rid) : ieBot_mainSpreadsheet_();
+  var sh = ss.getSheetByName(IEBOT.UPDATE_SHEET_NAME);
+  if (!sh && create) {
+    sh = ss.insertSheet(IEBOT.UPDATE_SHEET_NAME, ss.getSheets().length);
+    sh.getRange(1, 1, 1, IEBOT.UPDATE_HEADERS.length).setValues([IEBOT.UPDATE_HEADERS]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(6, 320);
+    sh.setColumnWidth(7, 320);
   }
   return sh;
 }
@@ -366,6 +496,10 @@ function ieBot_cleanRow_(raw) {
     if (out[urlKeys[u]] && !/^https?:\/\/[^\s]+$/i.test(out[urlKeys[u]])) out[urlKeys[u]] = '';
   }
   return out;
+}
+
+function ieBot_trim_(value) {
+  return String(value === null || value === undefined ? '' : value).replace(/^\s+|\s+$/g, '');
 }
 
 function ieBot_nameKey_(name) {

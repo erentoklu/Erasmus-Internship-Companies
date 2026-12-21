@@ -137,6 +137,17 @@ jobs:
           BOT_RUN_ID: ${{ github.run_id }}
         run: python3 bot/scripts/publish.py append
 
+      - name: Check fixes to companies already on the site (no AI)
+        run: python3 bot/scripts/upkeep.py gate
+
+      - name: Write the fixes to Google Sheets
+        if: ${{ !inputs.dry_run }}
+        env:
+          SHEET_BOT_TOKEN: ${{ secrets.SHEET_BOT_TOKEN }}
+          SHEET_WEBAPP_URL: ${{ vars.SHEET_WEBAPP_URL }}
+          BOT_RUN_ID: ${{ github.run_id }}
+        run: python3 bot/scripts/publish.py update
+
       - name: Report and bookkeeping
         if: always()
         env:
@@ -168,5 +179,9 @@ jobs:
             bot/work/validation_summary.json
             bot/work/publish_result.json
             bot/work/approved_result.json
+            bot/work/updates_validated.jsonl
+            bot/work/updates_rejected.jsonl
+            bot/work/updates_summary.json
+            bot/work/update_result.json
           retention-days: 30
           if-no-files-found: ignore

@@ -22,12 +22,29 @@ enricher_batch_size: 8
 # Aynı anda en fazla kaç zenginleştirici çalışsın.
 parallel_enrichers: 4
 
-# Öncelikli ülkeler. Boş bırakırsan bot, sitede en az şirketi olan ülkelere kendisi öncelik verir.
-# Örnek: [Spain, Czechia, Sweden]
-target_countries_priority: []
+# Öncelikli ülkeler. Bot her çalışmada bunlardan sitede en az şirketi olan birkaçına odaklanır:
+# kaşif o ülkelerde yeni kaynak arar, kuyruktan önce o ülkelerin şirketleri alınır. Bir ülke
+# yetiştikçe odak kendiliğinden sıradakine geçer. Boş bırakırsan bot, sitede en az şirketi olan
+# ülkelere kendisi öncelik verir. Örnek: [Spain, Czechia, Sweden]
+target_countries_priority: [Spain, Italy, France, Ireland]
+
+# Bir çalışmada kaç öncelikli ülkeye odaklanılsın.
+focus_countries_per_run: 3
 
 # Hiç aranmayacak ülkeler.
 excluded_countries: []
+
+# --- Sitedeki şirketlerin bakımı (her çalışmada, yeni şirket aramadan önce) ---
+# Linki bir dizin sayfasına (High Tech Campus, Photo London, UPTEC...) giden ya da linki olmayan
+# şirketlere kendi sitesi, iletişim bilgisi boş şirketlere kendi sitesindeki genel e-posta
+# (careers@, info@...). Bot önce yapay zekâ kullanmadan dener; bulamadığı linkleri "fixer"
+# ajanına verir. Senin yazdığın bir değer asla değiştirilmez: link yalnızca hâlâ dizine gidiyorsa,
+# iletişim yalnızca boşsa yazılır. Her değişiklik eski değeriyle "Bot Güncellemeler" sayfasına
+# kaydedilir. 0 yazarsan o iş yapılmaz.
+upkeep_links_per_run: 80
+upkeep_contacts_per_run: 80
+# Otomatik bulunamayan linklerden bir çalışmada en fazla kaçı ajana verilsin (Pro kullanımı harcar).
+upkeep_agent_per_run: 15
 
 # Ajanların kullanacağı model. "inherit" = Claude Code'un varsayılanı (ya da BOT_MODEL değişkeni).
 # Maliyeti düşürmek istersen örneğin enricher için "sonnet" veya "haiku" yazabilirsin.
@@ -36,6 +53,7 @@ models:
   harvester: inherit
   enricher: inherit
   checker: inherit
+  fixer: inherit
 
 # Bir çalışmanın harcayabileceği en yüksek tutar (ABD doları). Aşılırsa ajanlar durur,
 # o ana kadar bulunanlar yine de doğrulanıp yazılır.
