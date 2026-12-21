@@ -16,10 +16,11 @@
     <meta property="og:image" content="https://internerasmus.com/logo.png">
     <meta name="twitter:card" content="summary">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.3">
+    <link rel="stylesheet" href="style.css?v=2.4">
     <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body class="dark-mode">
+    <script>try{if(localStorage.getItem('theme')==='light'){document.body.classList.remove('dark-mode')}}catch(err){}</script>
 
     <header class="header">
         <div class="logo-container" id="logo-link" title="Go to Companies">
@@ -37,7 +38,7 @@
                 <button class="tab-btn" data-tab="kaydedilenler">Saved Companies <span id="saved-count">(0)</span></button>
             </div>
             <div class="tabs-right">
-                <button class="tab-btn" data-tab="recommendations">Recommendations & Feedback</button>
+                <button class="tab-btn" data-tab="recommendations">Feedback</button>
                 <button class="tab-btn" data-tab="analytics">Analytics</button>
                 <button class="tab-btn" data-tab="about">About</button>
             </div>
@@ -52,62 +53,26 @@
     <main class="container">
         <section class="search-filter-section">
             <div class="primary-filters">
-                <input type="text" id="search-input" class="filter-input" placeholder="Search company, keyword...">
+                <input type="text" id="search-input" class="filter-input" placeholder="Search company, city or keyword..." aria-label="Search companies">
 
-                <div class="dropdown-check-list">
-                    <span class="anchor" id="location-anchor">All Locations</span>
-                    <ul class="items" id="location-items">
+                <div class="dropdown-check-list" id="location-wrapper">
+                    <button type="button" class="anchor" id="location-anchor" aria-expanded="false" aria-controls="location-items">All Locations</button>
+                    <ul class="items" id="location-items" aria-label="Locations">
                         <li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Locations</span></label></li>
-                        <li><label><input type="checkbox" value="Austria"> <span class="loc-text">Austria</span></label></li>
-                        <li><label><input type="checkbox" value="Belgium"> <span class="loc-text">Belgium</span></label></li>
-                        <li><label><input type="checkbox" value="Bulgaria"> <span class="loc-text">Bulgaria</span></label></li>
-                        <li><label><input type="checkbox" value="Croatia"> <span class="loc-text">Croatia</span></label></li>
-                        <li><label><input type="checkbox" value="Cyprus"> <span class="loc-text">Cyprus</span></label></li>
-                        <li><label><input type="checkbox" value="Czechia"> <span class="loc-text">Czechia</span></label></li>
-                        <li><label><input type="checkbox" value="Denmark"> <span class="loc-text">Denmark</span></label></li>
-                        <li><label><input type="checkbox" value="Estonia"> <span class="loc-text">Estonia</span></label></li>
-                        <li><label><input type="checkbox" value="Finland"> <span class="loc-text">Finland</span></label></li>
-                        <li><label><input type="checkbox" value="France"> <span class="loc-text">France</span></label></li>
-                        <li><label><input type="checkbox" value="Germany"> <span class="loc-text">Germany</span></label></li>
-                        <li><label><input type="checkbox" value="Greece"> <span class="loc-text">Greece</span></label></li>
-                        <li><label><input type="checkbox" value="Hungary"> <span class="loc-text">Hungary</span></label></li>
-                        <li><label><input type="checkbox" value="Iceland"> <span class="loc-text">Iceland</span></label></li>
-                        <li><label><input type="checkbox" value="Ireland"> <span class="loc-text">Ireland</span></label></li>
-                        <li><label><input type="checkbox" value="Italy"> <span class="loc-text">Italy</span></label></li>
-                        <li><label><input type="checkbox" value="Latvia"> <span class="loc-text">Latvia</span></label></li>
-                        <li><label><input type="checkbox" value="Liechtenstein"> <span class="loc-text">Liechtenstein</span></label></li>
-                        <li><label><input type="checkbox" value="Lithuania"> <span class="loc-text">Lithuania</span></label></li>
-                        <li><label><input type="checkbox" value="Luxembourg"> <span class="loc-text">Luxembourg</span></label></li>
-                        <li><label><input type="checkbox" value="Malta"> <span class="loc-text">Malta</span></label></li>
-                        <li><label><input type="checkbox" value="Netherlands"> <span class="loc-text">Netherlands</span></label></li>
-                        <li><label><input type="checkbox" value="North Macedonia"> <span class="loc-text">North Macedonia</span></label></li>
-                        <li><label><input type="checkbox" value="Norway"> <span class="loc-text">Norway</span></label></li>
-                        <li><label><input type="checkbox" value="Poland"> <span class="loc-text">Poland</span></label></li>
-                        <li><label><input type="checkbox" value="Portugal"> <span class="loc-text">Portugal</span></label></li>
-                        <li><label><input type="checkbox" value="Romania"> <span class="loc-text">Romania</span></label></li>
-                        <li><label><input type="checkbox" value="Serbia"> <span class="loc-text">Serbia</span></label></li>
-                        <li><label><input type="checkbox" value="Slovakia"> <span class="loc-text">Slovakia</span></label></li>
-                        <li><label><input type="checkbox" value="Slovenia"> <span class="loc-text">Slovenia</span></label></li>
-                        <li><label><input type="checkbox" value="Spain"> <span class="loc-text">Spain</span></label></li>
-                        <li><label><input type="checkbox" value="Sweden"> <span class="loc-text">Sweden</span></label></li>
-                        <li><label><input type="checkbox" value="Türkiye"> <span class="loc-text">Türkiye</span></label></li>
-                        <li><label><input type="checkbox" value="Ukraine"> <span class="loc-text">Ukraine</span></label></li>
                     </ul>
                 </div>
 
                 <div class="dropdown-check-list" id="category-wrapper">
-                    <span class="anchor" id="category-anchor">All Categories</span>
-                    <ul class="items" id="category-items">
-                        <li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Categories</span></label></li>
+                    <button type="button" class="anchor" id="category-anchor" aria-expanded="false" aria-controls="category-items">All Fields</button>
+                    <ul class="items" id="category-items" aria-label="Fields">
+                        <li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Fields</span></label></li>
                     </ul>
                 </div>
-
-                <div class="dropdown-check-list hidden" id="subcategory-wrapper">
-                    <span class="anchor" id="subcategory-anchor">All Subcategories</span>
-                    <ul class="items" id="subcategory-items">
-                        <li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Subcategories</span></label></li>
-                    </ul>
-                </div>
+            </div>
+            <div class="results-bar" id="results-bar">
+                <span class="results-count" id="results-count" role="status"></span>
+                <div class="active-filters" id="active-filters"></div>
+                <button type="button" class="clear-filters-btn hidden" id="clear-filters">Clear filters</button>
             </div>
         </section>
 
@@ -186,6 +151,39 @@
     <!-- chart.js sürümü sabit; integrity özeti dosya değişirse tarayıcının onu çalıştırmamasını sağlar.
          Sürümü güncellerken özeti de birlikte değiştir (bkz. bot/tests/test_site.py). -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+    <!-- internerasmus-filters:start: bot/scripts/build_pages.py writes the field and country settings of the search filters below from bot/pages.yaml and bot/taxonomy.yaml; do not edit them by hand -->
+    <script type="application/json" id="filter-settings">
+    {"fields": [
+    {"slug": "software", "name": "Software \u0026 IT", "categories": ["SOFTWARE", "IT", "COMPUTER SCIENCE", "CYBERSECURITY", "AI", "COMPUTER VISION", "GAMING", "FINTECH"], "tags": ["SOFTWARE", "IT", "INFORMATION TECHNOLOGY", "WEB DEVELOPMENT", "MOBILE DEVELOPMENT", "MOBILE APPS", "CYBERSECURITY", "CLOUD", "CLOUD COMPUTING", "DEVOPS", "SAAS", "ARTIFICIAL INTELLIGENCE", "MACHINE LEARNING", "DATA ENGINEERING", "COMPUTER SCIENCE", "GAME DEVELOPMENT", "OPEN SOURCE"], "exclude": [], "requires": []},
+    {"slug": "ai-data-science", "name": "AI \u0026 data science", "categories": ["AI", "ARTIFICIAL INTELLIGENCE", "MACHINE LEARNING", "DATA SCIENCE", "COMPUTER VISION"], "tags": ["AI", "ARTIFICIAL INTELLIGENCE", "MACHINE LEARNING", "DEEP LEARNING", "COMPUTER VISION", "DATA SCIENCE", "DATA ANALYTICS", "DATA \u0026 ANALYTICS", "DATA ENGINEERING", "BIG DATA", "BUSINESS INTELLIGENCE", "NLP"], "exclude": [], "requires": []},
+    {"slug": "engineering", "name": "Engineering", "categories": ["ENGINEERING", "ELECTRONICS", "ELECTROONICS", "ELECTRICAL", "HARDWARE", "MANUFACTURING", "TELECOM", "TELECOMMUNICATIONS", "SEMICONDUCTORS", "MICROELECTRONICS", "PHOTONICS", "OPTICAL", "IOT", "AUTOMOTIVE", "AEROSPACE", "ROBOTICS", "MECHATRONICS", "AUTOMATION", "SMART CITY"], "tags": [], "exclude": [], "requires": []},
+    {"slug": "electrical-engineering", "name": "Electrical \u0026 electronics engineering", "categories": ["ELECTRICAL", "ELECTRONICS", "ELECTROONICS", "HARDWARE", "SEMICONDUCTORS", "MICROELECTRONICS", "TELECOM", "TELECOMMUNICATIONS", "PHOTONICS", "OPTICAL", "IOT"], "tags": ["ELECTRICAL", "ELECTRONICS", "ELECTRONIC", "HARDWARE", "EMBEDDED", "SEMICONDUCTOR", "SEMICONDUCTORS", "MICROELECTRONICS", "TELECOMMUNICATIONS", "TELECOM", "PHOTONICS", "OPTICAL", "OPTICS", "LASER", "LASER TECHNOLOGY", "LIGHTING", "IOT", "INTERNET OF THINGS", "POWER ELECTRONICS", "PCB", "RF", "5G", "SENSORS", "MEASUREMENT TECHNOLOGY"], "exclude": [], "requires": ["engineering", "software", "research"]},
+    {"slug": "mechanical-engineering", "name": "Mechanical \u0026 automotive engineering", "categories": ["MECHANICAL", "AUTOMOTIVE", "AEROSPACE", "MECHATRONICS", "ROBOTICS"], "tags": ["MECHANICAL", "MECHATRONICS", "AUTOMOTIVE", "AEROSPACE", "ROBOTICS", "HVAC", "MACHINERY", "INDUSTRIAL MACHINERY", "METAL FABRICATION", "METALWORKING", "PRECISION ENGINEERING", "MACHINE BUILDING"], "exclude": [], "requires": ["engineering", "research"]},
+    {"slug": "industrial-engineering", "name": "Industrial engineering \u0026 automation", "categories": ["MANUFACTURING", "INDUSTRIAL", "AUTOMATION"], "tags": ["INDUSTRIAL", "MANUFACTURING", "AUTOMATION", "INDUSTRY 4.0", "PRODUCTION", "PROCESS AUTOMATION", "PRECISION MANUFACTURING", "LEAN"], "exclude": ["INDUSTRIAL DESIGN", "INDUSTRIAL SOFTWARE"], "requires": ["engineering"]},
+    {"slug": "energy", "name": "Energy \u0026 sustainability", "categories": ["ENERGY", "SUSTAINABILITY", "CLEANTECH", "RENEWABLE", "ENVIRONMENTAL", "SMART CITY"], "tags": ["ENERGY", "RENEWABLE", "SOLAR", "PHOTOVOLTAICS", "WIND", "HYDROGEN", "CLEANTECH", "SUSTAINABILITY", "ENVIRONMENTAL", "BATTERY", "BATTERIES", "E-MOBILITY", "ELECTROMOBILITY", "CLIMATE", "CIRCULAR ECONOMY"], "exclude": [], "requires": []},
+    {"slug": "civil-engineering", "name": "Civil engineering \u0026 construction", "categories": ["CIVIL", "CONSTRUCTION"], "tags": ["CIVIL", "CONSTRUCTION", "STRUCTURAL ENGINEERING", "GEOTECHNICAL", "SURVEYING"], "exclude": [], "requires": []},
+    {"slug": "chemistry", "name": "Chemistry \u0026 materials", "categories": ["CHEMICAL", "CHEMICALS", "CHEMISTRY", "MATERIALS", "NANOTECHNOLOGY"], "tags": ["CHEMICAL", "CHEMICALS", "CHEMISTRY", "MATERIALS", "POLYMER", "POLYMERS", "PLASTICS", "COATINGS", "NANOTECHNOLOGY"], "exclude": [], "requires": []},
+    {"slug": "business", "name": "Business \u0026 management", "categories": ["BUSINESS", "MANAGEMENT", "STARTUP", "INNOVATION", "REAL ESTATE", "CONSULTING", "ENTREPRENEURSHIP", "HUMAN RESOURCES"], "tags": ["=MANAGEMENT", "PROJECT MANAGEMENT", "INNOVATION MANAGEMENT", "CONSULTING", "STRATEGY", "BUSINESS DEVELOPMENT", "ENTREPRENEURSHIP", "HUMAN RESOURCES", "HR", "RECRUITMENT", "OPERATIONS", "VENTURE CAPITAL", "ADVISORY", "TRADE"], "exclude": ["BRAND STRATEGY"], "requires": []},
+    {"slug": "sales-marketing", "name": "Sales \u0026 marketing", "categories": ["MARKETING", "ADVERTISING", "SALES", "COMMUNICATIONS", "PUBLIC RELATIONS"], "tags": ["MARKETING", "SALES", "ADVERTISING", "BRANDING", "BRAND STRATEGY", "PUBLIC RELATIONS", "PR", "COMMUNICATIONS", "SOCIAL MEDIA", "SEO", "E-COMMERCE", "DIGITAL COMMERCE", "MARKET RESEARCH"], "exclude": [], "requires": []},
+    {"slug": "finance", "name": "Finance \u0026 fintech", "categories": ["FINANCE", "FINTECH", "BANKING", "ACCOUNTING", "INSURANCE", "INVESTMENT"], "tags": ["FINANCE", "FINANCIAL", "FINTECH", "BANKING", "ACCOUNTING", "INSURANCE", "INVESTMENT", "VENTURE CAPITAL", "PAYMENTS", "AUDIT", "TAX"], "exclude": [], "requires": []},
+    {"slug": "logistics", "name": "Logistics \u0026 supply chain", "categories": ["LOGISTICS", "TRANSPORTATION", "TRANSPORT", "SUPPLY CHAIN", "SHIPPING"], "tags": ["LOGISTICS", "SUPPLY CHAIN", "TRANSPORT", "TRANSPORTATION", "SHIPPING", "FREIGHT", "WAREHOUSING", "PROCUREMENT"], "exclude": [], "requires": []},
+    {"slug": "design", "name": "Design", "categories": ["DESIGN"], "tags": ["UX", "UI", "USER EXPERIENCE", "GRAPHIC DESIGN", "SERVICE DESIGN", "STRATEGIC DESIGN", "INDUSTRIAL DESIGN", "PRODUCT DESIGN", "INTERIOR DESIGN", "BRAND DESIGN", "DIGITAL DESIGN", "WEB DESIGN", "FASHION DESIGN", "EXHIBITION DESIGN", "COMMUNICATION DESIGN", "VISUAL COMMUNICATION", "CREATIVE AGENCY"], "exclude": [], "requires": []},
+    {"slug": "architecture", "name": "Architecture", "categories": ["ARCHITECTURE"], "tags": ["ARCHITECTURE", "URBAN PLANNING", "URBAN DESIGN", "LANDSCAPE ARCHITECTURE"], "exclude": ["SOFTWARE ARCHITECTURE", "CLOUD ARCHITECTURE", "SYSTEM ARCHITECTURE", "SYSTEMS ARCHITECTURE"], "requires": []},
+    {"slug": "art", "name": "Art, galleries \u0026 museums", "categories": ["ART", "ARTS", "GALLERY", "MUSEUM", "CURATION", "CULTURE"], "tags": ["ART", "ARTS", "CONTEMPORARY ART", "GALLERY", "MUSEUM", "CURATION", "CURATORIAL"], "exclude": [], "requires": []},
+    {"slug": "photography", "name": "Photography", "categories": ["PHOTOGRAPHY"], "tags": ["PHOTOGRAPHY", "PHOTO"], "exclude": [], "requires": []},
+    {"slug": "media", "name": "Media, film \u0026 publishing", "categories": ["MEDIA", "CREATIVE", "FILM", "ANIMATION", "PUBLISHING", "PRINTING", "PRINT", "GAMING", "BROADCASTING", "JOURNALISM", "EVENT TECHNOLOGY"], "tags": ["MEDIA", "FILM PRODUCTION", "FILMMAKING", "VIDEO PRODUCTION", "ANIMATION", "POST-PRODUCTION", "PUBLISHING", "BROADCASTING", "JOURNALISM", "MUSIC", "GAME DEVELOPMENT", "PRINT PRODUCTION", "EDITORIAL", "EVENT TECHNOLOGY"], "exclude": ["SOCIAL MEDIA"], "requires": []},
+    {"slug": "research", "name": "Research \u0026 science", "categories": ["RESEARCH", "SCIENCE", "SCIENCES", "NANOTECHNOLOGY", "MATERIALS SCIENCE", "MICROBIOLOGY", "PHYSICS"], "tags": ["RESEARCH", "SCIENTIFIC", "SCIENCE", "SCIENCES", "LABORATORY", "R\u0026D", "PHYSICS", "QUANTUM", "METROLOGY"], "exclude": ["MARKET RESEARCH", "UX RESEARCH", "COMPUTER SCIENCE", "DATA SCIENCE"], "requires": []},
+    {"slug": "biotech", "name": "Biotech \u0026 life sciences", "categories": ["BIOTECH", "BIOTECHNOLOGY", "LIFE SCIENCES", "MICROBIOLOGY", "PHARMA", "PHARMACEUTICAL", "PHARMACEUTICALS", "BIOLOGY", "GENETICS"], "tags": ["BIOTECH", "BIOTECHNOLOGY", "LIFE SCIENCES", "MICROBIOLOGY", "PHARMA", "PHARMACEUTICAL", "PHARMACEUTICALS", "BIOLOGY", "GENETICS", "BIOINFORMATICS", "DRUG DISCOVERY"], "exclude": [], "requires": []},
+    {"slug": "healthcare", "name": "Healthcare \u0026 medtech", "categories": ["HEALTHCARE", "HEALTH", "MEDICINE", "MEDICAL", "MEDTECH", "BIOMEDICAL"], "tags": ["HEALTHCARE", "HEALTH", "HEALTHTECH", "MEDTECH", "MEDICAL", "MEDICINE", "BIOMEDICAL", "CLINICAL", "DIAGNOSTICS", "HOSPITAL", "DENTAL"], "exclude": [], "requires": []},
+    {"slug": "education", "name": "Education", "categories": ["EDUCATION", "EDTECH", "TRAINING"], "tags": ["EDUCATION", "EDTECH", "E-LEARNING", "TEACHING", "LANGUAGE SCHOOL"], "exclude": [], "requires": []},
+    {"slug": "law", "name": "Law", "categories": ["LAW", "LEGAL"], "tags": ["LAW", "LEGAL", "INTELLECTUAL PROPERTY", "PATENT", "PATENTS"], "exclude": [], "requires": []},
+    {"slug": "nonprofit", "name": "NGOs, associations \u0026 public sector", "categories": ["NON-PROFIT", "NONPROFIT", "NGO", "ORGANIZATION", "ORGANISATION", "ASSOCIATION", "GOVERNMENT", "PUBLIC SECTOR", "FOUNDATION", "CHARITY"], "tags": ["NON-PROFIT", "NONPROFIT", "NGO", "ASSOCIATION", "INDUSTRY ASSOCIATION", "FOUNDATION", "CHARITY", "GOVERNMENT", "PUBLIC SECTOR"], "exclude": [], "requires": []},
+    {"slug": "tourism", "name": "Tourism \u0026 hospitality", "categories": ["TOURISM", "HOSPITALITY", "TRAVEL", "HOTEL", "HOTELS"], "tags": ["TOURISM", "HOSPITALITY", "TRAVEL", "HOTEL", "HOTELS", "RESTAURANT", "CATERING"], "exclude": [], "requires": []}
+    ],
+    "countries": ["Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Türkiye", "Ukraine", "United Kingdom", "Switzerland"],
+    "countrySpellings": [["Republic of Ireland", "Ireland"], ["North Macedonia", "North Macedonia"], ["The Netherlands", "Netherlands"], ["United Kingdom", "United Kingdom"], ["Czech Republic", "Czechia"], ["Liechtenstein", "Liechtenstein"], ["Great Britain", "United Kingdom"], ["Magyarország", "Hungary"], ["Netherlands", "Netherlands"], ["Switzerland", "Switzerland"], ["Deutschland", "Germany"], ["Luxembourg", "Luxembourg"], ["Österreich", "Austria"], ["Osterreich", "Austria"], ["Lithuania", "Lithuania"], ["Nederland", "Netherlands"], ["Macedonia", "North Macedonia"], ["Slovensko", "Slovakia"], ["Slovenija", "Slovenia"], ["Bulgaria", "Bulgaria"], ["Portugal", "Portugal"], ["Slovakia", "Slovakia"], ["Slovenia", "Slovenia"], ["Hrvatska", "Croatia"], ["Belgique", "Belgium"], ["Scotland", "United Kingdom"], ["Svizzera", "Switzerland"], ["Austria", "Austria"], ["Belgium", "Belgium"], ["Croatia", "Croatia"], ["Czechia", "Czechia"], ["Denmark", "Denmark"], ["Estonia", "Estonia"], ["Finland", "Finland"], ["Germany", "Germany"], ["Hungary", "Hungary"], ["Iceland", "Iceland"], ["Ireland", "Ireland"], ["Romania", "Romania"], ["Türkiye", "Türkiye"], ["Ukraine", "Ukraine"], ["Turkiye", "Türkiye"], ["Holland", "Netherlands"], ["Sverige", "Sweden"], ["Danmark", "Denmark"], ["România", "Romania"], ["Lietuva", "Lithuania"], ["Latvija", "Latvia"], ["England", "United Kingdom"], ["Schweiz", "Switzerland"], ["Cyprus", "Cyprus"], ["France", "France"], ["Greece", "Greece"], ["Latvia", "Latvia"], ["Norway", "Norway"], ["Poland", "Poland"], ["Serbia", "Serbia"], ["Sweden", "Sweden"], ["Turkey", "Türkiye"], ["España", "Spain"], ["Espana", "Spain"], ["Italia", "Italy"], ["Polska", "Poland"], ["Ελλάδα", "Greece"], ["Hellas", "Greece"], ["België", "Belgium"], ["Belgie", "Belgium"], ["Suisse", "Switzerland"], ["Italy", "Italy"], ["Malta", "Malta"], ["Spain", "Spain"], ["Cesko", "Czechia"], ["Česko", "Czechia"], ["Suomi", "Finland"], ["Norge", "Norway"], ["Eesti", "Estonia"], ["Wales", "United Kingdom"], ["U.K.", "United Kingdom"], ["UK", "United Kingdom"]]}
+    </script>
+    <!-- internerasmus-filters:end -->
     <script src="script.js"></script>
 </body>
 </html>

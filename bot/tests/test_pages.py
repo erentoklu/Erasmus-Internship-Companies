@@ -10,6 +10,8 @@ import datetime as dt
 import io
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -55,6 +57,20 @@ INDEX_HTML = (
     "    <!-- internerasmus-pages:end -->\r\n\r\n"
     "    <script src=\"script.js\"></script>\r\n</body>\r\n</html>"
 )
+
+
+# The real index.html also has the search filter settings, between their own markers before script.js
+INDEX_WITH_FILTERS = INDEX_HTML.replace(
+    "    <script src=\"script.js\"></script>",
+    "    <!-- internerasmus-filters:start: generated settings -->\r\n"
+    "    <!-- internerasmus-filters:end -->\r\n"
+    "    <script src=\"script.js\"></script>")
+
+
+def filter_settings(index_html: str) -> dict:
+    """The JSON that script.js reads for the field and country filters."""
+    m = re.search(r'<script type="application/json" id="filter-settings">(.*?)</script>', index_html, re.S)
+    return json.loads(m.group(1))
 
 
 def row(i, company, location, category, sub="", sub2="", link="", description="", requirements=""):
@@ -358,12 +374,48 @@ class TestBuild(unittest.TestCase):
             self.assertFalse((root / "internships/netherlands/index.html").exists())
             self.assertTrue(result.removed)
 
+    def test_filter_settings_for_the_main_page(self):
+        with site(INDEX_WITH_FILTERS) as root:
+            _, result = build(root, sample_rows())
+            self.assertTrue(result.filters_updated)
+            self.assertFalse(result.filters_missing_markers)
+            index = (root / "index.html").read_bytes().decode("utf-8")
+            self.assertNotIn("\n", index.replace("\r\n", ""), "index.html must keep CRLF line endings")
+            settings = bp.load_settings()
+            data = filter_settings(index)
+            self.assertEqual([f["slug"] for f in data["fields"]], [f.slug for f in settings.fields])
+            self.assertEqual(data["countries"], [c.name for c in settings.countries])
+            self.assertIn(["Deutschland", "Germany"], data["countrySpellings"])
+            self.assertIn(["UK", "United Kingdom"], data["countrySpellings"])
+            software = next(f for f in data["fields"] if f["slug"] == "software")
+            self.assertEqual(software["name"], "Software & IT")
+            self.assertIn("SOFTWARE", software["categories"])
+            block = re.search(r'id="filter-settings">(.*?)</script>', index, re.S).group(1)
+            self.assertNotRegex(block, r"[<>&]", "the JSON must never be able to close its script tag")
+            self.assertLess(index.index(bp.FILTERS_END), index.index('<script src="script.js">'))
+
+            _, again = build(root, sample_rows(), day="2027-01-04")
+            self.assertFalse(again.filters_updated)
+
+    def test_filters_only_needs_no_company_list(self):
+        with site(INDEX_WITH_FILTERS) as root:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                bp.main(["--root", str(root), "--live", str(root / "missing.json"), "--filters-only"])
+            self.assertIn("güncellendi", out.getvalue())
+            index = (root / "index.html").read_bytes().decode("utf-8")
+            self.assertEqual(len(filter_settings(index)["fields"]), len(bp.load_settings().fields))
+            self.assertFalse((root / "internships").exists())
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                bp.main(["--root", str(root), "--filters-only"])
+            self.assertIn("zaten güncel", out.getvalue())
+
     def test_index_without_markers_is_left_alone(self):
         plain = "<!DOCTYPE html>\r\n<html><body></body></html>"
         with site(plain) as root:
             _, result = build(root, sample_rows())
             self.assertTrue(result.index_missing_markers)
             self.assertTrue(result.meta_missing_markers)
+            self.assertTrue(result.filters_missing_markers)
             self.assertFalse(result.index_updated)
             self.assertEqual((root / "index.html").read_bytes().decode("utf-8"), plain)
 
@@ -382,12 +434,21 @@ class TestBuild(unittest.TestCase):
 class TestRepositoryFiles(unittest.TestCase):
     def test_index_html_has_the_markers(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
-        for start, end in ((bp.BLOCK_START, bp.BLOCK_END), (bp.META_START, bp.META_END)):
+        for start, end in ((bp.BLOCK_START, bp.BLOCK_END), (bp.META_START, bp.META_END),
+                           (bp.FILTERS_START, bp.FILTERS_END)):
             with self.subTest(marker=start):
                 self.assertEqual(index.count(start), 1)
                 self.assertEqual(index.count(end), 1)
                 self.assertLess(index.index(start), index.index(end))
         self.assertLess(index.index(bp.META_END), index.index("</head>"), "the description belongs in <head>")
+
+    def test_index_html_filter_settings_are_current(self):
+        index = (ROOT / "index.html").read_bytes().decode("utf-8")
+        current = bp.replace_block(index, bp.filters_block(bp.load_settings()), bp.FILTERS_START, bp.FILTERS_END)
+        self.assertEqual(current, index, "bot/pages.yaml or bot/taxonomy.yaml changed: run "
+                                         "python3 bot/scripts/build_pages.py --filters-only")
+        self.assertLess(index.index(bp.FILTERS_END), index.index('<script src="script.js">'),
+                        "script.js reads the filter settings, so they must come before it")
 
     def test_home_description_fits_in_search_results(self):
         settings = bp.load_settings()
@@ -405,6 +466,102 @@ class TestRepositoryFiles(unittest.TestCase):
         self.assertIn("python3 bot/scripts/build_pages.py", workflow)
         self.assertIn("git add -A internships sitemap.xml robots.txt index.html", workflow)
         self.assertNotIn("skip netlify", workflow.lower(), "the pages commit must reach Netlify")
+
+
+def _filter_logic() -> str:
+    source = (ROOT / "script.js").read_text(encoding="utf-8")
+    start, end = source.find("// filter-logic:start"), source.find("// filter-logic:end")
+    if start < 0 or end < start:
+        raise AssertionError("script.js: the filter-logic:start / filter-logic:end markers are missing")
+    return source[start:end]
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestMainPageFilter(unittest.TestCase):
+    """The field and country filters of the main page (script.js) find the same companies as these pages."""
+
+    SYNTHETIC = [  # whole-value phrases ("=X"), exclusions and requires, which pages.yaml may use later
+        {"slug": "art", "name": "Art", "categories": ["=ART", "FINE ARTS"], "tags": ["=PRINT", "SCULPTURE"],
+         "exclude": ["=ART GALLERY", "ART DIRECTION"], "requires": []},
+        {"slug": "gallery", "name": "Gallery", "categories": ["GALLERY"], "tags": ["LIGHT", "=ART"],
+         "exclude": [], "requires": ["art"]},
+        {"slug": "media", "name": "Media", "categories": ["MEDIA", "=ART GALLERY"], "tags": ["ART DIRECTION"],
+         "exclude": ["SOCIAL MEDIA"], "requires": []},
+    ]
+
+    def run_js(self, payload: dict) -> dict:
+        code = _filter_logic() + """
+const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const real = prepareFilterSettings(input.settings);
+const synthetic = prepareFilterSettings({fields: input.synthetic, countries: [], countrySpellings: []});
+process.stdout.write(JSON.stringify({
+  fields: input.fields.map(c => matchFields(c[0], c[1], real)),
+  synthetic: input.fields.map(c => matchFields(c[0], c[1], synthetic)),
+  countries: input.countries.map(l => findCountries(l, real)),
+  names: input.names.map(displayName),
+  upper: input.upper.map(titleCaseName),
+  search: input.search.map(searchKey),
+}));
+"""
+        result = subprocess.run(["node", "-e", code], input=json.dumps(payload), capture_output=True,
+                                text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_same_fields_countries_and_names(self):
+        settings = bp.load_settings()
+        index = (ROOT / "index.html").read_bytes().decode("utf-8")
+        fields = [(c, []) for c in SITE_CATEGORIES + list(load_taxonomy()["categories"])]
+        fields += [(r["category"], bp.split_values(r.get("subcategory")) + bp.split_values(r.get("subcategory2")))
+                   for r in sample_rows()]
+        fields += [
+            ("Engineering, Business", ["Hardware", "Electronics"]), ("DESIGN", ["Brand Strategy"]),
+            ("ENGINEERING", ["Management"]), ("ENGINEERING", ["Energy Management"]), ("ART GALLERY", ["Lighting"]),
+            ("ENGINEERING", ["Market Research"]), ("DESIGN", ["UX Research"]), ("ENGINEERING", ["Photonics"]),
+            ("ENGINEERING", ["Maintenance"]), ("DIGITAL MEDIA", []), ("Élelmiszer, Engineering", ["Ölçüm"]),
+            ("ART", []), ("ART GALLERY", []), ("Art, Design", ["Print", "Lighting"]), ("ART GALLERY, ART", ["PRINT"]),
+            ("Modern Art", ["Print", "Social Media"]), ("MEDIA", ["Art Direction", "Sculpture"]), ("", []),
+        ]
+        countries = ["Berlin, Germany, International", "UK, International", "Brno, Czech Republic",
+                     "Istanbul, Türkiye", "Istanbul, Turkey", "Santa Clara, CA, USA, International", "",
+                     "München, Deutschland", "Wien, Österreich", "Zürich, Schweiz", "Den Haag, The Netherlands",
+                     "Rotterdam, Holland", "Göteborg, Sverige", "Cluj-Napoca, România", "Skopje, Macedonia",
+                     "Belfast, Northern Ireland, UK", "Berlin, Germany & Vienna, Austria", "Αθήνα, Ελλάδα",
+                     "London, U.K.", "Germanyx", "Dublin, Republic of Ireland"]
+        names = {
+            "Azoty Group": "Azoty Group", "WAGO GmbH & Co. KG": "WAGO", "Hecker Poland sp. z o.o.": "Hecker Poland",
+            "Expansio Sp Z O O": "Expansio", "Super Micro Computer, BV": "Super Micro Computer",
+            "SHOOT’n’POST (Tonbüro GmbH)": "SHOOT’n’POST (Tonbüro)", "Sigma Elektrik San. ve Tic. A.S.": "Sigma Elektrik",
+            "greenboatsolutions UG (haftungsbeschränkt)": "greenboatsolutions",
+            "Fraunhofer-Gesellschaft e.V.": "Fraunhofer-Gesellschaft", "ASML": "ASML", "AG": "AG",
+            "SAS Institute": "SAS Institute", "Reiner Lemoine Institut gGmbH (RLI)": "Reiner Lemoine Institut gGmbH (RLI)",
+            "  Mentor   GmbH ": "Mentor", "": "",
+        }
+        upper = {"AZOTY GROUP": "Azoty Group", "2N TELEKOMUNIKACE": "2N Telekomunikace", "ABB": "ABB",
+                 "UNIVERSITY OF TWENTE": "University of Twente", "SZCZOT-MET": "Szczot-Met",
+                 "Mixed Case": "Mixed Case"}
+        search = {"München": "munchen", "ŁÓDŹ": "lodz", "Straße": "strasse", "İstanbul": "istanbul"}
+
+        out = self.run_js({"settings": filter_settings(index), "synthetic": self.SYNTHETIC,
+                           "fields": fields, "countries": countries, "names": list(names),
+                           "upper": list(upper), "search": list(search)})
+
+        synthetic = [bp.Field(slug=f["slug"], name=f["name"], title=f["name"], phrase=f["name"],
+                              categories=[bp.compile_phrase(x) for x in f["categories"]],
+                              tags=[bp.compile_phrase(x) for x in f["tags"]],
+                              exclude=[bp.compile_phrase(x) for x in f["exclude"]], requires=f["requires"])
+                     for f in self.SYNTHETIC]
+        for (category, tags), got, got_synthetic in zip(fields, out["fields"], out["synthetic"]):
+            with self.subTest(category=category, tags=tags):
+                self.assertEqual(got, bp.match_fields(category, tags, settings.fields))
+                self.assertEqual(got_synthetic, bp.match_fields(category, tags, synthetic))
+        self.assertTrue(any(out["synthetic"]), "the synthetic fields should match something")
+        for location, got in zip(countries, out["countries"]):
+            with self.subTest(location=location):
+                self.assertEqual(got, bp.find_countries(location, settings))
+        self.assertEqual(out["names"], list(names.values()))
+        self.assertEqual(out["upper"], list(upper.values()))
+        self.assertEqual(out["search"], list(search.values()))
 
 
 if __name__ == "__main__":

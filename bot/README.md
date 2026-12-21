@@ -87,7 +87,9 @@ Bu yüzden `bot/scripts/build_pages.py` aynı tablodan sade HTML sayfalar üreti
 | `internerasmus.com/internships/software/` | bir alan, bütün ülkeler |
 
 Ayrıca `sitemap.xml`, `robots.txt`, ana sayfanın altındaki "Browse internships by country / field"
-bağlantılarını ve ana sayfanın Google açıklamasını da o yazar.
+bağlantılarını, ana sayfanın Google açıklamasını ve ana sayfadaki ülke ve alan filtresinin ayarlarını da o
+yazar. Filtre bu sayfalarla aynı kuralları kullanır: "Software & IT" seçince ana sayfada da
+`/internships/software/` sayfasındaki şirketler çıkar.
 
 - **Ne zaman güncellenir?** Her pazartesi bot bittikten sonra **internErasmus pages** iş akışı kendiliğinden
   çalışır: canlı listeyi indirir, sayfaları yeniden üretir ve değişiklik varsa repoya kaydeder; Netlify bu
@@ -106,9 +108,13 @@ bağlantılarını ve ana sayfanın Google açıklamasını da o yazar.
   yaklaşık 155 karakterden sonrasını keser; daha uzun yazarsan çalışma özeti uyarır. Google yeni açıklamayı
   sayfayı tekrar taradığında gösterir; hızlandırmak için Search Console'da üstteki arama kutusuna
   `https://internerasmus.com/` yaz → **Dizine eklenmesini iste**.
+- **Filtre ayarları:** `bot/pages.yaml` içindeki alanları ya da `bot/taxonomy.yaml` içindeki ülkeleri
+  değiştirirsen ana sayfadaki filtre bir sonraki üretimde güncellenir. Hemen güncellemek için
+  `python3 bot/scripts/build_pages.py --filters-only` çalıştır (şirket listesi gerekmez); testler de
+  bunu ister.
 - `internships/` klasörünü, `sitemap.xml`, `robots.txt` dosyalarını ve `index.html` içindeki
-  `internerasmus-pages` ve `internerasmus-meta` işaretleri arasını elle düzenleme; bir sonraki üretimde
-  üzerine yazılır.
+  `internerasmus-pages`, `internerasmus-meta` ve `internerasmus-filters` işaretleri arasını elle
+  düzenleme; bir sonraki üretimde üzerine yazılır.
   `index.html`'i bilgisayarındaki eski bir kopyayla değiştirirsen işaretler silinir ve ana sayfadaki
   bağlantılar güncellenmez (çalışma özeti bunu "UYARI" ile söyler).
 
