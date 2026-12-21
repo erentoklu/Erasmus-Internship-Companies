@@ -19,6 +19,12 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   `bot/pages.yaml`) from the live sheet. `.github/workflows/internerasmus-pages.yml` runs it after each
   bot run and commits the result. Never edit those generated files by hand; change the script or the
   settings.
+- The same script writes the field and country settings of the main page's search filters (JSON between
+  the `internerasmus-filters` markers in index.html, from `bot/pages.yaml` and `bot/taxonomy.yaml`).
+  script.js finds a company's fields and countries with the same rules as `match_fields()` and
+  `find_countries()` (the code between `// filter-logic:start` and `// filter-logic:end`; `test_pages.py`
+  runs it in Node and compares it with Python). After changing fields or countries run
+  `python3 bot/scripts/build_pages.py --filters-only`.
 - `google96b74d28b3bbc6f6.html` in the root verifies the site in Google Search Console, which checks it
   again from time to time: never delete, rename or edit it (`test_site.py` checks it).
 - Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
@@ -28,6 +34,5 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   (`update_live`) writes compare-and-set only: a link only while the cell still holds the old link,
   contacts only into an empty cell, each change logged with its old value in "Bot Güncellemeler". Keep
   that rule; never overwrite a value the owner typed. `bot/tests/test_apps_script.py` runs the .gs in Node.
-- The location filter in index.html must list exactly the `countries` of `bot/taxonomy.yaml` (tested).
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
 - The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.

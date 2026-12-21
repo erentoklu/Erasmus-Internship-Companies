@@ -1,0 +1,30 @@
+{"company": "Camurus", "link": "https://www.camurus.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "2Coders Studio", "link": "https://2coders.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "3digits", "link": "https://www.3digits.es", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "4i Intelligent Insights", "link": "https://4i.ai", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "ABAMobile", "link": "https://abamobile.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Abside Studio", "link": "https://www.absidestudio.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Acurable", "link": "https://acurable.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Adalis", "link": "https://www.adalisgroup.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Adaro Tecnologia", "link": "https://www.adaro.es", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Adclick Media", "link": "https://www.adclickmedia.es", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "AVS", "link": "https://www.a-v-s.es", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "BioInvent", "link": "https://www.bioinvent.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Acid Tango", "link": "https://acidtango.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Ayesa", "link": "https://www.ayesa.com", "status": "live", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Alligator Bioscience", "link": "https://www.alligatorbioscience.com", "status": "rejected", "reason": "skipped by agent: Website returns 403 and shows only a verification page; location and activity could not be checked.", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "AcouSort", "link": "https://www.acousort.com", "status": "rejected", "reason": "skipped by agent: Website content is empty (JavaScript-only); nothing could be verified.", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Cellevate", "link": "https://www.cellevate.com", "status": "rejected", "reason": "skipped by agent: Website cellevate.com timed out; official domain could not be verified (Lund-based nanofiber cell culture company per third-party sources).", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Clinical Laserthermia Systems", "link": "https://www.clinicallaserthermia.com", "status": "rejected", "reason": "skipped by agent: Listed domain does not resolve; the likely current site clinicallaser.se returns 403, so nothing could be verified.", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "27 Audio Studio", "link": "", "status": "rejected", "reason": "skipped by agent: Website domain 27audiostudio.com does not resolve; queue listed only a mailto link.", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "3DIntelligence", "link": "http://www.3dintelligence.es", "status": "rejected", "reason": "skipped by agent: Website loads but has no readable content, no address or activity could be checked", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "3DR DEV", "link": "https://3dr.es", "status": "rejected", "reason": "skipped by agent: Site redirects to 3dr.es with no readable content, no address or contacts; location could not be verified", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "3s'tech", "link": "http://www.3stech.eu", "status": "rejected", "reason": "skipped by agent: Website down (connection timed out)", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Abansys", "link": "https://www.abansys.com", "status": "rejected", "reason": "skipped by agent: Domain and web hosting provider; office city not confirmed on site (only postcode 46980 Parque Tecnologico) and only a non-shared mailbox plus info@ on a legal page", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Abcise Business Technologies", "link": "", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve)", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "ABINCO DIGITAL", "link": "", "status": "rejected", "reason": "skipped by agent: Queue gave only a mailto link; abinco.es timed out, no verifiable website", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Able Human Motion", "link": "", "status": "rejected", "reason": "skipped by agent: Site blocks automated access (HTTP 403 / verification page); could not verify activity or location", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Aciturri Composites", "link": "", "status": "rejected", "reason": "skipped by agent: Website inactive; Aciturri Aerostructures is now Sonaca Spain and Aeroengines has its own site; not processed further", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Activa Proyectos Tech", "link": "", "status": "rejected", "reason": "skipped by agent: Website plantae.garden returns empty content; could not verify what the company does", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Adamantware", "link": "https://adamantware.com", "status": "rejected", "reason": "skipped by agent: Site is a one-line page for a technology group part of Alcral AG; no Spanish office, address or contacts found.", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "12K", "link": "https://12k.es", "status": "rejected", "reason": "skipped by agent: Cannot verify that the directory company 11K Films S.L.U. is the same as 12K.es; the site names neither 11K Films nor a legal entity or street address (footer says Cesco Technologies", "run_id": "50741985441", "date": "2026-12-21"}

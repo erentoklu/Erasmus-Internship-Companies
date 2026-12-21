@@ -122,18 +122,19 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.75rem;
     flex: 1;
-    margin: 0 4rem;
+    margin: 0 2.5rem;
 }
 
 .tabs-left { 
     display: flex; 
-    gap: 2rem; 
+    gap: 1.75rem; 
 }
 
 .tabs-right { 
     display: flex; 
-    gap: 2rem; 
+    gap: 1.75rem; 
 }
 
 .tab-btn { 
@@ -169,7 +170,7 @@ body {
 .theme-btn:hover { background-color: var(--hover-bg); color: var(--text-main); }
 
 .container { display: flex; flex-direction: column; padding: 3rem 5%; max-width: 1200px; margin: 0 auto; }
-.search-filter-section { margin-bottom: 3rem; display: flex; flex-direction: column; }
+.search-filter-section { margin-bottom: 2rem; display: flex; flex-direction: column; }
 .primary-filters { 
     display: flex; 
     gap: 1rem; 
@@ -206,8 +207,10 @@ body {
 .dropdown-check-list .anchor {
     position: relative;
     cursor: pointer;
-    display: flex;
-    align-items: center;
+    display: block;
+    font-family: inherit;
+    line-height: 1.6;
+    text-align: left;
     padding: 0.75rem 2.5rem 0.75rem 1rem;
     border: 1px solid var(--input-border);
     border-radius: 6px;
@@ -227,7 +230,7 @@ body {
     transition: all 0.2s ease;
 }
 
-.dropdown-check-list .anchor:focus, .dropdown-check-list.visible .anchor { border-color: var(--accent-text); box-shadow: 0 0 0 2px var(--accent-light); }
+.dropdown-check-list .anchor:focus-visible, .dropdown-check-list.visible .anchor { border-color: var(--accent-text); box-shadow: 0 0 0 2px var(--accent-light); outline: none; }
 .dropdown-check-list .items {
     padding: 0.5rem;
     display: none;
@@ -259,6 +262,18 @@ body {
 }
 
 .dropdown-check-list .items label:hover { color: var(--accent-text); }
+.dropdown-check-list .items label:focus-within { color: var(--accent-text); }
+.option-count { color: var(--text-muted); }
+
+/* Result count, chips for the active filters and "Clear filters", under the filters */
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1rem; min-height: 2rem; }
+.results-count { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-right: 0.25rem; }
+.active-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.filter-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.5rem 0.25rem 0.75rem; border: 1px solid var(--accent-text); border-radius: 999px; background-color: var(--accent-light); color: var(--accent-text); font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+.filter-chip:hover, .filter-chip:focus-visible { background-color: var(--surface-color); outline: none; }
+.filter-chip-x { font-size: 1rem; line-height: 1; }
+.clear-filters-btn { background: none; border: none; padding: 0.25rem 0.25rem; color: var(--text-muted); font-family: inherit; font-size: 0.85rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.clear-filters-btn:hover, .clear-filters-btn:focus-visible { color: var(--text-main); outline: none; }
 
 .advanced-btn { padding: 0.75rem 1.2rem; background: var(--surface-color); border: 1px solid var(--input-border); border-radius: 6px; color: var(--text-main); font-family: inherit; cursor: pointer; transition: all 0.2s ease; font-weight: 500; }
 .advanced-btn.active, .advanced-btn:hover, .advanced-btn:focus-visible { background-color: var(--accent-light); color: var(--accent-text); border-color: var(--accent-text); outline: none; box-shadow: 0 0 0 2px var(--accent-light); }
@@ -318,14 +333,15 @@ body {
     opacity: 1;
 }
 
-.job-header { display: flex; justify-content: space-between; align-items: flex-start; padding-right: 2rem; margin-bottom: 0.8rem; }
-.job-tags-top { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-.tags-group-primary, .tags-group-secondary { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.job-location { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.85rem; font-weight: 500; color: var(--text-company); }
+.job-location svg { flex-shrink: 0; color: var(--text-muted); }
+.job-description { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.job-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: auto; padding-top: 0.9rem; }
 
 .job-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-text); background-color: var(--accent-light); padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 600; }
 .job-subcategory-tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tag-text); background-color: var(--tag-bg); border: 1px solid var(--border-color); padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 500; }
 
-.job-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-top: 0.5rem; }
+.job-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; color: var(--text-main); line-height: 1.3; padding-right: 2rem; }
 .job-title svg { flex-shrink: 0; color: var(--text-muted); }
 
 .empty-state { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1rem; text-align: center; color: var(--text-muted); }
@@ -343,6 +359,12 @@ body {
 .modal-section { margin-bottom: 1.5rem; }
 .modal-section h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600; }
 .modal-section p { font-size: 0.95rem; color: var(--text-main); }
+.mail-subject-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; background-color: var(--box-bg); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.mail-subject-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.mail-subject-text { flex: 1 1 14rem; font-family: monospace; font-size: 0.85rem; color: var(--text-main); }
+.copy-subject-btn { padding: 0.35rem 0.75rem; background: none; border: 1px solid var(--input-border); border-radius: 4px; color: var(--text-main); font-family: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.copy-subject-btn:hover, .copy-subject-btn:focus-visible { border-color: var(--accent-text); color: var(--accent-text); outline: none; }
+.copy-subject-btn.success { border-color: #10b981; color: #10b981; }
 .mail-template-box { background-color: var(--box-bg); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 4px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; color: var(--text-main); margin-bottom: 1rem; }
 .copy-btn { width: 100%; padding: 0.8rem; background-color: var(--text-main); color: var(--surface-color); border: none; border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: 600; transition: background-color 0.2s; }
 .copy-btn:hover { background-color: var(--text-company); }
@@ -400,7 +422,7 @@ body {
     border: 1px solid var(--accent-text);
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1199px) {
     .header {
         flex-wrap: wrap;
         padding: 1.2rem 5%;
@@ -415,13 +437,26 @@ body {
     .nav-middle-wrapper {
         order: 3;
         width: 100%;
+        flex: 1 1 100%;
+        margin: 0.4rem 0 0 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+    }
+    .tabs-left, .tabs-right {
+        display: contents; 
+    }
+    .tab-btn.active::after {
+        bottom: -0.2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .nav-middle-wrapper {
         margin: 0.8rem 0 0 0; 
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
-    }
-    .tabs-left, .tabs-right {
-        display: contents; 
     }
     .tab-btn {
         font-size: 0.9rem;

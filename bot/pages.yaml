@@ -1,4 +1,6 @@
-# Ülke ve alan sayfaları (Google'ın okuyabildiği sade HTML sayfalar) için ayarlar.
+# Ülke ve alan sayfaları (Google'ın okuyabildiği sade HTML sayfalar) için ayarlar. Ana sayfadaki alan ve
+# ülke filtresi de aşağıdaki alanları ve ülke yazımlarını kullanır (index.html'deki internerasmus-filters
+# bloğu). Alanları değiştirince hemen yansıtmak için: python3 bot/scripts/build_pages.py --filters-only
 # Sayfaları bot/scripts/build_pages.py üretir; her pazartesi bot çalıştıktan sonra kendiliğinden
 # yenilenir. Bu dosyada yaptığın değişiklik bir sonraki üretimde geçerli olur. Hemen görmek
 # istersen: GitHub → Actions → "internErasmus pages" → Run workflow.

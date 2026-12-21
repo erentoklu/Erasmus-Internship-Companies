@@ -124,20 +124,5 @@ class TestSearchConsole(unittest.TestCase):
                                  f"google-site-verification: {path.name}")
 
 
-class TestLocationFilter(unittest.TestCase):
-    def test_filter_lists_the_bot_countries(self):
-        """The bot only adds companies in bot/taxonomy.yaml countries; each needs a box in the location filter."""
-        import yaml
-
-        html = INDEX_HTML.read_text(encoding="utf-8")
-        block = re.search(r'<ul class="items" id="location-items">(.*?)</ul>', html, re.S)
-        self.assertIsNotNone(block, "location filter list not found in index.html")
-        boxes = re.findall(r'<input type="checkbox" value="([^"]+)"', block.group(1))
-        self.assertEqual(boxes[0], "ALL")
-        taxonomy = yaml.safe_load((ROOT / "bot" / "taxonomy.yaml").read_text(encoding="utf-8"))
-        self.assertEqual(boxes[1:], sorted(boxes[1:]), "keep the countries in alphabetical order")
-        self.assertEqual(sorted(boxes[1:]), sorted(taxonomy["countries"] + (taxonomy.get("extra_countries") or [])))
-
-
 if __name__ == "__main__":
     unittest.main()

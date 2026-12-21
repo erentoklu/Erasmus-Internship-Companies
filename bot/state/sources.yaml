@@ -46,3 +46,36 @@ sources:
   estimated_companies: 50
   harvested: 50
   notes: Collected by hand before the bot existed.
+- url: https://www.apte.org/en/companies
+  name: APTE Spanish Science and Technology Parks - Entities
+  country: Spain
+  sector: Technology
+  status: partial
+  added: '2026-12-21'
+  updated: '2026-12-21'
+  estimated_companies: 5000
+  harvested: 34
+  notes: Pages 1 to 3 of 140 read, 34 tech engineering media design firms picked and added, 2 without website, later alphabetical
+    pages left
+- url: https://gda.cz/czech-game-development-entities
+  name: Czech Game Developers Association - Game Development Entities
+  country: Czechia
+  sector: Games, Software
+  status: partial
+  added: '2026-12-21'
+  updated: '2026-12-21'
+  estimated_companies: 190
+  harvested: 16
+  notes: Static list of about 190 names without links. 16 well known studios added with verified websites. Many others had
+    unknown or dead guessed domains and no search tool was available. Rest left for a later run.
+- url: https://www.forskningsparken.no/en/company
+  name: Oslo Science Park - Companies
+  country: Norway
+  sector: Technology, Life science
+  status: todo
+  added: '2026-12-21'
+  estimated_companies: 300
+  harvested: 0
+  notes: 'The company list (filter by industry, alphabetical) appears to be loaded by JavaScript: the fetched HTML shows only
+    news. Profile pages follow the pattern /en/company/slug (for example /en/company/oslotech). Check for a JSON endpoint
+    or use the Norwegian version /no/. Over 300 organisations, including 190 startups.'
