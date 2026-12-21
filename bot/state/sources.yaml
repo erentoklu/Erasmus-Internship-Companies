@@ -54,9 +54,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-21'
   estimated_companies: 5000
-  harvested: 34
-  notes: Pages 1 to 3 of 140 read, 34 tech engineering media design firms picked and added, 2 without website, later alphabetical
-    pages left
+  harvested: 173
+  notes: Pages 1 to 5 of 140 read via /en/empresas/page/N/ (40 per page). Pages 4 and 5 added with resolved websites. Continue
+    from page 6. Note the list command with page-template starts at the given URL then page 2 so use --pages 1 per page.
 - url: https://gda.cz/czech-game-development-entities
   name: Czech Game Developers Association - Game Development Entities
   country: Czechia
@@ -79,3 +79,34 @@ sources:
   notes: 'The company list (filter by industry, alphabetical) appears to be loaded by JavaScript: the fetched HTML shows only
     news. Profile pages follow the pattern /en/company/slug (for example /en/company/oslotech). Check for a JSON endpoint
     or use the Norwegian version /no/. Over 300 organisations, including 190 startups.'
+- url: https://www.imirt.ie/directory/about
+  name: Imirt Irish Game Developers Directory
+  country: Ireland
+  sector: Games, Software, Media
+  status: done
+  added: '2026-12-21'
+  updated: '2026-12-21'
+  estimated_companies: 45
+  harvested: 35
+  notes: Profile pages resolved to websites. Skipped individuals and music PR sound arts providers.
+- url: https://www.minalogic.com/annuaire
+  name: Minalogic Member Directory
+  country: France
+  sector: Technology, Electronics, Software
+  status: todo
+  added: '2026-12-21'
+  estimated_companies: 380
+  harvested: 0
+  notes: Static HTML, paginated /annuaire/page/N/ up to 31 pages, about 13 members per page. Profile pages at /annuaire/slug/
+    (Grenoble area cluster). Also contains labs and associations to skip. English version at /en/member-directory/.
+- url: https://sevillatechpark.es/en/empresas
+  name: Sevilla TechPark Installed Companies
+  country: Spain
+  sector: Technology, Engineering, Software
+  status: todo
+  added: '2026-12-21'
+  estimated_companies: 600
+  harvested: 0
+  notes: Static HTML table (sector, company, address, Web link 'Visitar sitio'). About 600 companies on one page, long text
+    so read with --offset. Skip restaurants, finance and services rows; keep Telecomunicaciones e Informatica, Ingenieria,
+    Electronica, Imagen y Comunicacion.

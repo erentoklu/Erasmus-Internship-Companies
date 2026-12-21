@@ -28,3 +28,33 @@
 {"company": "Activa Proyectos Tech", "link": "", "status": "rejected", "reason": "skipped by agent: Website plantae.garden returns empty content; could not verify what the company does", "run_id": "50741985441", "date": "2026-12-21"}
 {"company": "Adamantware", "link": "https://adamantware.com", "status": "rejected", "reason": "skipped by agent: Site is a one-line page for a technology group part of Alcral AG; no Spanish office, address or contacts found.", "run_id": "50741985441", "date": "2026-12-21"}
 {"company": "12K", "link": "https://12k.es", "status": "rejected", "reason": "skipped by agent: Cannot verify that the directory company 11K Films S.L.U. is the same as 12K.es; the site names neither 11K Films nor a legal entity or street address (footer says Cesco Technologies", "run_id": "50741985441", "date": "2026-12-21"}
+{"company": "Addis Network", "link": "https://www.addis.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Additive Spaces", "link": "https://www.additivespaces.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Adex Media & Technology", "link": "https://adex-media.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advanced Algorithms 4 Radar", "link": "https://a4radar.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advanced Solutions", "link": "https://www.advsoluciones.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advocatum Abogados", "link": "https://www.advocatum.eus", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "ADZ Tecnologia", "link": "https://www.azsa.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AEG Power Solutions Iberica", "link": "https://www.aegps.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AEInnova", "link": "https://aeinnova.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AENOR", "link": "https://www.aenor.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aeon-T Composite Technologies", "link": "http://aeon-t.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AERIS", "link": "https://aeris.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aernnova Aerospace", "link": "https://www.aernnova.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aeroblade", "link": "https://www.aeroblade.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aerocamaras", "link": "https://aerocamaras.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aeromedia UAV", "link": "https://aeromedia.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aeroserv", "link": "https://www.aeroserv.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AeroSM", "link": "https://aerosm.com", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AEQ", "link": "https://www.aeq.es", "status": "live", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Adder Technology", "link": "", "status": "rejected", "reason": "skipped by agent: Headquartered in Bar Hill, UK; no office in a target country found on the site.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "ADreamUP", "link": "", "status": "rejected", "reason": "skipped by agent: Small biotech and food consultancy in Girona; site content and copyright date from 2018, possibly dormant.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "ADT Gestión Informática", "link": "", "status": "rejected", "reason": "skipped by agent: Renamed Iterita (iterita.com); business and fit for interns could not be verified.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advanced Integration Technology", "link": "", "status": "rejected", "reason": "skipped by agent: Based in Plano, Texas, USA; no office in a target country.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advanced Mobility Products", "link": "", "status": "rejected", "reason": "skipped by agent: Site is for AMP Inc. with no office address in Spain; location not verifiable.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Advita Ortho Iberica", "link": "", "status": "rejected", "reason": "skipped by agent: Site says Exactech no longer sells or distributes directly in Spain and Portugal.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Adytel Servicios", "link": "", "status": "rejected", "reason": "skipped by agent: Cleaning services company; not a fit for student internships.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "AECOM", "link": "", "status": "rejected", "reason": "skipped by agent: Global group site shows no Spanish office address or contacts; Spain location not verified.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aero Infra Gestion", "link": "", "status": "rejected", "reason": "skipped by agent: Very small consultancy in Antigua, Canary Islands (not the park); directory listed only a personal mailto as website; no careers page or phone.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aerofybers Technologies", "link": "", "status": "rejected", "reason": "skipped by agent: Listed website pcuv.es is the Parc Cientific de la Universitat de Valencia, not the company; no own site found.", "run_id": "50793654092", "date": "2026-12-21"}
+{"company": "Aeromill", "link": "", "status": "rejected", "reason": "skipped by agent: Website fails to load (SSL certificate error).", "run_id": "50793654092", "date": "2026-12-21"}
