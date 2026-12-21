@@ -1,10 +1,10 @@
-# internErasmus bot: every Monday morning it finds new companies, checks them and writes them
+# internErasmus bot: every Tuesday morning it finds new companies, checks them and writes them
 # to Google Sheets. Setup guide: bot/README.md
 name: internErasmus bot
 
 on:
   schedule:
-    - cron: "17 4 * * 1" # Mondays 04:17 UTC = 07:17 Istanbul
+    - cron: "23 3 * * 2" # Tuesdays 03:23 UTC = 06:23 Istanbul (Türkiye is UTC+3 all year)
   workflow_dispatch:
     inputs:
       max_new:
