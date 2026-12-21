@@ -1,6 +1,6 @@
 # internErasmus botu
 
-Her pazartesi sabahı (İstanbul saatiyle 07:17) kendiliğinden çalışır, sitede olmayan yeni şirketleri
+Her salı sabahı (Türkiye saatiyle 06:23) kendiliğinden çalışır, sitede olmayan yeni şirketleri
 bulur, her birini kendi web sitesinde kontrol eder ve doğrudan Google Sheets'teki ana tabloya yazar.
 Site zaten o tablodan beslendiği için yeni şirketler "Recently Added" sekmesinde görünür.
 Ayrıca sitede zaten olan şirketlerin eksiklerini kapatır: linki bir dizin sayfasına giden şirketlere
@@ -73,7 +73,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 1. Repo → **Actions** → soldan **internErasmus bot** → **Run workflow**.
 2. İlk sefer için **max_new** kutusuna `5` yaz ve **Deneme** kutusunu işaretle. Bu turda tabloya hiçbir şey
    yazılmaz; bulunan şirketler çalışmanın özet sayfasında listelenir (30-60 dakika sürer).
-3. Sonuç hoşuna giderse kutuyu işaretlemeden bir kez daha çalıştır. Bundan sonra bot her pazartesi kendisi çalışır.
+3. Sonuç hoşuna giderse kutuyu işaretlemeden bir kez daha çalıştır. Bundan sonra bot her salı kendisi çalışır.
 
 ## Günlük kullanım
 
@@ -140,7 +140,7 @@ bağlantılarını, ana sayfanın Google açıklamasını ve ana sayfadaki ülke
 yazar. Filtre bu sayfalarla aynı kuralları kullanır: "Software & IT" seçince ana sayfada da
 `/internships/software/` sayfasındaki şirketler çıkar.
 
-- **Ne zaman güncellenir?** Her pazartesi bot bittikten sonra **internErasmus pages** iş akışı kendiliğinden
+- **Ne zaman güncellenir?** Her salı bot bittikten sonra **internErasmus pages** iş akışı kendiliğinden
   çalışır: canlı listeyi indirir, sayfaları yeniden üretir ve değişiklik varsa repoya kaydeder; Netlify bu
   kaydı yayınlar. Tabloda elle değişiklik yaptıysan ve hemen yansısın istiyorsan: **Actions → internErasmus
   pages → Run workflow**. Değişiklik yoksa hiçbir şey kaydedilmez ve Netlify yeni yayın yapmaz.
@@ -205,6 +205,7 @@ kaç sayfanın dizine girdiğini gösterir.
 | Raporda "İzin verilmeyen komutlar" bölümü | Ajanlar bir komutu yazılışı yüzünden çalıştıramamış; komut bölümde yazılı. Bir kez görünmesi sorun değil, her hafta tekrar ederse ajan talimatı ya da `bot/run_agents.sh` içindeki izinler düzeltilmeli. |
 | Raporda "Apps Script güncellemesi gerekiyor" | "Apps Script'i güncelle" adımları yapılmamış ya da 9. adımda yeni sürüm dağıtılmamış. |
 | Raporda "iletişim (contacts) sütunu yok" | O şirketin satırı `contacts` sütunu olmayan bir sekmede. İstersen o sekmeye `contacts` başlıklı bir sütun ekle. |
+| Salı 06:23'te çalışma başlamadı | GitHub zamanlanmış çalışmaları yoğun saatlerde geciktirebiliyor, nadiren de atlıyor (21 Aralık 2026'da oldu). Bir saat sonra hâlâ başlamadıysa **Actions → internErasmus bot → Run workflow** ile elle başlat. |
 | Web uygulamasının adresi değişti | Repo → Settings → Secrets and variables → Actions → **Variables** → `SHEET_WEBAPP_URL` = yeni adres (sitedeki `script.js` de güncellenmeli). |
 
 ## Elle çalıştırma (isteğe bağlı)
