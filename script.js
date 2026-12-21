@@ -695,27 +695,6 @@ function toSentenceCase(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-function cleanCompanyName(name) {
-    if (!name) return "";
-    let cleaned = String(name).toUpperCase();
-    
-    const suffixes = [
-        'GMBH & CO\\. KG', 'GMBH & CO\\.KG', 'GMBH', 'LTD\\. ŞTİ\\.', 'LTD ŞTI', 'LTD ŞTİ', 'LTD\\.', 'LTD', 'ŞTİ\\.', 'ŞTİ', 'STI',
-        'A\\.Ş\\.', 'A\\.S\\.', 'AŞ', 'AS', 'SP\\. Z O\\.O\\.', 'SP\\. Z O\\. O\\.', 'SP Z O O', 'SP Z\\.O\\.O\\.',
-        'LLC', 'INC\\.', 'INC', 'CORP\\.', 'CORP', 'S\\.A\\.', 'SA', 'S\\.R\\.L\\.', 'SRL', 
-        'S\\.L\\.', 'SL', 'B\\.V\\.', 'BV', 'N\\.V\\.', 'NV', 'S\\.P\\.A\\.', 'SPA', 
-        'LIMITED', 'COMPANY', 'INCORPORATED', 'CORPORATION',
-        'UG', 'AG', 'AB', 'OY', 'S\\.A\\.R\\.L\\.', 'SARL', 'S\\.A\\.S\\.', 'SAS', 'KG'
-    ];
-    
-    const regex = new RegExp(`\\b(?:${suffixes.join('|')})\\b\\.?`, 'g');
-    cleaned = cleaned.replace(regex, '');
-    cleaned = cleaned.replace(/[,.\-\s]+$/, ''); 
-    cleaned = cleaned.replace(/\s+/g, ' ').trim(); 
-    
-    return cleaned;
-}
-
 // Tablodan gelen her değer sayfaya düz metin olarak basılır: içinde HTML ya da kod olsa bile
 // tarayıcı onu çalıştırmaz, sadece yazı olarak gösterir. innerHTML ile eklenen her tablo
 // değeri bu fonksiyondan geçmeli.
@@ -739,14 +718,200 @@ function safeLink(value) {
     return '';
 }
 
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark' || savedTheme === null) {
-    document.body.classList.add('dark-mode');
-    moonIcon.classList.add('hidden');
-    sunIcon.classList.remove('hidden');
-    if (savedTheme === null) {
-        localStorage.setItem('theme', 'dark');
+// filter-logic:start
+// Alan ve ülke filtresi, bot/scripts/build_pages.py'deki match_fields() ve find_countries() ile aynı
+// kuralları kullanır: ana sayfadaki filtre ile /internships/ sayfaları aynı şirketleri bulur. Ayarlar
+// index.html'deki internerasmus-filters bloğundan gelir (bot/pages.yaml ve bot/taxonomy.yaml'dan
+// üretilir). bot/tests/test_site.py bu bölümü Node ile çalıştırıp sonuçları Python'la karşılaştırır;
+// bu yüzden buradaki kod sayfaya (document) dokunmaz.
+const ACCENT_REPLACEMENTS = [['ß', 'ss'], ['ı', 'i'], ['ł', 'l'], ['Ł', 'L'], ['ø', 'o'], ['Ø', 'O'],
+    ['æ', 'ae'], ['Æ', 'AE'], ['đ', 'd'], ['Đ', 'D']];
+
+function stripAccents(text) {
+    let out = String(text);
+    ACCENT_REPLACEMENTS.forEach(([from, to]) => { out = out.split(from).join(to); });
+    return out.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// Karşılaştırma biçimi: aksansız, BÜYÜK harf, tek boşluk (Python'daki norm())
+function normKey(text) {
+    return stripAccents(text).toUpperCase().replace(/\s+/g, ' ').trim();
+}
+
+// Arama biçimi: aksansız, küçük harf ("München" ile "munchen" aynı)
+function searchKey(text) {
+    return stripAccents(text).toLowerCase();
+}
+
+function escapeRegExp(text) {
+    return text.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+}
+
+// "X" bütün kelime olarak, "=X" virgülle ayrılmış değerlerden biri olarak eşleşir (compile_phrase())
+function compilePhrase(phrase) {
+    const text = String(phrase).trim();
+    if (text.startsWith('=')) {
+        return { whole: true, re: new RegExp('(?:^|\\| )' + escapeRegExp(normKey(text.slice(1))) + '(?: \\||$)', 'g') };
     }
+    return { whole: false, re: new RegExp('(^|[^A-Z0-9])' + escapeRegExp(normKey(text)) + '(?![A-Z0-9])', 'g') };
+}
+
+// İfadenin metinde başladığı yer, yoksa -1
+function phraseIndex(pattern, text) {
+    pattern.re.lastIndex = 0;
+    const match = pattern.re.exec(text);
+    pattern.re.lastIndex = 0;
+    if (!match) return -1;
+    return pattern.whole ? match.index : match.index + match[1].length;
+}
+
+// İfadelerden herhangi biri metinde geçiyor mu (hız için hepsi tek düzenli ifadede)
+function compileAnyPhrase(phrases) {
+    const words = [];
+    const wholes = [];
+    phrases.forEach(phrase => {
+        const text = String(phrase).trim();
+        if (text.startsWith('=')) {
+            wholes.push(escapeRegExp(normKey(text.slice(1))));
+        } else {
+            words.push(escapeRegExp(normKey(text)));
+        }
+    });
+    const tests = [];
+    if (words.length) tests.push(new RegExp('(?:^|[^A-Z0-9])(?:' + words.join('|') + ')(?![A-Z0-9])'));
+    if (wholes.length) tests.push(new RegExp('(?:^|\\| )(?:' + wholes.join('|') + ')(?: \\||$)'));
+    return text => tests.some(re => re.test(text));
+}
+
+// Virgülle ayrılmış hücre (ya da liste) -> değerleri (split_values())
+function splitValues(value) {
+    const text = Array.isArray(value)
+        ? value.filter(v => v !== null && v !== undefined).join(', ')
+        : String(value === null || value === undefined ? '' : value);
+    return text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
+        .split(',').map(v => v.trim()).filter(Boolean);
+}
+
+// Değerler " | " ile birleşir: bir ifade iki değerin arasından taşarak eşleşemez (joined())
+function joinedKey(values) {
+    return values.map(normKey).join(' | ');
+}
+
+function prepareFilterSettings(raw) {
+    const data = raw && typeof raw === 'object' ? raw : {};
+    const list = value => (Array.isArray(value) ? value : []);
+    const fields = list(data.fields).map(f => {
+        const exclude = list(f.exclude).map(compilePhrase);
+        return {
+            slug: String(f.slug),
+            name: String(f.name),
+            requires: list(f.requires).map(String),
+            hasTags: list(f.tags).length > 0,
+            inCategory: compileAnyPhrase(list(f.categories)),
+            inTags: compileAnyPhrase(list(f.tags)),
+            strip: text => exclude.reduce((out, p) => out.replace(p.re, p.whole ? ' ' : '$1 '), text)
+        };
+    });
+    const countryPatterns = list(data.countrySpellings)
+        .filter(pair => Array.isArray(pair) && pair.length === 2)
+        .map(pair => ({ pattern: compilePhrase(pair[0]), name: String(pair[1]) }));
+    return {
+        fields: fields,
+        fieldNames: new Map(fields.map(f => [f.slug, f.name])),
+        countries: list(data.countries).map(String),
+        countryPatterns: countryPatterns,
+        fieldCache: new Map(),
+        countryCache: new Map()
+    };
+}
+
+// Bir şirketin alanları: önce ana kategorisinden, sonra alt kategorilerinden (match_fields()).
+// direct: yalnız ana kategoriden gelen alanlar (kartta bunlar gösterilir).
+function fieldMatch(category, tags, settings) {
+    const catText = joinedKey(splitValues(category));
+    const tagText = joinedKey(splitValues(tags));
+    const key = catText + '\n' + tagText;
+    const cached = settings.fieldCache.get(key);
+    if (cached) return cached;
+    const direct = settings.fields.filter(f => f.inCategory(f.strip(catText))).map(f => f.slug);
+    const found = new Set(direct);
+    settings.fields.forEach(f => {
+        if (found.has(f.slug) || !f.hasTags) return;
+        if (f.requires.length && !f.requires.some(slug => direct.includes(slug))) return;
+        if (f.inTags(f.strip(tagText))) found.add(f.slug);
+    });
+    const result = { fields: settings.fields.filter(f => found.has(f.slug)).map(f => f.slug), direct: direct };
+    settings.fieldCache.set(key, result);
+    return result;
+}
+
+function matchFields(category, tags, settings) {
+    return fieldMatch(category, tags, settings).fields;
+}
+
+// Konumda geçen ülkeler, metindeki sırasıyla (find_countries())
+function findCountries(location, settings) {
+    const text = normKey(location);
+    const cached = settings.countryCache.get(text);
+    if (cached) return cached;
+    const hits = [];
+    settings.countryPatterns.forEach(({ pattern, name }) => {
+        const at = phraseIndex(pattern, text);
+        if (at !== -1) hits.push([at, name]);
+    });
+    hits.sort((a, b) => (a[0] - b[0]) || (a[1] < b[1] ? -1 : (a[1] > b[1] ? 1 : 0)));
+    const out = [];
+    hits.forEach(hit => { if (!out.includes(hit[1])) out.push(hit[1]); });
+    settings.countryCache.set(text, out);
+    return out;
+}
+
+// Şirket adının sonundaki şirket türü (GmbH, GmbH & Co. KG, Sp. z o.o., B.V., S.A., Ltd. Şti. ...)
+// mail şablonunda ve kartta yazılmaz. Adın ortasındaki kelimelere ve büyük/küçük harflere dokunulmaz.
+const LEGAL_FORM_RE = new RegExp('[\\s,]+(?:' + [
+    '(?:g?gmbh|mbh)(?:\\s*&\\s*co\\.?(?:\\s*(?:kgaa|kg|ohg))?)?', 'ag', 'se', 'kgaa', 'kg', 'ohg', 'gbr', 'e\\.\\s?[vk]\\.?',
+    'ug(?:\\s*\\(haftungsbeschränkt\\))?', 'sp\\.?\\s?z\\.?\\s?o\\.?\\s?o\\.?(?:\\s*sp\\.?\\s?k\\.?)?', 'sp\\.?\\s?k\\.?',
+    'spol\\.?\\s?s\\s?r\\.?\\s?o\\.?', 's\\.?a\\.?r\\.?l\\.?', 's\\.?a\\.?s\\.?', 's\\.?p\\.?a\\.?', 's\\.?r\\.?l\\.?', 's\\.?r\\.?o\\.?', 's\\.?l\\.?', 's\\.?a\\.?',
+    'b\\.?v\\.?', 'n\\.?v\\.?', 'a\\.?[sşŞ]\\.?', 'a\\/s', 'aps', 'ab', 'oyj?', 'kft\\.?', 'lda\\.?',
+    'ltd\\.?(?:\\s*[sşŞ]t[iİı]\\.?)?', '[sşŞ]t[iİı]\\.?', '(?:(?:san(?:ayi)?|d[iı][sş])\\.?\\s+)?(?:ve\\s+)?tic(?:aret)?\\.?',
+    'limited', 'llc', 'inc\\.?', 'corp\\.?', 'incorporated', 'corporation', 'plc'
+].join('|') + ')(?=\\s*\\)?\\s*$)', 'i');
+
+function displayName(raw) {
+    let name = String(raw === null || raw === undefined ? '' : raw).replace(/\s+/g, ' ').trim();
+    for (let pass = 0; pass < 3; pass++) {
+        const shorter = name.replace(LEGAL_FORM_RE, '').replace(/[\s,;:&–-]+$/, '').trim();
+        if (!shorter || shorter === name) break;
+        name = shorter;
+    }
+    return name;
+}
+
+// Önbellekteki eski kayıtlarda ve 50 örnek satırda ad BÜYÜK harfle durur. Mail şablonu için kelimelerin
+// ilk harfi büyük yazılır; 3 harfe kadar kısaltmalar ve rakamlı kelimeler (2N, 3D) olduğu gibi kalır.
+const NAME_SMALL_WORDS = ['of', 'and', 'for', 'the', 'de', 'der', 'die', 'das', 'und', 'van', 'von', 'la', 'le',
+    'du', 'des', 'di', 'da', 'del', 'für', 'et', 'en'];
+
+function titleCaseName(name) {
+    const text = String(name === null || name === undefined ? '' : name);
+    if (text !== text.toUpperCase()) return text;
+    return text.split(' ').map((word, i) => {
+        const lower = word.toLowerCase();
+        if (NAME_SMALL_WORDS.includes(lower)) return i === 0 ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower;
+        if (word.length <= 3 || /\d/.test(word)) return word;
+        return lower.replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu, (m, before, letter) => before + letter.toUpperCase());
+    }).join(' ');
+}
+// filter-logic:end
+
+// Tema: kayıtlı seçim uygulanır (index.html'deki küçük betik açık temayı sayfa çizilmeden uygular)
+const savedTheme = localStorage.getItem('theme');
+const startDark = savedTheme !== 'light';
+document.body.classList.toggle('dark-mode', startDark);
+moonIcon.classList.toggle('hidden', startDark);
+sunIcon.classList.toggle('hidden', !startDark);
+if (savedTheme === null) {
+    localStorage.setItem('theme', 'dark');
 }
 
 const heartSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
@@ -756,138 +921,319 @@ const companySVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="2
 const flagSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>`;
 const leftArrowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>`;
 const rightArrowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+const pinSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
 
 
 // ==========================================
-// YENİ DROPDOWN SİSTEMİ (Çoklu Seçim İçin)
+// FİLTRELER: arama, ülke ve alan (çoklu seçim), sonuç sayısı ve seçili filtreler
 // ==========================================
-document.addEventListener('click', (e) => {
-    document.querySelectorAll('.dropdown-check-list').forEach(list => {
-        if (!list.contains(e.target)) {
-            list.classList.remove('visible');
-        }
-    });
-});
+function readFilterSettings() {
+    const block = document.getElementById('filter-settings');
+    if (!block) return null;
+    try {
+        return JSON.parse(block.textContent);
+    } catch (err) {
+        console.error('Filtre ayarları okunamadı:', err);
+        return null;
+    }
+}
 
-function bindDropdownEvents(anchorId, itemsId, defaultText, callback) {
-    const anchor = document.getElementById(anchorId);
-    if (!anchor) return;
-    const checkList = anchor.parentElement;
-    const itemsList = document.getElementById(itemsId);
+const FILTER_SETTINGS = prepareFilterSettings(readFilterSettings());
+const searchInput = document.getElementById('search-input');
+const resultsCount = document.getElementById('results-count');
+const activeFiltersBox = document.getElementById('active-filters');
+const clearFiltersBtn = document.getElementById('clear-filters');
 
-    const newAnchor = anchor.cloneNode(true);
-    anchor.parentNode.replaceChild(newAnchor, anchor);
+// false iken sayfada tablonun yerine 50 örnek satır var (ilk ziyarette tablo gelene kadar)
+let dataReady = false;
 
-    newAnchor.addEventListener('click', (e) => {
-        const isVisible = checkList.classList.contains('visible');
-        document.querySelectorAll('.dropdown-check-list').forEach(list => list.classList.remove('visible'));
-        if (!isVisible) checkList.classList.add('visible');
-        e.stopPropagation();
-    });
+const filterState = {
+    location: { anchorId: 'location-anchor', listId: 'location-items', allText: 'All Locations', selected: new Set(), labels: new Map() },
+    field: { anchorId: 'category-anchor', listId: 'category-items', allText: 'All Fields', selected: new Set(), labels: new Map() }
+};
 
-    const checkboxes = itemsList.querySelectorAll('input[type="checkbox"]');
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', (e) => {
-            const value = e.target.value.toUpperCase();
-            if (value === 'ALL' && e.target.checked) {
-                checkboxes.forEach(box => { if (box.value.toUpperCase() !== 'ALL') box.checked = false; });
-            } else if (value !== 'ALL' && e.target.checked) {
-                if(checkboxes[0].value.toUpperCase() === 'ALL') checkboxes[0].checked = false;
-            }
+function formatCount(n) {
+    return Number(n).toLocaleString('en-US');
+}
 
-            const anyChecked = Array.from(checkboxes).some(box => box.checked);
-            if (!anyChecked) checkboxes[0].checked = true;
-
-            const checkedBoxes = Array.from(checkboxes).filter(box => box.checked);
-            if (checkedBoxes[0].value.toUpperCase() === 'ALL') {
-                newAnchor.textContent = defaultText;
-            } else {
-                const names = checkedBoxes.map(b => b.nextElementSibling.textContent);
-                newAnchor.textContent = names.join(', ');
-            }
-
-            if (callback) callback();
-        });
-    });
+function companiesText(n) {
+    return `${formatCount(n)} ${n === 1 ? 'company' : 'companies'}`;
 }
 
 function updateSavedCount() {
     if (savedCount) savedCount.textContent = `(${savedJobs.length})`;
 }
 
-function populateDropdowns() {
-    const categoriesSet = new Set();
-    jobsData.forEach(job => {
-        if(job.category) {
-            job.category.split(',').forEach(c => {
-                const trimmed = c.trim().toUpperCase();
-                if (trimmed) categoriesSet.add(trimmed);
-            });
-        }
-    });
-    
-    const uniqueCategories = Array.from(categoriesSet).sort();
-    const categoryItems = document.getElementById('category-items');
-    
-    let catHTML = `<li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Categories</span></label></li>`;
-    uniqueCategories.forEach(cat => {
-        catHTML += `<li><label><input type="checkbox" value="${escapeHTML(cat)}"> <span class="loc-text">${escapeHTML(toTitleCase(cat))}</span></label></li>`;
-    });
-    
-    categoryItems.innerHTML = catHTML;
-    document.getElementById('category-anchor').textContent = 'All Categories';
-    
-    bindDropdownEvents('category-anchor', 'category-items', 'All Categories', () => {
-        updateSubcategoryDropdown();
-        renderJobs(true);
-    });
-    
-    updateSubcategoryDropdown();
+// Tablodan gelen satıra filtre ve arama için gereken bilgiler eklenir: alanları, ülkeleri, arama metni
+function prepareJob(job) {
+    job.company = job.company ? String(job.company) : '';
+    job.name = job.name ? String(job.name) : titleCaseName(job.company);
+    job.location = job.location ? String(job.location) : '';
+    job.category = job.category ? String(job.category) : '';
+    job.description = job.description ? String(job.description) : '';
+    job.subcategory = Array.isArray(job.subcategory) ? job.subcategory : [];
+    job.subcategory2 = Array.isArray(job.subcategory2) ? job.subcategory2 : [];
+    const tags = job.subcategory.concat(job.subcategory2);
+    const match = fieldMatch(job.category, tags, FILTER_SETTINGS);
+    job.fields = match.fields;
+    job.mainFields = match.direct.length ? match.direct : match.fields;
+    job.countries = findCountries(job.location, FILTER_SETTINGS);
+    const fieldNames = job.fields.map(slug => FILTER_SETTINGS.fieldNames.get(slug) || '');
+    job.searchText = searchKey([job.company, job.location, job.category, tags.join(' | '), fieldNames.join(' | ')].join(' | '));
+    job.descriptionWords = ' ' + searchKey(job.description).replace(/[^a-z0-9]+/g, ' ');
+    return job;
 }
 
-function updateSubcategoryDropdown() {
-    const checkedCatBoxes = document.querySelectorAll('#category-items input[type="checkbox"]:checked');
-    const selectedCategories = Array.from(checkedCatBoxes).map(cb => cb.value.toUpperCase());
-    
-    const subWrapper = document.getElementById('subcategory-wrapper');
-    const subItems = document.getElementById('subcategory-items');
-    const subAnchor = document.getElementById('subcategory-anchor');
-    
-    if (selectedCategories.includes('ALL')) {
-        subWrapper.classList.add('hidden');
-        subItems.innerHTML = `<li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Subcategories</span></label></li>`;
-        subAnchor.textContent = 'All Subcategories';
-        return;
+function getSearchWords() {
+    return searchKey(searchInput.value).split(/\s+/).filter(Boolean).map(word => ({
+        text: word,
+        inDescription: word.replace(/[^a-z0-9]+/g, ' ').trim()
+    }));
+}
+
+// Aranan her kelime adda, konumda, kategoride, etiketlerde ya da açıklamada (kelime başında) geçmeli
+function matchesSearch(job, words) {
+    return words.every(word => job.searchText.includes(word.text) ||
+        (word.inDescription !== '' && job.descriptionWords.includes(' ' + word.inDescription)));
+}
+
+function matchesFilters(job) {
+    const countries = filterState.location.selected;
+    if (countries.size && !job.countries.some(name => countries.has(name))) return false;
+    const fields = filterState.field.selected;
+    if (fields.size && !job.fields.some(slug => fields.has(slug))) return false;
+    return true;
+}
+
+function filtersActive() {
+    return searchInput.value.trim() !== '' || filterState.location.selected.size > 0 || filterState.field.selected.size > 0;
+}
+
+// Açık sekmedeki şirketler (arama ve filtrelerden önce)
+function jobsInTab() {
+    if (currentTab === 'kaydedilenler') return jobsData.filter(job => savedJobs.includes(job.id));
+    if (currentTab === 'newly_added') {
+        return jobsData.filter(job => job.tab !== 'about' && job.tab !== 'analytics' && job.tab !== 'recommendations');
     }
-    
-    subWrapper.classList.remove('hidden');
-    
-    const subSet = new Set();
+    return jobsData.filter(job => job.tab === currentTab);
+}
+
+// Ülke ve alan listeleri: sayılar tablodaki şirketlerden, şirketi olmayan seçenek gösterilmez
+function rebuildFilterOptions() {
+    const countryCounts = new Map();
+    const fieldCounts = new Map();
     jobsData.forEach(job => {
-        const jobCats = job.category ? job.category.split(',').map(c => c.trim().toUpperCase()) : [];
-        const matchCat = selectedCategories.some(cat => jobCats.includes(cat));
-        
-        if (matchCat) {
-            if (job.subcategory) job.subcategory.forEach(sub => { if(sub) subSet.add(sub.toUpperCase()); });
-            if (job.subcategory2) job.subcategory2.forEach(sub => { if(sub) subSet.add(sub.toUpperCase()); });
+        if (job.tab !== 'cold') return;
+        job.countries.forEach(name => countryCounts.set(name, (countryCounts.get(name) || 0) + 1));
+        job.fields.forEach(slug => fieldCounts.set(slug, (fieldCounts.get(slug) || 0) + 1));
+    });
+    renderFilterOptions('location', FILTER_SETTINGS.countries.map(name => ({ value: name, label: name, count: countryCounts.get(name) || 0 })));
+    renderFilterOptions('field', FILTER_SETTINGS.fields.map(f => ({ value: f.slug, label: f.name, count: fieldCounts.get(f.slug) || 0 })));
+}
+
+function renderFilterOptions(kind, options) {
+    const state = filterState[kind];
+    const list = document.getElementById(state.listId);
+    const anchor = document.getElementById(state.anchorId);
+    if (!list || !anchor) return;
+    anchor.parentElement.classList.toggle('hidden', options.length === 0);
+    state.labels = new Map(options.map(o => [o.value, o.label]));
+    const focused = list.contains(document.activeElement) ? document.activeElement.value : null;
+    const shown = options
+        .filter(o => !dataReady || o.count > 0 || state.selected.has(o.value))
+        .sort((a, b) => a.label.localeCompare(b.label, 'en'));
+    let html = `<li><label><input type="checkbox" value="ALL"> <span class="loc-text">${escapeHTML(state.allText)}</span></label></li>`;
+    shown.forEach(o => {
+        const count = dataReady ? ` <span class="option-count">(${escapeHTML(formatCount(o.count))})</span>` : '';
+        html += `<li><label><input type="checkbox" value="${escapeHTML(o.value)}"> <span class="loc-text">${escapeHTML(o.label)}</span>${count}</label></li>`;
+    });
+    list.innerHTML = html;
+    syncFilterChecks(kind);
+    updateFilterAnchor(kind);
+    if (focused !== null) {
+        const box = Array.from(list.querySelectorAll('input')).find(input => input.value === focused);
+        if (box) box.focus();
+    }
+}
+
+function syncFilterChecks(kind) {
+    const state = filterState[kind];
+    document.querySelectorAll(`#${state.listId} input[type="checkbox"]`).forEach(box => {
+        box.checked = box.value === 'ALL' ? state.selected.size === 0 : state.selected.has(box.value);
+    });
+}
+
+function updateFilterAnchor(kind) {
+    const state = filterState[kind];
+    const anchor = document.getElementById(state.anchorId);
+    if (!anchor) return;
+    const names = Array.from(state.selected, value => state.labels.get(value) || value);
+    anchor.textContent = names.length ? names.join(', ') : state.allText;
+}
+
+function setDropdownOpen(wrapper, open) {
+    wrapper.classList.toggle('visible', open);
+    const anchor = wrapper.querySelector('.anchor');
+    if (anchor) anchor.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('.dropdown-check-list.visible').forEach(wrapper => {
+        if (!wrapper.contains(e.target)) setDropdownOpen(wrapper, false);
+    });
+});
+
+Object.keys(filterState).forEach(kind => {
+    const state = filterState[kind];
+    const anchor = document.getElementById(state.anchorId);
+    const list = document.getElementById(state.listId);
+    if (!anchor || !list) return;
+    const wrapper = anchor.parentElement;
+
+    anchor.addEventListener('click', () => {
+        const open = !wrapper.classList.contains('visible');
+        document.querySelectorAll('.dropdown-check-list.visible').forEach(other => setDropdownOpen(other, false));
+        setDropdownOpen(wrapper, open);
+    });
+
+    list.addEventListener('change', (e) => {
+        const box = e.target;
+        if (!box || box.type !== 'checkbox') return;
+        if (box.value === 'ALL') {
+            state.selected.clear();
+        } else if (box.checked) {
+            state.selected.add(box.value);
+        } else {
+            state.selected.delete(box.value);
+        }
+        syncFilterChecks(kind);
+        updateFilterAnchor(kind);
+        renderJobs(true);
+    });
+
+    // Klavye: Esc listeyi kapatır ve odağı düğmeye geri verir; Tab ile listeden çıkınca liste kapanır
+    wrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrapper.classList.contains('visible')) {
+            setDropdownOpen(wrapper, false);
+            anchor.focus();
         }
     });
-    
-    const uniqueSubs = Array.from(subSet).sort();
-    
-    let subHTML = `<li><label><input type="checkbox" value="ALL" checked> <span class="loc-text">All Subcategories</span></label></li>`;
-    uniqueSubs.forEach(sub => {
-        subHTML += `<li><label><input type="checkbox" value="${escapeHTML(sub)}"> <span class="loc-text">${escapeHTML(toTitleCase(sub))}</span></label></li>`;
+    wrapper.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !wrapper.contains(e.relatedTarget)) setDropdownOpen(wrapper, false);
     });
-    
-    subItems.innerHTML = subHTML;
-    subAnchor.textContent = 'All Subcategories';
-    
-    bindDropdownEvents('subcategory-anchor', 'subcategory-items', 'All Subcategories', () => {
+});
+
+// Filtrelerin altındaki satır: kaç şirket gösterildiği, seçili filtreler (× ile kaldırılır), "Clear filters"
+function updateResultsBar(shownCount, tabCount) {
+    if (!resultsCount) return;
+    const active = filtersActive();
+    let text;
+    if (!dataReady && currentTab !== 'kaydedilenler') {
+        text = 'Loading all companies…';
+    } else if (currentTab === 'kaydedilenler') {
+        text = active ? `${formatCount(shownCount)} of ${formatCount(tabCount)} saved companies`
+            : `${formatCount(shownCount)} saved ${shownCount === 1 ? 'company' : 'companies'}`;
+    } else if (currentTab === 'newly_added') {
+        text = `${companiesText(shownCount)}, newest first`;
+    } else {
+        text = active ? `${formatCount(shownCount)} of ${companiesText(tabCount)}` : companiesText(tabCount);
+    }
+    resultsCount.textContent = text;
+    renderActiveFilters();
+}
+
+function renderActiveFilters() {
+    if (!activeFiltersBox) return;
+    const chips = [];
+    const query = searchInput.value.trim();
+    if (query) chips.push({ kind: 'search', value: '', label: `“${query}”` });
+    Object.keys(filterState).forEach(kind => {
+        const state = filterState[kind];
+        state.selected.forEach(value => chips.push({ kind: kind, value: value, label: state.labels.get(value) || value }));
+    });
+    activeFiltersBox.innerHTML = chips.map(chip => `<button type="button" class="filter-chip" data-kind="${escapeHTML(chip.kind)}" data-value="${escapeHTML(chip.value)}" aria-label="Remove filter ${escapeHTML(chip.label)}">${escapeHTML(chip.label)}<span class="filter-chip-x" aria-hidden="true">×</span></button>`).join('');
+    if (clearFiltersBtn) clearFiltersBtn.classList.toggle('hidden', chips.length === 0);
+}
+
+if (activeFiltersBox) {
+    activeFiltersBox.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        const index = Array.from(activeFiltersBox.querySelectorAll('.filter-chip')).indexOf(chip);
+        const kind = chip.getAttribute('data-kind');
+        if (kind === 'search') {
+            searchInput.value = '';
+        } else if (filterState[kind]) {
+            filterState[kind].selected.delete(chip.getAttribute('data-value'));
+            syncFilterChecks(kind);
+            updateFilterAnchor(kind);
+        }
+        renderJobs(true);
+        const remaining = activeFiltersBox.querySelectorAll('.filter-chip');
+        if (remaining.length) remaining[Math.min(index, remaining.length - 1)].focus();
+    });
+}
+
+if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        Object.keys(filterState).forEach(kind => {
+            filterState[kind].selected.clear();
+            syncFilterChecks(kind);
+            updateFilterAnchor(kind);
+        });
         renderJobs(true);
     });
 }
 
+// Kartta en fazla 3 etiket: önce şirketin ana alanları (en fazla 2), sonra alt kategorileri
+function cardTagsHTML(job) {
+    const tags = [];
+    const seen = new Set();
+    const add = (label, className) => {
+        const key = normKey(label);
+        if (!key || seen.has(key) || tags.length >= 3) return;
+        seen.add(key);
+        tags.push(`<span class="${className}">${escapeHTML(label)}</span>`);
+    };
+    const mainNames = job.mainFields.map(slug => FILTER_SETTINGS.fieldNames.get(slug)).filter(Boolean);
+    (mainNames.length ? mainNames : splitValues(job.category)).slice(0, 2).forEach(label => add(label, 'job-category'));
+    job.subcategory.concat(job.subcategory2).forEach(label => add(label, 'job-subcategory-tag'));
+    return tags.length ? `<div class="job-tags">${tags.join('')}</div>` : '';
+}
+
+// Yeni veri gelince arama, seçili filtreler, yüklenen sayfa sayısı ve kaydırma yeri korunur
+function setJobs(rows, ready) {
+    jobsData = rows.map(row => prepareJob(Object.assign({}, row)));
+    showJobs(ready);
+}
+
+function showJobs(ready) {
+    dataReady = ready;
+    rebuildFilterOptions();
+    if (currentTab === 'analytics') {
+        renderJobs(true);
+    } else if (currentTab !== 'about' && currentTab !== 'recommendations') {
+        refreshList();
+    }
+}
+
+function refreshList() {
+    const pages = currentPage;
+    const scrollY = window.scrollY;
+    const focusedCard = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.job-card') : null;
+    const focusedId = focusedCard ? focusedCard.getAttribute('data-id') : null;
+    renderJobs(true);
+    while (currentPage < pages && currentPage * itemsPerPage < currentFilteredJobs.length) {
+        currentPage++;
+        renderJobs(false);
+    }
+    window.scrollTo(0, scrollY);
+    if (focusedId !== null) {
+        const card = Array.from(jobContainer.querySelectorAll('.job-card')).find(c => c.getAttribute('data-id') === focusedId);
+        if (card) card.focus({ preventScroll: true });
+    }
+}
 
 // ==========================================
 // 5. ADIM: ANİMASYON VE CACHE YÖNETİMİ
@@ -965,26 +1311,12 @@ function finishAnimationToReal(realTarget) {
     realAnimationReqId = window.requestAnimationFrame(step);
 }
 
-function updateLocationCounts() {
-    const labels = document.querySelectorAll('#location-items label');
-    labels.forEach(label => {
-        const cb = label.querySelector('input');
-        const span = label.querySelector('.loc-text');
-        if (!span) return;
-        
-        const loc = cb.value.toUpperCase();
-        if (loc === 'ALL') return;
-        
-        const count = jobsData.filter(job => job.location && job.location.toUpperCase().includes(loc)).length;
-        span.textContent = `${cb.value} (${count})`;
-    });
-}
-
 async function fetchJobs() {
-    let cachedData = localStorage.getItem('cachedJobsData');
+    let cachedData = null;
     let parsedCache = null;
 
     try {
+        cachedData = localStorage.getItem('cachedJobsData');
         if (cachedData) {
             parsedCache = JSON.parse(cachedData);
             if (!Array.isArray(parsedCache) || parsedCache.length < 50) {
@@ -996,26 +1328,15 @@ async function fetchJobs() {
     }
 
     if (parsedCache) {
-        jobsData = parsedCache;
-        updateLocationCounts();
-        
         currentDisplayedCount = 50;
-        finishAnimationToReal(jobsData.length);
-        
-        populateDropdowns(); 
-        renderJobs(true);
+        finishAnimationToReal(parsedCache.length);
+        setJobs(parsedCache, true);
     } else {
-        jobsData = JSON.parse(JSON.stringify(initialJobsData));
-        updateLocationCounts();
-        
         currentDisplayedCount = 50;
         startFakeAnimation(50, 1783, 8000); 
-        
-        populateDropdowns();
+        setJobs(initialJobsData, false);
 
-        if (jobsData.length > 0) {
-            renderJobs(true); 
-        } else {
+        if (jobsData.length === 0) {
             jobContainer.innerHTML = `
                 <div class="empty-state">
                     ${loadingSVG}
@@ -1031,37 +1352,39 @@ async function fetchJobs() {
         
         if (!Array.isArray(data) || data.length === 0) throw new Error("Google Sheets'ten boş veri geldi.");
 
-        const formattedData = data.map(job => ({
-            id: parseInt(job.id),
-            company: job.company ? cleanCompanyName(job.company) : '',
-            location: job.location ? toTitleCase(String(job.location)) : '',
-            category: job.category ? String(job.category).toUpperCase() : '',
-            subcategory: job.subcategory ? String(job.subcategory).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
-            subcategory2: job.subcategory2 ? String(job.subcategory2).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
-            tab: job.tab ? String(job.tab).toLowerCase() : '',
-            description: job.description ? toSentenceCase(String(job.description)) : '',
-            requirements: job.requirements ? toSentenceCase(String(job.requirements)) : '',
-            contact: (job.contacts || job.contact) ? String(job.contacts || job.contact) : '', 
-            link: job.link || ''
-        }));
-        
-        localStorage.setItem('cachedJobsData', JSON.stringify(formattedData));
-        
-        jobsData = formattedData;
-        updateLocationCounts();
-        populateDropdowns();
-        
-        const searchText = document.getElementById('search-input').value;
-        if (currentPage === 1 && searchText === '') {
-            renderJobs(true);
+        const formattedData = data.map(job => {
+            const name = displayName(job.company);
+            return {
+                id: parseInt(job.id),
+                company: name.toUpperCase(),
+                name: name,
+                location: job.location ? toTitleCase(String(job.location)) : '',
+                category: job.category ? String(job.category).toUpperCase() : '',
+                subcategory: job.subcategory ? String(job.subcategory).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
+                subcategory2: job.subcategory2 ? String(job.subcategory2).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
+                tab: job.tab ? String(job.tab).toLowerCase() : '',
+                description: job.description ? toSentenceCase(String(job.description)) : '',
+                requirements: job.requirements ? toSentenceCase(String(job.requirements)) : '',
+                contact: (job.contacts || job.contact) ? String(job.contacts || job.contact) : '', 
+                link: job.link || ''
+            };
+        });
+        const freshData = JSON.stringify(formattedData);
+
+        try {
+            localStorage.setItem('cachedJobsData', freshData);
+        } catch (storageError) {
+            console.warn("Önbelleğe yazılamadı:", storageError);
         }
 
-        if (!parsedCache) {
+        // Tablo değiştiyse (ya da sayfada örnek satırlar varsa) liste yenilenir. Arama kutusundaki yazı,
+        // seçili filtreler ve yüklenen sayfalar korunur, yani tablo gelmeden yazılan arama da uygulanır.
+        if (!parsedCache || freshData !== cachedData) {
+            setJobs(formattedData, true);
+        }
+
+        if (!parsedCache || jobsData.length !== parsedCache.length) {
             finishAnimationToReal(jobsData.length);
-        } else {
-            if (jobsData.length !== parsedCache.length) {
-                finishAnimationToReal(jobsData.length);
-            }
         }
         
     } catch (error) {
@@ -1073,7 +1396,10 @@ async function fetchJobs() {
                 </div>
             `;
         }
-        if (!parsedCache) finishAnimationToReal(jobsData.length);
+        if (!parsedCache) {
+            finishAnimationToReal(jobsData.length);
+            showJobs(true);
+        }
     }
 }
 
@@ -1284,69 +1610,27 @@ function renderJobs(resetPage = true) {
             jobContainer.insertAdjacentHTML('beforeend', warningHTML);
         }
 
-        const searchText = document.getElementById('search-input').value.toUpperCase();
-        
-        const checkedLocationBoxes = document.querySelectorAll('#location-items input[type="checkbox"]:checked');
-        const selectedLocations = Array.from(checkedLocationBoxes).map(cb => cb.value.toUpperCase());
-
-        const checkedCategoryBoxes = document.querySelectorAll('#category-items input[type="checkbox"]:checked');
-        const selectedFields = Array.from(checkedCategoryBoxes).map(cb => cb.value.toUpperCase());
-
-        const checkedSubBoxes = document.querySelectorAll('#subcategory-items input[type="checkbox"]:checked');
-        const selectedSubFields = Array.from(checkedSubBoxes).map(cb => cb.value.toUpperCase());
-
-        currentFilteredJobs = jobsData.filter(job => {
-            if (currentTab === 'kaydedilenler') {
-                if (!savedJobs.includes(job.id)) return false;
-            } else if (currentTab === 'newly_added') {
-                if (job.tab === 'about' || job.tab === 'analytics' || job.tab === 'recommendations') return false;
-            } else {
-                if (job.tab !== currentTab && currentTab !== 'about' && currentTab !== 'analytics' && currentTab !== 'recommendations') return false;
-            }
-
-            const matchSearch = job.company.includes(searchText) || 
-                                job.location.toUpperCase().includes(searchText) ||
-                                job.category.includes(searchText) ||
-                                job.subcategory.some(sub => sub.includes(searchText)) ||
-                                job.subcategory2.some(sub => sub.includes(searchText));
-            
-            const matchLoc = selectedLocations.includes('ALL') || 
-                             selectedLocations.some(loc => job.location.toUpperCase().includes(loc));
-            
-            let matchField = false;
-            if (selectedFields.includes('ALL')) {
-                matchField = true;
-            } else {
-                const jobCats = job.category ? job.category.split(',').map(c => c.trim().toUpperCase()) : [];
-                const hasCategory = selectedFields.some(field => jobCats.includes(field));
-                
-                if (selectedSubFields.includes('ALL')) {
-                    matchField = hasCategory;
-                } else {
-                    const jobSubs = [...job.subcategory, ...job.subcategory2].map(s => s.toUpperCase());
-                    const hasSub = selectedSubFields.some(sub => jobSubs.includes(sub));
-                    matchField = hasCategory && hasSub;
-                }
-            }
-
-            return matchSearch && matchLoc && matchField;
-        });
+        const tabJobs = jobsInTab();
+        const words = getSearchWords();
+        currentFilteredJobs = tabJobs.filter(job => matchesSearch(job, words) && matchesFilters(job));
 
         if (currentTab === 'newly_added') {
             currentFilteredJobs.sort((a, b) => b.id - a.id);
             currentFilteredJobs = currentFilteredJobs.slice(0, 100);
         }
-    }
 
-    if (currentFilteredJobs.length === 0 && resetPage) {
-        const emptyMsg = currentTab === 'kaydedilenler' ? "YOU HAVEN'T SAVED ANY ITEMS YET." : "NO RECORDS FOUND MATCHING THESE CRITERIA.";
-        jobContainer.innerHTML += `
-            <div class="empty-state">
-                ${searchSVG}
-                <p>${emptyMsg}</p>
-            </div>
-        `;
-        return;
+        updateResultsBar(currentFilteredJobs.length, tabJobs.length);
+
+        if (currentFilteredJobs.length === 0) {
+            const emptyMsg = currentTab === 'kaydedilenler' && tabJobs.length === 0 ? "YOU HAVEN'T SAVED ANY ITEMS YET." : "NO RECORDS FOUND MATCHING THESE CRITERIA.";
+            jobContainer.insertAdjacentHTML('beforeend', `
+                <div class="empty-state">
+                    ${searchSVG}
+                    <p>${emptyMsg}</p>
+                </div>
+            `);
+            return;
+        }
     }
 
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -1356,35 +1640,22 @@ function renderJobs(resetPage = true) {
     jobsToRender.forEach(job => {
         const isSaved = savedJobs.includes(job.id);
 
-        const subcategoriesHTML = job.subcategory.map(sub => `<span class="job-subcategory-tag">${escapeHTML(sub)}</span>`).join('');
-        const subcategories2HTML = job.subcategory2.map(sub => `<span class="job-subcategory-tag">${escapeHTML(sub)}</span>`).join('');
-
         const card = document.createElement('div');
         card.className = 'job-card';
         card.setAttribute('data-id', job.id);
         card.setAttribute('tabindex', '0'); 
         
         card.innerHTML = `
-            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Save">
+            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Save ${escapeHTML(job.name)}" aria-pressed="${isSaved ? 'true' : 'false'}">
                 ${heartSVG}
             </button>
-            <div class="job-header">
-                <div class="job-tags-top">
-                    <div class="tags-group-primary">
-                        ${job.category ? `<span class="job-category">${escapeHTML(job.category)}</span>` : ''}
-                        ${subcategoriesHTML}
-                    </div>
-                    ${subcategories2HTML ? `<div class="tags-group-secondary">${subcategories2HTML}</div>` : ''}
-                </div>
-            </div>
             <h3 class="job-title">
                 ${companySVG}
                 ${escapeHTML(job.company || 'UNKNOWN COMPANY')}
             </h3>
-            <div class="job-footer" style="margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1rem;">
-                <span class="job-location" style="font-size: 0.85rem; color: var(--text-main); font-weight: 500;">${escapeHTML(job.location || 'LOCATION NOT SPECIFIED')}</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; font-weight: 500;">#${escapeHTML(job.id)}</span>
-            </div>
+            <div class="job-location">${pinSVG}<span>${escapeHTML(job.location || 'LOCATION NOT SPECIFIED')}</span></div>
+            ${job.description ? `<p class="job-description">${escapeHTML(job.description)}</p>` : ''}
+            ${cardTagsHTML(job)}
         `;
         jobContainer.appendChild(card);
     });
@@ -1397,7 +1668,7 @@ function renderJobs(resetPage = true) {
     if (endIndex < currentFilteredJobs.length) {
         const loadMoreBtn = document.createElement('button');
         loadMoreBtn.id = 'load-more-btn';
-        loadMoreBtn.textContent = 'LOAD MORE';
+        loadMoreBtn.textContent = `LOAD MORE (${formatCount(currentFilteredJobs.length - endIndex)} LEFT)`;
         loadMoreBtn.className = 'advanced-btn'; 
         loadMoreBtn.style.gridColumn = '1 / -1'; 
         loadMoreBtn.style.margin = '2rem auto';
@@ -1426,6 +1697,7 @@ jobContainer.addEventListener('click', (e) => {
             savedJobs.push(jobId);
             saveBtn.classList.add('saved');
         }
+        saveBtn.setAttribute('aria-pressed', saveBtn.classList.contains('saved') ? 'true' : 'false');
         localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
         updateSavedCount();
         
@@ -1467,6 +1739,32 @@ window.submitFeedback = function(event) {
     });
 };
 
+// Soğuk mail şablonları: konu satırı ve metin ayrı (metne "Subject:" satırı karışmaz). Şirket adı
+// tablodaki yazılışıyla, sondaki GmbH, B.V. gibi şirket türü olmadan gelir.
+function mailTemplates(company) {
+    return {
+        standard: { subject: 'Inquiry Regarding Erasmus+ Internship Opportunities - [Your Name]', body: `Dear Hiring Team at ${company},\n\nI hope this email finds you well. \nI am currently studying [Your Major] at [Your University] in [Your Country], and I have been following the impressive work your team is doing. \n\nI am reaching out to inquire about the possibility of joining ${company} for an Erasmus+ internship. I am eligible for an Erasmus+ grant, which will fully support my stay.\n\nPlease find my CV attached. I would be thrilled to discuss how my background could contribute to your projects.\n\nBest regards,\n[Your Name]` },
+        casual: { subject: 'Reaching out for an Erasmus+ Internship - [Your Name]', body: `Hi ${company} Team,\n\nI've been following your recent projects and I really love the direction you're heading! I'm a [Your Major] student at [Your University] and I'm looking for a team where I can contribute and learn as part of an Erasmus+ internship.\n\nI have full grant coverage from the Erasmus program, meaning my stay is completely funded. I'd love to chat about how I could help out your team during my internship.\n\nI've attached my CV for your review. Let me know if you'd be open to a quick call!\n\nBest,\n[Your Name]` },
+        technical: { subject: 'Technical Erasmus+ Internship Inquiry - [Your Name]', body: `Dear Hiring Manager,\n\nI am a [Your Major] student with a strong background in [Skill 1] and [Skill 2]. I have been closely following ${company}'s work, particularly regarding [Specific Project/Technology], and I am very interested in contributing to your engineering team.\n\nI am planning an Erasmus+ internship and have secured full funding. My previous experience includes [Briefly mention a project or technical achievement], which aligns closely with your current technical focus.\n\nPlease find my CV and portfolio attached. I would appreciate the opportunity to discuss how my technical skills can bring value to ${company}.\n\nSincerely,\n[Your Name]` },
+        enthusiastic: { subject: `Highly Driven [Your Major] Student Eager to Join ${company} - Erasmus+`, body: `Dear ${company} Team,\n\nI am an absolute fan of the innovative work you do! As a [Your Major] student at [Your University], joining your team has been a significant goal of mine. I am reaching out to see if you would be open to hosting a passionate and dedicated intern under the Erasmus+ program.\n\nSince I am fully supported by the Erasmus+ grant, there would be no financial burden on the company. I am highly motivated, a fast learner, and absolutely ready to give my 100% to your upcoming projects. \n\nI have attached my CV and would be incredibly grateful for the chance to speak with you. Thank you for your time and inspiring work!\n\nWarm regards,\n[Your Name]` }
+    };
+}
+
+function bindCopyButton(id, getText, label) {
+    const button = document.getElementById(id);
+    if (!button) return;
+    button.addEventListener('click', () => {
+        navigator.clipboard.writeText(getText()).then(() => {
+            button.textContent = 'COPIED! ✓';
+            button.classList.add('success');
+            setTimeout(() => {
+                button.textContent = label;
+                button.classList.remove('success');
+            }, 2000);
+        });
+    });
+}
+
 function openModal(jobId) {
     currentOpenJobId = jobId; 
     const job = jobsData.find(j => j.id === jobId);
@@ -1507,25 +1805,24 @@ function openModal(jobId) {
         ${contactHTML}
     `;
 
-    if (job.tab === 'cold') {
-        const templates = {
-            standard: `Subject: Inquiry Regarding Erasmus+ Internship Opportunities - [Your Name]\n\nDear Hiring Team at ${job.company},\n\nI hope this email finds you well. \nI am currently studying [Your Major] at [Your University] in [Your Country], and I have been following the impressive work your team is doing. \n\nI am reaching out to inquire about the possibility of joining ${job.company} for an Erasmus+ internship. I am eligible for an Erasmus+ grant, which will fully support my stay.\n\nPlease find my CV attached. I would be thrilled to discuss how my background could contribute to your projects.\n\nBest regards,\n[Your Name]`,
-            casual: `Subject: Reaching out for an Erasmus+ Internship - [Your Name]\n\nHi ${job.company} Team,\n\nI've been following your recent projects and I really love the direction you're heading! I'm a [Your Major] student at [Your University] and I'm looking for a team where I can contribute and learn as part of an Erasmus+ internship.\n\nI have full grant coverage from the Erasmus program, meaning my stay is completely funded. I'd love to chat about how I could help out your team during my internship.\n\nI've attached my CV for your review. Let me know if you'd be open to a quick call!\n\nBest,\n[Your Name]`,
-            technical: `Subject: Technical Erasmus+ Internship Inquiry - [Your Name]\n\nDear Hiring Manager,\n\nI am a [Your Major] student with a strong background in [Skill 1] and [Skill 2]. I have been closely following ${job.company}'s work, particularly regarding [Specific Project/Technology], and I am very interested in contributing to your engineering team.\n\nI am planning an Erasmus+ internship and have secured full funding. My previous experience includes [Briefly mention a project or technical achievement], which aligns closely with your current technical focus.\n\nPlease find my CV and portfolio attached. I would appreciate the opportunity to discuss how my technical skills can bring value to ${job.company}.\n\nSincerely,\n[Your Name]`,
-            enthusiastic: `Subject: Highly Driven [Your Major] Student Eager to Join ${job.company} - Erasmus+\n\nDear ${job.company} Team,\n\nI am an absolute fan of the innovative work you do! As a [Your Major] student at [Your University], joining your team has been a significant goal of mine. I am reaching out to see if you would be open to hosting a passionate and dedicated intern under the Erasmus+ program.\n\nSince I am fully supported by the Erasmus+ grant, there would be no financial burden on the company. I am highly motivated, a fast learner, and absolutely ready to give my 100% to your upcoming projects. \n\nI have attached my CV and would be incredibly grateful for the chance to speak with you. Thank you for your time and inspiring work!\n\nWarm regards,\n[Your Name]`
-        };
-
+    const templates = job.tab === 'cold' ? mailTemplates(job.name || job.company) : null;
+    if (templates) {
         contentHTML += `
             <div class="modal-section">
                 <h4>COLD MAIL TEMPLATES</h4>
-                <select id="template-selector" class="filter-input custom-select" style="margin-bottom: 1rem; width: 100%;">
+                <select id="template-selector" class="filter-input custom-select" aria-label="Email template style" style="margin-bottom: 1rem; width: 100%;">
                     <option value="standard">Standard / Professional</option>
                     <option value="casual">Casual Corporate</option>
                     <option value="technical">Technical Focus</option>
                     <option value="enthusiastic">Highly Enthusiastic</option>
                 </select>
-                <div class="mail-template-box" id="mail-text">${escapeHTML(templates.standard)}</div>
-                <button class="copy-btn" id="copy-btn" style="margin-bottom: 1rem;">COPY TEMPLATE</button>
+                <div class="mail-subject-row">
+                    <span class="mail-subject-label">Subject</span>
+                    <span class="mail-subject-text" id="mail-subject">${escapeHTML(templates.standard.subject)}</span>
+                    <button type="button" class="copy-subject-btn" id="copy-subject-btn">COPY SUBJECT</button>
+                </div>
+                <div class="mail-template-box" id="mail-text">${escapeHTML(templates.standard.body)}</div>
+                <button class="copy-btn" id="copy-btn" style="margin-bottom: 1rem;">COPY EMAIL TEXT</button>
             </div>
         `;
     }
@@ -1589,35 +1886,18 @@ function openModal(jobId) {
         });
     }
 
-    const templateSelector = document.getElementById('template-selector');
-    const mailTextElement = document.getElementById('mail-text');
-    
-    if (templateSelector && mailTextElement && job.tab === 'cold') {
-        const templates = {
-            standard: `Subject: Inquiry Regarding Erasmus+ Internship Opportunities - [Your Name]\n\nDear Hiring Team at ${job.company},\n\nI hope this email finds you well. \nI am currently studying [Your Major] at [Your University] in [Your Country], and I have been following the impressive work your team is doing. \n\nI am reaching out to inquire about the possibility of joining ${job.company} for an Erasmus+ internship. I am eligible for an Erasmus+ grant, which will fully support my stay.\n\nPlease find my CV attached. I would be thrilled to discuss how my background could contribute to your projects.\n\nBest regards,\n[Your Name]`,
-            casual: `Subject: Reaching out for an Erasmus+ Internship - [Your Name]\n\nHi ${job.company} Team,\n\nI've been following your recent projects and I really love the direction you're heading! I'm a [Your Major] student at [Your University] and I'm looking for a team where I can contribute and learn as part of an Erasmus+ internship.\n\nI have full grant coverage from the Erasmus program, meaning my stay is completely funded. I'd love to chat about how I could help out your team during my internship.\n\nI've attached my CV for your review. Let me know if you'd be open to a quick call!\n\nBest,\n[Your Name]`,
-            technical: `Subject: Technical Erasmus+ Internship Inquiry - [Your Name]\n\nDear Hiring Manager,\n\nI am a [Your Major] student with a strong background in [Skill 1] and [Skill 2]. I have been closely following ${job.company}'s work, particularly regarding [Specific Project/Technology], and I am very interested in contributing to your engineering team.\n\nI am planning an Erasmus+ internship and have secured full funding. My previous experience includes [Briefly mention a project or technical achievement], which aligns closely with your current technical focus.\n\nPlease find my CV and portfolio attached. I would appreciate the opportunity to discuss how my technical skills can bring value to ${job.company}.\n\nSincerely,\n[Your Name]`,
-            enthusiastic: `Subject: Highly Driven [Your Major] Student Eager to Join ${job.company} - Erasmus+\n\nDear ${job.company} Team,\n\nI am an absolute fan of the innovative work you do! As a [Your Major] student at [Your University], joining your team has been a significant goal of mine. I am reaching out to see if you would be open to hosting a passionate and dedicated intern under the Erasmus+ program.\n\nSince I am fully supported by the Erasmus+ grant, there would be no financial burden on the company. I am highly motivated, a fast learner, and absolutely ready to give my 100% to your upcoming projects. \n\nI have attached my CV and would be incredibly grateful for the chance to speak with you. Thank you for your time and inspiring work!\n\nWarm regards,\n[Your Name]`
-        };
+    if (templates) {
+        let chosen = templates.standard;
+        const templateSelector = document.getElementById('template-selector');
+        const mailSubject = document.getElementById('mail-subject');
+        const mailText = document.getElementById('mail-text');
         templateSelector.addEventListener('change', (e) => {
-            const selectedType = e.target.value;
-            mailTextElement.innerText = templates[selectedType];
+            chosen = templates[e.target.value] || templates.standard;
+            mailSubject.textContent = chosen.subject;
+            mailText.textContent = chosen.body;
         });
-    }
-
-    const copyBtn = document.getElementById('copy-btn');
-    if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-            const textToCopy = document.getElementById('mail-text').innerText;
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                copyBtn.textContent = 'COPIED! ✓';
-                copyBtn.classList.add('success');
-                setTimeout(() => {
-                    copyBtn.textContent = 'COPY TEMPLATE';
-                    copyBtn.classList.remove('success');
-                }, 2000);
-            });
-        });
+        bindCopyButton('copy-subject-btn', () => chosen.subject, 'COPY SUBJECT');
+        bindCopyButton('copy-btn', () => chosen.body, 'COPY EMAIL TEXT');
     }
 }
 
@@ -1685,6 +1965,7 @@ jobContainer.addEventListener('keydown', (e) => {
 
     const card = e.target.closest('.job-card');
     if (!card) return;
+    if (e.target.closest('.save-btn')) return; // kalp düğmesi: Enter/boşluk kaydeder, kartı açmaz
 
     if (e.key === 'Enter') {
         e.preventDefault();
@@ -1748,9 +2029,6 @@ if (logoLink) {
     });
 }
 
-// Konum filtrelerini başlatma (diğer filtreler populateDropdowns üzerinden çalışır)
-bindDropdownEvents('location-anchor', 'location-items', 'All Locations', () => renderJobs(true));
-
-document.getElementById('search-input').addEventListener('input', () => renderJobs(true));
+searchInput.addEventListener('input', () => renderJobs(true));
 
 fetchJobs();
