@@ -808,3 +808,32 @@
 {"company": "Curious North Productions", "link": "", "status": "rejected", "reason": "skipped by agent: No office city published on the official site and it could not be verified elsewhere.", "run_id": "51163260252", "date": "2026-12-22"}
 {"company": "Icebox Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve) and no other official site found.", "run_id": "51163260252", "date": "2026-12-22"}
 {"company": "Motherland", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: motherland.ie has a certificate mismatch and shows a hosting placeholder page.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Red Pepper Productions", "link": "https://www.redpepper.ie", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Monster Entertainment", "link": "https://www.monsterentertainment.tv", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Animato", "link": "https://www.anima.to.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Beq Entertainment", "link": "https://www.beqentertainment.eu", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Cartobaleno", "link": "https://www.cartobaleno.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Enanimation", "link": "https://www.enanimation.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Ibrido", "link": "https://www.ibridostudio.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Gertie", "link": "https://www.gertieproduction.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Graphilm", "link": "https://graphilm.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Jingle Bell", "link": "https://jinglebell.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Lynx Multimedia Factory", "link": "https://www.lynxmf.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Mad Entertainment", "link": "https://www.madentertainment.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Primal Shape", "link": "https://www.primalshapestudio.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Rainbow", "link": "https://www.rbw.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Red Monk Studio", "link": "https://redmonkstudio.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Showlab", "link": "https://www.showlab.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Studio Campedelli", "link": "https://www.studiocampedelli.net", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Studio Pandora", "link": "https://www.studiopandora.it", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Square Post Production", "link": "https://www.squarepostproduction.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Team Entertainment", "link": "https://www.teamentertainment.eu", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Light and Color", "link": "https://www.lightcolorstudio.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Mash and Co", "link": "https://mashandco.tv", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Ovioo", "link": "https://ovioo.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Oxynode", "link": "https://www.oxynode.fr", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "PAIRFS", "link": "https://www.pairfs.com", "status": "review", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Lastrego & Testa Multimedia", "link": "http://www.lastregoetesta.it", "status": "rejected", "reason": "skipped by agent: Website shows only a maintenance page and its HTTPS certificate does not match the domain.", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Mupi Studio", "link": "https://www.mupistudio.com", "status": "rejected", "reason": "skipped by agent: Website says it is coming soon and gives no office city, e-mail or phone.", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Onarts", "link": "", "status": "rejected", "reason": "skipped by agent: Website www.onartsanimation.com does not resolve and a search found no other official site.", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Sattva Films", "link": "http://www.sattvafilms.it", "status": "rejected", "reason": "skipped by agent: Website now redirects to michelefasano.it, which shows online gambling spam; no working company website.", "run_id": "51165428043", "date": "2026-12-22"}
