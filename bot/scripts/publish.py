@@ -127,7 +127,7 @@ def share_hint(api, exc: Exception) -> str:
     text = str(exc)
     if re.search(r"has not been used|SERVICE_DISABLED|API .*disabled", text, re.I):
         return ("the Google Sheets API is not enabled in the service account's Google Cloud project "
-                "(bot/README.md, Google servis hesabı, step 3).")
+                "(enable it at https://console.cloud.google.com/apis/library/sheets.googleapis.com).")
     if isinstance(exc, sheets_api.SheetsError) and exc.no_access and api is not None and api.email:
         return (f"no access ({text}). Share the spreadsheet (and the 'Bot İnceleme' file, if separate) "
                 f"with {api.email} as Editor.")
@@ -298,8 +298,8 @@ def cmd_update(_args):
     result["pending"] = len(waiting)
     write_json(WORK / "update_result.json", result)
     if result.get("needs_script_update"):
-        print("::warning::The fixes need the Google service account (bot/README.md, 'Google servis hesabı'), "
-              "or the new bot/apps_script/BotWebhook.gs deployed in Apps Script. "
+        print("::warning::The fixes need the Google service account (secrets GOOGLE_SERVICE_ACCOUNT_JSON and "
+              "SHEET_SPREADSHEET_URL), or the new bot/apps_script/BotWebhook.gs deployed in Apps Script. "
               f"{len(waiting)} fixes wait in bot/state/pending_updates.jsonl.")
         return 0
     if errors:

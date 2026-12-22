@@ -1,9 +1,7 @@
 /**
  * internErasmus bot webhook.
  *
- * Add this file to the SAME Apps Script project that serves the website's data (the one
- * with doGet), run ieBot_setup once, then deploy a new version of the existing web app.
- * Step-by-step guide: bot/README.md in the GitHub repository.
+ * Runs in the Apps Script project that serves the website's data (the one with doGet).
  *
  * The GitHub Actions bot sends POST requests with JSON: {token, action, run_id, rows}.
  *   ping              -> checks the token, returns sheet names, the review sheet link and the
@@ -74,8 +72,7 @@ function doPost(e) {
 // ------------------------------------------------------------------ run these by hand
 
 /**
- * Run once from the editor (select ieBot_setup, press Run, allow access).
- * Creates the secret token and the review sheet, and prints what to copy into GitHub.
+ * Run once: creates the token and the review sheet, and logs both.
  */
 function ieBot_setup() {
   var props = PropertiesService.getScriptProperties();

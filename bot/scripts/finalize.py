@@ -4,7 +4,7 @@
 - adds this run's companies to bot/state/seen.jsonl so they are never suggested twice
 - removes processed companies from bot/state/backlog.jsonl
 - records the fixes to existing companies (links, contacts) in bot/state/upkeep.jsonl
-- writes the run report bot/runs/YYYY-MM-DD.md (and the GitHub Actions job summary)
+- writes the run report to the GitHub Actions job summary and to bot/runs/ (not committed)
 """
 from __future__ import annotations
 
@@ -137,8 +137,8 @@ def upkeep_report(dry_run: bool, records: list[dict]) -> list[str]:
         if res.get("service_account_error"):
             lines.append(f"- Servis hesabı tabloya yazamadı: {res['service_account_error']}")
         if res.get("needs_script_update"):
-            lines.append(f"- **Kurulum gerekiyor:** {res.get('pending', 0)} düzeltme bekliyor. bot/README.md'deki "
-                         "\"Google servis hesabı\" adımlarını yapınca bir sonraki çalışmada yazılır.")
+            lines.append(f"- **Kurulum gerekiyor:** {res.get('pending', 0)} düzeltme bekliyor. Google servis hesabı "
+                         "tabloya erişebildiğinde bir sonraki çalışmada yazılır.")
         elif res and not res.get("ok", True):
             lines.append(f"- Tabloya yazarken hata: {res.get('error')} ({res.get('pending', 0)} düzeltme sonraki çalışmaya kaldı)")
         if res.get("log_url"):

@@ -3,7 +3,7 @@
 # publishes the commit. Runs after every "internErasmus bot" run except collection runs; you can also start it by hand
 # (Actions → internErasmus pages → Run workflow), for example after editing the sheet.
 # A run that finds no change commits nothing, so Netlify does not publish (and spends no credits).
-# Settings: bot/pages.yaml. Guide: bot/README.md
+# Settings: bot/pages.yaml
 name: internErasmus pages
 
 on:
