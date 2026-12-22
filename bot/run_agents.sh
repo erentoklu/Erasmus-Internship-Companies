@@ -32,14 +32,12 @@ ALLOWED=(
   "Read(./**)" "Glob" "Grep"
   "WebSearch" "WebFetch"
   "Edit(./bot/work/**)"
-  "Bash(python3 bot/scripts/page.py *)"
-  "Bash(python3 bot/scripts/harvest.py *)"
-  "Bash(python3 bot/scripts/sources.py *)"
-  "Bash(python3 bot/scripts/backlog.py *)"
-  "Bash(python3 bot/scripts/stats.py *)"
-  "Bash(python3 bot/scripts/validate.py *)"
-  "Bash(python3 bot/scripts/upkeep.py *)"
 )
+# The helper scripts, by relative path and by absolute path: agents sometimes write the full path
+# (/home/runner/work/.../bot/scripts/page.py), which is the same file.
+for script in page harvest sources backlog stats validate upkeep; do
+  ALLOWED+=("Bash(python3 bot/scripts/$script.py *)" "Bash(python3 $PWD/bot/scripts/$script.py *)")
+done
 DENIED=(
   "Read(./.git/**)" "Read(//proc/**)" "Read(//sys/**)" "Read(//etc/**)"
   "Read(~/.claude/**)" "Read(~/.claude.json)" "Read(~/.config/**)" "Read(~/.ssh/**)"

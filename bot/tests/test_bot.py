@@ -256,6 +256,14 @@ class TestBacklogAndFinalize(unittest.TestCase):
         self.assertIn("## İzin verilmeyen komutlar", report)
         self.assertIn("- Bash: `python3 bot/scripts/sources.py add --notes 'x' | tail`", report)
 
+    def test_finalize_keeps_the_first_report_of_the_day(self):
+        e = self.e
+        e.run("finalize.py")
+        e.run("finalize.py")
+        names = {p.name for p in e.runs.glob("*.md")}
+        day = next(n for n in names if not n.endswith("-2.md"))[:-3]
+        self.assertEqual(names, {f"{day}.md", f"{day}-2.md"})
+
     def test_finalize_dry_run_marks_nothing(self):
         e = self.e
         (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
@@ -448,6 +456,24 @@ class TestCommandSandbox(unittest.TestCase):
         runs = " ".join(step.get("run", "") for step in wf["jobs"]["agents"]["steps"])
         self.assertRegex(runs, r"apt-get install[^\n]*\bbubblewrap\b")
         self.assertRegex(runs, r"apt-get install[^\n]*\bsocat\b")
+
+    def test_late_scheduled_run_does_not_run_twice(self):
+        import yaml
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "internerasmus-bot.yml").read_text())
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["agents"]["needs"], "guard")
+        self.assertIn("needs.guard.outputs.skip != 'true'", jobs["agents"]["if"])
+        self.assertIn("needs.agents.result != 'skipped'", jobs["publish"]["if"])
+        guard = jobs["guard"]["steps"][0]["run"]
+        self.assertIn('[ "$EVENT" = "schedule" ]', guard)
+        self.assertIn("|| others=0", guard, "a failed check must not stop the weekly run")
+        self.assertIn("deneme", wf["run-name"], "test runs must be recognisable in the run list")
+
+    def test_agents_may_call_helper_scripts_by_absolute_path(self):
+        script = (ROOT / "bot" / "run_agents.sh").read_text()
+        self.assertIn('"Bash(python3 bot/scripts/$script.py *)" "Bash(python3 $PWD/bot/scripts/$script.py *)"', script)
+        for name in ("page", "harvest", "sources", "backlog", "stats", "validate", "upkeep"):
+            self.assertTrue((ROOT / "bot" / "scripts" / f"{name}.py").exists(), name)
 
     def test_run_agents_stops_on_ci_without_sandbox(self):
         import shutil
