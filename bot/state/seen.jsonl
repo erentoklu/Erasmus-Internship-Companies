@@ -902,3 +902,37 @@
 {"company": "Vallaround", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (TLS certificate mismatch on vallaround.com).", "run_id": "51172738586", "date": "2026-12-22"}
 {"company": "Atlantyca", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: atlantyca.com shows a registrar coming-soon page over http and atlantyca.it has a certificate error. Worth a manual check.", "run_id": "51172738586", "date": "2026-12-22"}
 {"company": "Cayón", "link": "", "status": "rejected", "reason": "skipped by agent: The gallery contact page asks not to send artist dossiers or CVs and says it cannot reply to them, so it is not useful to students looking for an internship.", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Duck Upon Rock Productions", "link": "https://www.duckuponrock.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Macalla Teoranta", "link": "https://www.macallateo.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Moondance Productions", "link": "https://moondance.tv", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Ponder", "link": "https://www.ponder.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Strident", "link": "https://www.stridentmedia.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Vico Films", "link": "https://www.vicofilms.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "PushPull Media", "link": "https://pushpull.media", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Morgan Brothers", "link": "https://www.morganbrothers.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Little Wing Films", "link": "https://www.littlewingfilms.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Invisible Thread", "link": "http://www.invisiblethreadfilms.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Gambit Pictures", "link": "https://www.gambitpictures.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "GMarsh TV", "link": "https://www.gmarsh.tv", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Green Inc Film and Television", "link": "https://greeninc.tv", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "First Element", "link": "https://www.firstelement.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Encore Media", "link": "https://www.encore.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Assembly", "link": "https://www.assembly.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "BiggerStage", "link": "https://biggerstage.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Bad Coyote", "link": "https://www.badcoyote.ie", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Parcoor", "link": "https://parcoor.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "PCB Piezotronics", "link": "https://www.pcbpiezotronics.fr", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Pépite Link", "link": "https://pepite.link", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Pfeiffer Vacuum", "link": "https://www.pfeiffervacuum.com/fr/fr/company/pfeiffer-france/", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Phi Design", "link": "https://phi-design.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Exosens Imaging France", "link": "https://www.exosens.com/companies/Exosens-grenoble", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Piirates", "link": "https://www.piirates.fr", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Prodigioso Volcan", "link": "https://www.prodigiosovolcan.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Paseo Studio", "link": "https://paseo.studio", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Galleria Alfonso Artiaco", "link": "https://www.alfonsoartiaco.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "P420", "link": "https://p420gallery.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Galleria Raffaella Cortese", "link": "https://raffaellacortese.com", "status": "review", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Full Fat", "link": "https://fullfat.ie", "status": "rejected", "reason": "skipped by agent: Website redirects to the personal page of a freelance producer (killianconnolly.com).", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Mind the Gap Films", "link": "https://mindthegapfilms.com", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out).", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Clap n Load Studios", "link": "https://www.clapnload.com", "status": "rejected", "reason": "skipped by agent: No office city on the official site (only info@clapnload.com). The Screen Producers Ireland directory lists a residential-looking address in Co. Wicklow; appears to be a very small s", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Big Fish TVC", "link": "https://bigfish.ie", "status": "rejected", "reason": "skipped by agent: Official site says it works in Ireland but gives no office address or city. A company registry page lists Dalkey, Dublin; the owner can add it by hand (production@bigfish.ie is on th", "run_id": "51177113724", "date": "2026-12-22"}

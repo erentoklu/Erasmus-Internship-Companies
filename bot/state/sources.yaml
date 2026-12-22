@@ -160,9 +160,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 400
-  harvested: 38
-  notes: 'Animation category done. Left for later: postproduccion, diseno interactivo, diseno grafico, cine. Names added one
-    by one as company links read web.'
+  harvested: 60
+  notes: animation and diseno y produccion grafica done, category pages list websites inline. continue with diseno interactivos
+    multimedia and estudios de postproduccion
 - url: https://www.screenproducersireland.com/directory
   name: Screen Producers Ireland Production Company Directory
   country: Ireland
@@ -209,9 +209,9 @@ sources:
   name: ANGAMC Italian Art Gallery Association Members
   country: Italy
   sector: ART GALLERY
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-22'
   estimated_companies: 191
-  harvested: 0
-  notes: Static list of 191 galleries with city, no website links in the list checked on associati.html, so websites must
-    be found by search. Also https://www.angamc.com/associati.html.
+  harvested: 20
+  notes: 20 of 191 member galleries added from larger cities, no website links on the list, rest left for a later run
