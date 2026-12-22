@@ -1,0 +1,34 @@
+name: Suggest a company
+description: A company in Europe that could host Erasmus+ interns
+title: "Company: "
+labels: ["company suggestion"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: City and country
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      placeholder: Software, architecture, marketing...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything students should know?
+      description: For example, that the company has hosted interns before. Issues are public, so please leave out names, personal email addresses and phone numbers.

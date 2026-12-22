@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bot" / "scripts"))
 
 import build_pages as bp  # noqa: E402
-from common import load_taxonomy  # noqa: E402
+from common import load_taxonomy, load_yaml  # noqa: E402
 
 # Every spelling of the category column on the live site on 2026-12-20.
 SITE_CATEGORIES = [
@@ -73,6 +73,11 @@ INDEX_WITH_DATES = INDEX_HTML.replace(
     "    <!-- internerasmus-dates:start: generated dates -->\r\n"
     "    <!-- internerasmus-dates:end -->\r\n"
     "    <script src=\"script.js\"></script>")
+
+
+README_MD = ("# internErasmus\n\n## Browse companies\n\n"
+             "<!-- internerasmus-readme:start: generated links -->\n"
+             "<!-- internerasmus-readme:end -->\n\n## Contributing\n")
 
 
 def filter_settings(index_html: str) -> dict:
@@ -441,6 +446,74 @@ class TestBuild(unittest.TestCase):
             self.assertEqual((root / "index.html").read_bytes().decode("utf-8"), INDEX_HTML)
 
 
+class TestReadme(unittest.TestCase):
+    """The country and field links in README.md, for visitors on GitHub."""
+
+    @contextlib.contextmanager
+    def readme_site(self, readme: str = README_MD):
+        with site() as root:
+            (root / "README.md").write_bytes(readme.encode("utf-8"))
+            yield root
+
+    def test_links_to_every_country_and_field(self):
+        with self.readme_site() as root:
+            plan, result = build(root, sample_rows())
+            self.assertTrue(result.readme_updated)
+            self.assertIn("README.md", result.written)
+            text = (root / "README.md").read_bytes().decode("utf-8")
+            self.assertNotIn("\r", text, "README.md must keep LF line endings")
+            self.assertIn("\n\n**22 companies**, last updated on 21 December 2026.\n\n", text)
+            # the largest first
+            self.assertIn("\n\n**By country:** [Germany](https://internerasmus.com/internships/germany/) (12) · "
+                          "[Netherlands](https://internerasmus.com/internships/netherlands/) (5)\n\n", text)
+            self.assertIn("**By field:** [Software & IT](https://internerasmus.com/internships/software/) (", text)
+            linked = re.findall(r"\]\(https://internerasmus\.com/(internships/[^)]+)\)", text)
+            self.assertEqual(len(linked), len(plan.countries) + len(plan.fields))
+            for path in linked:
+                with self.subTest(path=path):
+                    self.assertTrue((root / path / "index.html").is_file())
+            before, after = README_MD.split("<!-- internerasmus-readme:end -->")
+            self.assertTrue(text.startswith(before))
+            self.assertTrue(text.endswith("<!-- internerasmus-readme:end -->" + after))
+
+    def test_changes_only_with_the_pages(self):
+        with self.readme_site() as root:
+            build(root, sample_rows())
+            first = (root / "README.md").read_bytes()
+            _, result = build(root, sample_rows(), day="2027-01-04")
+            self.assertFalse(result.readme_updated)
+            self.assertEqual((root / "README.md").read_bytes(), first)
+            rows = sample_rows() + [row(40, "Leiden Pixels", "Leiden, Netherlands", "DESIGN")]
+            plan, result = build(root, rows, day="2027-01-11")
+            self.assertTrue(result.readme_updated)
+            text = (root / "README.md").read_text(encoding="utf-8")
+            self.assertIn("**23 companies**, last updated on 11 January 2027.", text)
+            self.assertIn("/netherlands/) (6)", text)
+            self.assertIn("README'nin", bp.report(plan, result, write=True))
+
+    def test_readme_without_markers_is_left_alone(self):
+        with self.readme_site("# internErasmus\n") as root:
+            plan, result = build(root, sample_rows())
+            self.assertTrue(result.readme_missing_markers)
+            self.assertFalse(result.readme_updated)
+            self.assertEqual((root / "README.md").read_text(encoding="utf-8"), "# internErasmus\n")
+            self.assertIn("internerasmus-readme işaretleri yok", bp.report(plan, result, write=True))
+
+    def test_site_without_a_readme(self):
+        with site() as root:
+            _, result = build(root, sample_rows())
+            self.assertFalse(result.readme_missing_markers)
+            self.assertFalse((root / "README.md").exists())
+
+    def test_check_mode_keeps_the_readme(self):
+        with self.readme_site() as root:
+            settings = bp.load_settings()
+            plan = bp.make_plan(bp.load_companies(sample_rows(), settings), settings)
+            result = bp.build(plan, root, dt.date(2026, 12, 21), write=False)
+            self.assertTrue(result.readme_updated)
+            self.assertEqual((root / "README.md").read_text(encoding="utf-8"), README_MD)
+
+
 class TestAddedDays(unittest.TestCase):
     """The dates on the "Recently Added" cards: kept from run to run, never made up for an old company."""
 
@@ -566,8 +639,36 @@ class TestRepositoryFiles(unittest.TestCase):
     def test_workflow_commits_the_generated_files(self):
         workflow = (ROOT / ".github/workflows/internerasmus-pages.yml").read_text(encoding="utf-8")
         self.assertIn("python3 bot/scripts/build_pages.py", workflow)
-        self.assertIn("git add -A internships sitemap.xml robots.txt index.html bot/pages\n", workflow)
+        self.assertIn("git add -A internships sitemap.xml robots.txt index.html README.md bot/pages\n", workflow)
         self.assertNotIn("skip netlify", workflow.lower(), "the pages commit must reach Netlify")
+
+    def test_readme_links(self):
+        """The README has the markers, and its links to the site, its images and the issue forms exist."""
+        readme = (ROOT / "README.md").read_bytes().decode("utf-8")
+        self.assertEqual(readme.count(bp.README_START), 1)
+        self.assertEqual(readme.count(bp.README_END), 1)
+        self.assertLess(readme.index(bp.README_START), readme.index(bp.README_END))
+        pages = re.findall(r"\]\(https://internerasmus\.com/(internships/[^)]+)\)", readme)
+        self.assertGreater(len(pages), 20)
+        files = [f"{path}index.html" for path in pages]
+        files += re.findall(r"\]\((\.github/[^)]+)\)", readme)
+        files += [f".github/ISSUE_TEMPLATE/{name}" for name in re.findall(r"/issues/new\?template=([^)]+)\)", readme)]
+        for path in files:
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).is_file())
+
+    def test_issue_forms(self):
+        """GitHub ignores a form with a missing key or a repeated id, without an error on the page."""
+        forms = [p for p in (ROOT / ".github/ISSUE_TEMPLATE").glob("*.yml") if p.name != "config.yml"]
+        self.assertTrue(forms)
+        for path in forms:
+            with self.subTest(form=path.name):
+                form = load_yaml(path)
+                for key in ("name", "description", "body"):
+                    self.assertTrue(form.get(key), key)
+                ids = [field["id"] for field in form["body"]]
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertTrue(all(field["attributes"].get("label") for field in form["body"]))
 
 
 def _filter_logic() -> str:
