@@ -527,3 +527,38 @@
 {"company": "AIntegra Limited", "link": "https://aintegralimited.com", "status": "rejected", "reason": "skipped by agent: Early-stage university project run by two founders in a personal capacity (legal notice), not an established company with an office.", "run_id": "51093182771", "date": "2026-12-22"}
 {"company": "MyVolts", "link": "", "status": "rejected", "reason": "skipped by agent: Office location could not be checked on the official site: robots.txt blocks the page script and the pages read show no address. Third-party listings give The Digital Hub, Dublin 8, ", "run_id": "51093182771", "date": "2026-12-22"}
 {"company": "Allgo", "link": "", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and a verification page), so activity and location could not be checked on the official site. A search suggests it is a Dublin rewards and r", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Kulteo", "link": "https://kulteo.io", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Laclarée", "link": "https://www.laclaree-vision.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Le French POC", "link": "https://frenchpoc.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "le1817", "link": "https://www.le1817.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Legal Insight", "link": "https://legalinsight.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Cybalgoris", "link": "https://cybalgoris.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Leviatan", "link": "https://www.leviatan.io", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Linxens", "link": "https://www.linxens.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Liotys", "link": "https://www.liotys.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "LTC Services", "link": "https://www.ltcservices.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "LUPISE", "link": "https://www.lupise.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "MagnetFab", "link": "https://magnetfab.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "marbulb", "link": "https://www.marbulb.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Meanwhile", "link": "https://meanwhile-france.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "MECA MAGNETIC", "link": "https://www.mecamagnetic.fr", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Médiane Système", "link": "https://medianesysteme.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Loco", "link": "https://loco.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Golden Ratio Productions", "link": "https://www.goldenratioproductions.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Lonely Planet", "link": "https://www.lonelyplanet.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Odin Consultants", "link": "https://www.odin.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Tyro Technologies", "link": "https://www.tyro.school", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Bricolage", "link": "https://www.bricolage.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Scribble & Stone", "link": "https://www.scribbleandstone.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "The Production Company", "link": "https://www.theproductioncompany.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Design Engine", "link": "https://designengine.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "EnergyCAP", "link": "https://www.energycap.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Eclipse Pictures", "link": "https://eclipsepictures.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Payoma", "link": "https://payoma.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Total Digital", "link": "https://totaldigital.ie", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Dublin Inquirer", "link": "https://www.dublininquirer.com", "status": "review", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Laurent Garcia Conseils", "link": "https://www.laurentgarciaconseils.fr", "status": "rejected", "reason": "skipped by agent: One-person consulting and interim management practice.", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "LDLC VR Studio", "link": "https://www.ldlc-vrstudio.com", "status": "rejected", "reason": "skipped by agent: Studio website is gone: the domain redirects to the LDLC online shop page for VR headsets.", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "MEERAI.IO", "link": "", "status": "rejected", "reason": "skipped by agent: Very young startup (2025) running a second-hand manga marketplace; the official site shows no address, so the location could not be verified (Minalogic lists Clermont-Ferrand).", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Quantum", "link": "https://www.qinfosys.com", "status": "rejected", "reason": "skipped by agent: Cannot confirm an active Dublin office: US company, site dated 2017, Irish office shows a French phone number and all listed jobs are in Michigan.", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "Curious Dog Films", "link": "https://curiousdogfilms.com", "status": "rejected", "reason": "skipped by agent: One-person documentary company of Adrian McCarthy, who also freelances; no office address on its website.", "run_id": "51097394180", "date": "2026-12-22"}
