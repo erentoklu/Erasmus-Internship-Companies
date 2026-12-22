@@ -171,9 +171,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 200
-  harvested: 92
-  notes: 23 more producers added this run. Many directory entries are still new, continue with later entries on the single
-    page. Profile pages give websites via harvest resolve.
+  harvested: 207
+  notes: 23 more producers added, mostly from M to Z. Some entries across the single page are still new, several of them show
+    only an email address as website.
 - url: https://iideassociation.com/associazione/soci
   name: IIDEA Italian Video Game Association Members
   country: Italy

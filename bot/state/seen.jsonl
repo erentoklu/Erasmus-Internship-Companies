@@ -936,3 +936,63 @@
 {"company": "Mind the Gap Films", "link": "https://mindthegapfilms.com", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out).", "run_id": "51177113724", "date": "2026-12-22"}
 {"company": "Clap n Load Studios", "link": "https://www.clapnload.com", "status": "rejected", "reason": "skipped by agent: No office city on the official site (only info@clapnload.com). The Screen Producers Ireland directory lists a residential-looking address in Co. Wicklow; appears to be a very small s", "run_id": "51177113724", "date": "2026-12-22"}
 {"company": "Big Fish TVC", "link": "https://bigfish.ie", "status": "rejected", "reason": "skipped by agent: Official site says it works in Ireland but gives no office address or city. A company registry page lists Dalkey, Dublin; the owner can add it by hand (production@bigfish.ie is on th", "run_id": "51177113724", "date": "2026-12-22"}
+{"company": "Deluxe Spain", "link": "https://www.bydeluxe.com/spain", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Fíbín Media", "link": "https://fibinmedia.ie", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Media Coop Productions", "link": "https://www.thecoop.ie", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Mental Pictures", "link": "https://www.mentalpictures.ie", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Nine Daughters", "link": "https://www.nine-daughters.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Oddboy Media", "link": "https://www.oddboymedia.ie", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria Studio G7", "link": "https://galleriastudiog7.it", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Studio Trisorio", "link": "https://www.studiotrisorio.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "z2o Sara Zanin", "link": "https://www.z2ogalleria.it", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "MASSIMODECARLO", "link": "https://www.massimodecarlo.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Red Shoe Productions", "link": "https://www.redshoe.ie", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Éiru Films", "link": "https://www.eirufilms.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Merman Television", "link": "https://hellomerman.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "MnáMná Films", "link": "https://mnamnafilms.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Out Left Productions", "link": "https://www.outleftproductions.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Hola Por Que", "link": "https://holaporque.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Humans Point", "link": "https://www.humanspoint.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Pixelarus", "link": "https://pixelarus.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Somos Big", "link": "https://somosbig.es", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "TBS", "link": "https://tbs.works", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "The Film Agency", "link": "https://thefilmagency.eu", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "10 A.M. ART", "link": "https://www.10amart.it", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "ABC-ARTE", "link": "https://www.abc-arte.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Dep Art Gallery", "link": "https://www.depart.it", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria Franco Noero", "link": "https://www.franconoero.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria Lia Rumma", "link": "https://liarumma.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria dello Scudo", "link": "https://galleriadelloscudo.com", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Frittelli Arte Contemporanea", "link": "https://www.frittelliarte.it", "status": "review", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "A6 Grupo de Comunicacion", "link": "http://www.a6comunicacion.es", "status": "rejected", "reason": "skipped by agent: Website returns empty pages, so activity, location and contacts could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Blubber Estudio Creativo", "link": "https://blubber.es/", "status": "rejected", "reason": "skipped by agent: Website down: connection timed out.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Canasta Entertech", "link": "http://www.canastv.xyz", "status": "rejected", "reason": "skipped by agent: Website domain expired and no other official website found.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Cocota Studio", "link": "https://www.cocotastudio.com", "status": "rejected", "reason": "skipped by agent: Website returns no readable text to the bot (likely JavaScript only), so details could not be checked. Search results suggest an active Madrid branding and web design studio; worth a", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Corleone Films", "link": "http://www.corleonefilms.com", "status": "rejected", "reason": "skipped by agent: Website down: HTTP 503 and connection reset.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "CUT", "link": "https://www.cutmedia.es/", "status": "rejected", "reason": "skipped by agent: Website down: connection timed out.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Enri Mur", "link": "http://www.enrimur.com", "status": "rejected", "reason": "skipped by agent: Website down: connection timed out.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Marmalade Films", "link": "http://www.marmaladefilms.ie", "status": "rejected", "reason": "skipped by agent: Website does not load (timed out)", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Pipedream Productions", "link": "https://pipedreamproductions.ie", "status": "rejected", "reason": "skipped by agent: Website shows no readable content, so activity and office could not be checked on it", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Power Pictures", "link": "https://www.powerpictures.ie", "status": "rejected", "reason": "skipped by agent: Website does not load (timed out)", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Mazzoleni", "link": "", "status": "rejected", "reason": "skipped by agent: Website mazzoleniart.com timed out from the bot, so nothing could be checked on the official site. May be a network issue; worth a manual check.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Tornabuoni Arte", "link": "", "status": "rejected", "reason": "skipped by agent: Website tornabuoniart.com was unreachable from the bot, so nothing could be checked on the official site. May be a network issue; worth a manual check.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Studio la Città", "link": "", "status": "rejected", "reason": "skipped by agent: Website studiolacitta.it blocks automated visits (HTTP 403 and a verification page), so location and activity could not be checked. Worth a manual check.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Saffron Pictures", "link": "", "status": "rejected", "reason": "skipped by agent: Official site is only a splash page with no address or contacts, so an office in Ireland could not be checked on it.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Sideline Productions", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (repeated timeouts).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Sleeper Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so location and contacts could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Wonky Chair Media", "link": "", "status": "rejected", "reason": "skipped by agent: Website is a filmmaker's personal page with no company description, address or contacts.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "New Decade TV & Film", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (read timeout on repeated tries).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Poolbeg Productions", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timeout).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "ROSG", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection dropped over http, self-signed certificate over https).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Split Second Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection closed by server).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Tri Moon Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website returns an empty page, so nothing could be checked on the official site.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Grupo Aranda Arte Efimero", "link": "https://www.grupoaranda.es/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked. Worth a manual look.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "KeyWeb Media", "link": "https://keyweb.es", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Manglar Producciones", "link": "https://www.manglarproducciones.com/", "status": "rejected", "reason": "skipped by agent: Website did not load (connection failed).", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Modoloop", "link": "https://modoloop.com/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Rampa Estudio", "link": "https://rampaestudio.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Republica Coconut", "link": "https://republicacoconut.com", "status": "rejected", "reason": "skipped by agent: Website returns HTTP 403 behind a verification screen and a search found no other information, so activity and location could not be checked.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "AF Gallery", "link": "", "status": "rejected", "reason": "skipped by agent: Both known websites (afgallery.it and af-artecontemporanea.it) return HTTP 403, so current activity and address could not be checked on an official page.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria Continua", "link": "https://www.galleriacontinua.com", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out on several attempts). It may be worth checking by hand.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Galleria Massimo Minini", "link": "https://www.galleriaminini.it", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out on several attempts). It may be worth checking by hand.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "TW Films", "link": "https://www.twfilms.ie", "status": "rejected", "reason": "skipped by agent: No sign of recent activity: site footer dated 2020 and the latest release named is from 2019. Only personal e-mails and a phone that may be a personal mobile.", "run_id": "51178818146", "date": "2026-12-22"}
