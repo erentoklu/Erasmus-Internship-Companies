@@ -837,3 +837,32 @@
 {"company": "Mupi Studio", "link": "https://www.mupistudio.com", "status": "rejected", "reason": "skipped by agent: Website says it is coming soon and gives no office city, e-mail or phone.", "run_id": "51165428043", "date": "2026-12-22"}
 {"company": "Onarts", "link": "", "status": "rejected", "reason": "skipped by agent: Website www.onartsanimation.com does not resolve and a search found no other official site.", "run_id": "51165428043", "date": "2026-12-22"}
 {"company": "Sattva Films", "link": "http://www.sattvafilms.it", "status": "rejected", "reason": "skipped by agent: Website now redirects to michelefasano.it, which shows online gambling spam; no working company website.", "run_id": "51165428043", "date": "2026-12-22"}
+{"company": "Sabrina Amrani", "link": "https://www.sabrinaamrani.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Villa Magdalena", "link": "https://www.villamagdalena33.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "la_oficina", "link": "https://www.laoficinagaleria.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Bombon y Crisis", "link": "https://bombon-crisis.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Galeria T20", "link": "https://www.galeriat20.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Enhorabuena Espacio", "link": "https://enhorabuenaespacio.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "ARMA Gallery", "link": "https://www.armagallery.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Galeria MPA", "link": "https://galeriampa.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Pedro Cera", "link": "https://pedrocera.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Galeria Belmonte", "link": "https://galeriabelmonte.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "El Apartamento", "link": "https://artapartamento.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Opera Gallery", "link": "https://www.operagallery.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Gerhardt Braun Gallery", "link": "https://gb-gallery.es", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Galeria Memoria", "link": "https://galeriamemoria.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Espacio Minimo", "link": "https://www.espaciominimo.es", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Yusto/Giner", "link": "https://yusto-giner.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Alzueta Gallery", "link": "https://www.alzuetagallery.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "VETA Galeria", "link": "https://vetagaleria.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "carlier gebauer", "link": "https://www.carliergebauer.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Río & Meñaka", "link": "https://riomenaka.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Juan Silio", "link": "https://juansilio.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Adora Calvo", "link": "https://www.adoracalvo.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "The Ryder Projects", "link": "https://www.theryderprojects.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "NF Nieves Fernandez", "link": "https://nfgaleria.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Galeria La Cometa", "link": "https://galerialacometa.com/en/", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Blanca Berlin", "link": "https://blancaberlingaleria.com", "status": "review", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "2 MIRA ARCHIV", "link": "https://2miraarchiv.com", "status": "rejected", "reason": "skipped by agent: Official website shows only a loading screen, so location and contacts could not be checked there. Third-party listings describe it as a Madrid archive space linked to the gallery 1 ", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "1 Mira Madrid", "link": "https://www.1miramadrid.com", "status": "rejected", "reason": "skipped by agent: Official website shows only a loading screen, so location and activity could not be checked on it.", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Albarran Bourdais", "link": "https://albarran-bourdais.com/es/", "status": "rejected", "reason": "skipped by agent: Website looks compromised: the home and contact pages show injected online casino advertising, so the link is not safe to publish. Check again after the site is cleaned.", "run_id": "51171062990", "date": "2026-12-22"}

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "waiting": 554,
+  "waiting": 580,
   "countries": {
     "Czechia": 12,
     "Denmark": 1,
@@ -8,11 +8,12 @@
     "Germany": 2,
     "Ireland": 167,
     "Italy": 48,
-    "Spain": 117,
+    "Spain": 143,
     "United Kingdom": 5
   },
   "categories": {
     "ARCHITECTURE": 11,
+    "ART GALLERY": 26,
     "BIOTECH": 14,
     "BUSINESS": 29,
     "CREATIVE": 83,
@@ -25,6 +26,7 @@
     "LOGISTICS": 3,
     "MARKETING": 15,
     "MEDIA": 91,
+    "PHOTOGRAPHY GALLERY": 1,
     "RESEARCH": 20,
     "SOFTWARE": 225
   }

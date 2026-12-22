@@ -188,21 +188,23 @@ sources:
   name: Arte Madrid Gallery Association Members
   country: Spain
   sector: ART GALLERY
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-22'
   estimated_companies: 65
-  harvested: 0
-  notes: Static single page, each Madrid gallery has its own website link and email inline. No JS or pagination.
+  harvested: 30
+  notes: Added first 30 galleries down to Travesia Cuatro. About 30 more on the same single page from Xavier Fiol onward.
+    Link text is the URL so names were added one by one.
 - url: https://www.cartoonitalia.it/associati
   name: Cartoon Italia Animation Producers Members
   country: Italy
   sector: MEDIA, CREATIVE
-  status: partial
+  status: done
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 42
-  harvested: 24
-  notes: 39 members on one page, 25 taken and 24 new, 14 left for a later run
+  harvested: 61
+  notes: All 39 members on the single page read, 13 added in this run, the other 26 were already known
 - url: https://www.angamc.com/gallerie.html
   name: ANGAMC Italian Art Gallery Association Members
   country: Italy
