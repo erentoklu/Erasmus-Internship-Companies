@@ -765,3 +765,46 @@
 {"company": "El Exilio", "link": "", "status": "rejected", "reason": "skipped by agent: Website elexilio.es does not load and no other official site was found.", "run_id": "51160641542", "date": "2026-12-22"}
 {"company": "El Viaje Imposible", "link": "", "status": "rejected", "reason": "skipped by agent: Website domain theimposiblejourney.com does not resolve and no other official site was found.", "run_id": "51160641542", "date": "2026-12-22"}
 {"company": "Southpaw Pictures", "link": "http://www.southpawpictures.ie", "status": "rejected", "reason": "skipped by agent: Two-person company with no shared mailbox; the newest work on its site dates from 2020 and pages still hold template text, so current activity could not be confirmed.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Focus Films", "link": "https://focusfilmsproducciones.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Harold Entertainment", "link": "https://www.haroldentertainment.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Helsinki Films", "link": "https://helsinkifilms.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Huou", "link": "https://huou.es", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "i-real Studios", "link": "https://www.i-real3d.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "La Huella Efectos Digitales", "link": "https://www.lahuellafx.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Retina Contents", "link": "https://www.retinacontents.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Serena", "link": "https://www.serena.tv", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Sopa de Sobre", "link": "https://www.sopadesobre.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Sr.Gordo", "link": "http://www.srgordo.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Suricata Lab", "link": "https://suricata.tv", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Tandem Films", "link": "https://tandemfilms.es", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "The Milk", "link": "https://themilk.es", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "The Video Valley", "link": "https://thevideovalley.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Veni", "link": "https://veni.tv", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Zampanò Producciones", "link": "https://zampanoproducciones.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Adare Productions", "link": "https://www.adareproductions.ie", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Appetite Media", "link": "https://www.appetitemedia.tv", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Arcade Film", "link": "https://arcadefilm.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Areaman Productions", "link": "https://www.areaman.tv", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Atomic 80", "link": "https://www.atomic80.ie", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Bread and Circus", "link": "https://www.breadandcircus.ie", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Carbonated Comet Productions", "link": "https://carbonatedcomet.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Cardel Entertainment", "link": "https://cardelentertainment.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Coco Content", "link": "https://cococontent.ie", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Copper Alley Productions", "link": "https://copperalleyproductions.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Dyehouse Films", "link": "https://dyehousefilms.ie", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Planet Korda Pictures", "link": "https://planetkorda.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "HopSkip Studios", "link": "https://www.hopskipstudios.com", "status": "review", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Fanki", "link": "https://fanki.es", "status": "rejected", "reason": "skipped by agent: Freelance network with only a named person as contact and no office address on the site.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Hello Future", "link": "https://www.hellofuturestudios.com", "status": "rejected", "reason": "skipped by agent: Official site is a single landing page with no office location or contacts.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "La Frontera VR", "link": "http://www.lafronteravr.com", "status": "rejected", "reason": "skipped by agent: Website down (connection timed out over http and https).", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Love Monster Films", "link": "https://lovemonsterfilms.com/", "status": "rejected", "reason": "skipped by agent: Official site gives no city or office address, so the location could not be checked", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Luar Media", "link": "https://luarmedia.com.mx/", "status": "rejected", "reason": "skipped by agent: Mexican website names Luar Media S.L. but shows no office address in Spain", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Magic Wonderland", "link": "https://3deducativo.com/", "status": "rejected", "reason": "skipped by agent: Website of this school-show producer shows no city or office address", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Mansalva Films", "link": "https://mansalvafilms.com/", "status": "rejected", "reason": "skipped by agent: Website shows only the company name, with no description, address or contacts", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Noh Visual Effects", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: nohstudios.com redirects to an unrelated domain and no other official site was found", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Operary", "link": "https://www.operary.es", "status": "rejected", "reason": "skipped by agent: No office in Spain shown: studio says it works fully online and its legal notice gives a registered address in Tallinn", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Studio 60 Producciones", "link": "https://www.studio60.es", "status": "rejected", "reason": "skipped by agent: Official site gives no city, address or company contact, so the office location could not be verified.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Another Avenue", "link": "https://anotheravenue.com", "status": "rejected", "reason": "skipped by agent: Office city not stated on the official site. Solocheck shows a registered address in Carlingford, Co. Louth, while the phone has a Dublin code.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Curious North Productions", "link": "", "status": "rejected", "reason": "skipped by agent: No office city published on the official site and it could not be verified elsewhere.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Icebox Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve) and no other official site found.", "run_id": "51163260252", "date": "2026-12-22"}
+{"company": "Motherland", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: motherland.ie has a certificate mismatch and shows a hosting placeholder page.", "run_id": "51163260252", "date": "2026-12-22"}

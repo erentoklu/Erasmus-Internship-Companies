@@ -171,8 +171,8 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 200
-  harvested: 25
-  notes: About 286 links on one page, 25 producers added, the rest left for a later run
+  harvested: 69
+  notes: 44 producers added over two runs, more remain on the directory page
 - url: https://iideassociation.com/associazione/soci
   name: IIDEA Italian Video Game Association Members
   country: Italy
@@ -197,11 +197,12 @@ sources:
   name: Cartoon Italia Animation Producers Members
   country: Italy
   sector: MEDIA, CREATIVE
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-22'
   estimated_companies: 42
-  harvested: 0
-  notes: Static page. Profile links /project/slug/, each profile links the studio website (checked on ibrido). No pagination.
+  harvested: 24
+  notes: 39 members on one page, 25 taken and 24 new, 14 left for a later run
 - url: https://www.angamc.com/gallerie.html
   name: ANGAMC Italian Art Gallery Association Members
   country: Italy
