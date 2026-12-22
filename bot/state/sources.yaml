@@ -93,12 +93,12 @@ sources:
   name: Minalogic Member Directory
   country: France
   sector: Technology, Electronics, Software
-  status: todo
+  status: partial
   added: '2026-12-21'
+  updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 0
-  notes: Static HTML, paginated /annuaire/page/N/ up to 31 pages, about 13 members per page. Profile pages at /annuaire/slug/
-    (Grenoble area cluster). Also contains labs and associations to skip. English version at /en/member-directory/.
+  harvested: 16
+  notes: Read pages 1 and 2 of 31, took 16 companies up to AIoTrust, continue with the rest later
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
