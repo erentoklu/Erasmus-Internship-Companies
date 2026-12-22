@@ -866,3 +866,39 @@
 {"company": "2 MIRA ARCHIV", "link": "https://2miraarchiv.com", "status": "rejected", "reason": "skipped by agent: Official website shows only a loading screen, so location and contacts could not be checked there. Third-party listings describe it as a Madrid archive space linked to the gallery 1 ", "run_id": "51171062990", "date": "2026-12-22"}
 {"company": "1 Mira Madrid", "link": "https://www.1miramadrid.com", "status": "rejected", "reason": "skipped by agent: Official website shows only a loading screen, so location and activity could not be checked on it.", "run_id": "51171062990", "date": "2026-12-22"}
 {"company": "Albarran Bourdais", "link": "https://albarran-bourdais.com/es/", "status": "rejected", "reason": "skipped by agent: Website looks compromised: the home and contact pages show injected online casino advertising, so the link is not safe to publish. Check again after the site is cleaned.", "run_id": "51171062990", "date": "2026-12-22"}
+{"company": "Travesia Cuatro", "link": "https://travesiacuatro.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Kairostudio", "link": "https://www.kairostudio.it", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Mondo TV", "link": "https://www.mondotv.it", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Rainfrog", "link": "https://www.rainfrog.it", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Studio Bozzetto", "link": "https://studiobozzetto.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Mirabilia Studio", "link": "https://www.mirabiliastudio.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Movimenti Production", "link": "https://www.movimenti.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Robin Studio", "link": "https://robin.studio", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Panebarco", "link": "https://www.panebarco.it", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Nasse Animation Studio", "link": "https://www.nasseanimation.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Xavier Fiol", "link": "https://www.galeriaxavierfiol.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "The Goma", "link": "https://thegoma.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Rafael Pérez Hernando", "link": "https://www.rphart.net", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Ponce+Robles", "link": "https://poncerobles.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Daniel Cuevas", "link": "https://galeriadanielcuevas.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Parra & Romero", "link": "https://www.parra-romero.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Max Estrella", "link": "https://maxestrella.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Aresti Cervera", "link": "https://aresticervera.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Leandro Navarro", "link": "https://www.leandro-navarro.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "La Caja Negra", "link": "https://lacajanegra.art", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Ehrhardt Flórez", "link": "https://ehrhardtflorez.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Guillermo de Osma", "link": "https://guillermodeosma.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Silvestre", "link": "http://www.galeriasilvestre.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Freijo Gallery", "link": "https://www.galeriafreijo.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Formato Cómodo", "link": "https://formatocomodo.net", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Fernando Pradilla", "link": "https://www.galeriafernandopradilla.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Espacio Valverde", "link": "https://www.espaciovalverde.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Elvira González", "link": "https://www.elviragonzalez.es", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Galería Elba Benítez", "link": "https://elbabenitez.com", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Brainstorm Productions", "link": "https://brainstorm-productions.ie", "status": "review", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "LC Light Color", "link": "", "status": "rejected", "reason": "skipped by agent: Already known as Light and Color (bot review 51165428043); lclightcolor.it redirects to lightcolorstudio.com.", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Trex", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (connection fails for t-rexdigimation.com) and no other official site was found.", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Trion Pictures S R L", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: trionpictures.com does not resolve and no other official site was found.", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Vallaround", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (TLS certificate mismatch on vallaround.com).", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Atlantyca", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: atlantyca.com shows a registrar coming-soon page over http and atlantyca.it has a certificate error. Worth a manual check.", "run_id": "51172738586", "date": "2026-12-22"}
+{"company": "Cayón", "link": "", "status": "rejected", "reason": "skipped by agent: The gallery contact page asks not to send artist dossiers or CVs and says it cannot reply to them, so it is not useful to students looking for an internship.", "run_id": "51172738586", "date": "2026-12-22"}

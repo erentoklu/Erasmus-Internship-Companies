@@ -171,8 +171,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 200
-  harvested: 69
-  notes: 44 producers added over two runs, more remain on the directory page
+  harvested: 92
+  notes: 23 more producers added this run. Many directory entries are still new, continue with later entries on the single
+    page. Profile pages give websites via harvest resolve.
 - url: https://iideassociation.com/associazione/soci
   name: IIDEA Italian Video Game Association Members
   country: Italy
@@ -192,9 +193,8 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 65
-  harvested: 30
-  notes: Added first 30 galleries down to Travesia Cuatro. About 30 more on the same single page from Xavier Fiol onward.
-    Link text is the URL so names were added one by one.
+  harvested: 80
+  notes: added through Cayon, 10 left on the same page from Casado Santapau to Fernandez-Braso
 - url: https://www.cartoonitalia.it/associati
   name: Cartoon Italia Animation Producers Members
   country: Italy
