@@ -662,6 +662,13 @@ class TestFixesThroughPublish(unittest.TestCase):
         self.assertEqual((res["via"], res["pending"], len(res["updated"])), ("service_account", 0, 2))
         self.assertEqual(self.m["common"].read_jsonl(self.state / "pending_updates.jsonl"), [])
 
+    def test_a_disabled_api_is_named(self):
+        self.api.fail["sheets"] = sheets_api.SheetsError(
+            "HTTP 403 PERMISSION_DENIED: Google Sheets API has not been used in project 1 before or it is disabled.", 403)
+        self.m["publish"].cmd_update(None)
+        res = json.loads((self.work / "update_result.json").read_text())
+        self.assertIn("Google Sheets API is not enabled", res["service_account_error"])
+
     def test_no_access_falls_back_and_says_whom_to_share_with(self):
         self.api.fail["sheets"] = sheets_api.SheetsError("HTTP 403 PERMISSION_DENIED: no", 403)
         self.assertEqual(self.m["publish"].cmd_update(None), 0)

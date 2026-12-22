@@ -233,8 +233,15 @@ jobs:
             exit 0
           fi
           git commit -m "bot: run ${{ github.run_id }} [skip netlify]"
-          git pull --rebase --autostash
-          git push
+          # Another push can land in between (a pages run, a change to the code): try again.
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash && git push; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "Could not save the bot's memory." >&2
+          exit 1
 
       - name: Keep the publish results
         if: always()

@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -123,10 +124,14 @@ def service_account(purpose: str):
 
 
 def share_hint(api, exc: Exception) -> str:
+    text = str(exc)
+    if re.search(r"has not been used|SERVICE_DISABLED|API .*disabled", text, re.I):
+        return ("the Google Sheets API is not enabled in the service account's Google Cloud project "
+                "(bot/README.md, Google servis hesabı, step 3).")
     if isinstance(exc, sheets_api.SheetsError) and exc.no_access and api is not None and api.email:
-        return (f"no access ({exc}). Share the spreadsheet (and the 'Bot İnceleme' file, if separate) "
+        return (f"no access ({text}). Share the spreadsheet (and the 'Bot İnceleme' file, if separate) "
                 f"with {api.email} as Editor.")
-    return str(exc)
+    return text
 
 
 def cmd_append(_args):

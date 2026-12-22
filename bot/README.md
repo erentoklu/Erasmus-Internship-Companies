@@ -283,6 +283,7 @@ kaç sayfanın dizine girdiğini gösterir.
 | Raporda "İzin verilmeyen komutlar" bölümü | Ajanlar bir komutu yazılışı yüzünden çalıştıramamış; komut bölümde yazılı. Bir kez görünmesi sorun değil, her hafta tekrar ederse ajan talimatı ya da `bot/run_agents.sh` içindeki izinler düzeltilmeli. |
 | Raporda "Kurulum gerekiyor" | Google servis hesabı (kurulumun 5. adımı) kurulmamış. |
 | Raporda "no access" ve bir `…iam.gserviceaccount.com` adresi | Tablo (ve ayrıysa Bot İnceleme dosyası) o adresle **Düzenleyen** olarak paylaşılmamış (5. adımın 7. maddesi). |
+| Raporda "Google Sheets API is not enabled" | 5. adımın 3. maddesi yapılmamış: Google Sheets API'yi servis hesabının projesinde etkinleştir. |
 | Raporda "the main spreadsheet is unknown" | `SHEET_SPREADSHEET_URL` secret'ı eksik (5. adımın 9. maddesi). |
 | Raporda "no sheet with id, company and link columns" | `SHEET_SPREADSHEET_URL` başka bir dosyayı gösteriyor; sitenin verisinin olduğu tablonun adresini yaz. |
 | Raporda "is not valid JSON" | `GOOGLE_SERVICE_ACCOUNT_JSON` secret'ına anahtar dosyasının tamamı yapıştırılmamış. Dosyayı Not Defteri ile açıp hepsini kopyala. |
