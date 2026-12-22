@@ -485,3 +485,45 @@
 {"company": "Airestudio Geoinformation Technologies", "link": "https://www.airestudio.es", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
 {"company": "Iroc Technologies", "link": "https://www.iroctech.com", "status": "rejected", "reason": "skipped by agent: Website down (connection refused on 2026-12-22).", "run_id": "51090761967", "date": "2026-12-22"}
 {"company": "Kiwi Precision", "link": "", "status": "rejected", "reason": "skipped by agent: Website kiwiprecision.fr returns HTTP 403, so the company could not be checked on its official site.", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Airvant", "link": "https://www.airvant.es", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Airzone", "link": "https://www.airzonecontrol.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "AJL Ophthalmic", "link": "https://ajlsa.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Akshar Innovation", "link": "https://www.aksharinnovation.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Akting", "link": "https://akting.eu", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Akunatura", "link": "https://www.akunatura.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alad3", "link": "https://alad3.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alauda Ingenieria", "link": "https://www.alaudaingenieria.es", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alba Emission Free Energy", "link": "https://alba-efenergy.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alcanalytics", "link": "https://alcanalytics.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alcón & Montés Arquitectos", "link": "https://www.oalcon.es", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Aleastur Group", "link": "https://www.aleasturgroup.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Clase10 Sistemas", "link": "https://www.clase10.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alén Space", "link": "https://alen.space", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alerion", "link": "https://www.aleriontec.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Aleuto", "link": "https://www.aleuto.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alfocan", "link": "https://www.alfocan.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alfrus", "link": "https://www.alfrus.it", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Neuromod Devices", "link": "https://neuromod.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "patientMpower", "link": "https://patientmpower.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Akara Robotics", "link": "https://www.akara.ai", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Kavaleer", "link": "https://kavaleer.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Bizimply", "link": "https://www.bizimply.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Curtins", "link": "https://www.curtins.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Lynred", "link": "https://www.lynred.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Menta", "link": "https://www.menta-efpga.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "MAIA Medical Technologies", "link": "https://maia-medtech.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "H2 Learning", "link": "https://h2learning.ie", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Context Studio", "link": "https://contextstudio.ie", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Air Liquide", "link": "https://es.airliquide.com", "status": "review", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Airvento", "link": "https://airvento.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so activity and office could not be verified.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "AITEC Asesores Internacionales", "link": "https://www.aitec-intl.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403) and no reliable source describes what the company does.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Akkodis", "link": "https://www.akkodis.com/es", "status": "rejected", "reason": "skipped by agent: No Spanish office address found on the official website; akka-technologies.eu no longer resolves (now Akkodis). The park directory lists an office in Zamudio.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alba Proteccion de Incendios", "link": "https://www.albapci.com", "status": "rejected", "reason": "skipped by agent: Website blocked by a verification page, so activity and office could not be checked on the official site.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alei Center", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: www.alei.es times out. APTE lists it as a business center.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Alestis Aerospace", "link": "", "status": "rejected", "reason": "skipped by agent: Renamed to Sonaca España (notice on alestis.aero); Sonaca Spain (sonaca.com) is already in bot review.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Aleteo", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: www.dondelocompro.es does not resolve, and a search found no other company site.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "CITIER", "link": "", "status": "rejected", "reason": "skipped by agent: Website citier.es does not load properly (HTTPS fails, HTTP page is empty); the directory entry is a sole trader with a personal e-mail only.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Aidax Etxea", "link": "", "status": "rejected", "reason": "skipped by agent: Restaurant and cafeteria business according to the business register listing; no website found.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "AIntegra Limited", "link": "https://aintegralimited.com", "status": "rejected", "reason": "skipped by agent: Early-stage university project run by two founders in a personal capacity (legal notice), not an established company with an office.", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "MyVolts", "link": "", "status": "rejected", "reason": "skipped by agent: Office location could not be checked on the official site: robots.txt blocks the page script and the pages read show no address. Third-party listings give The Digital Hub, Dublin 8, ", "run_id": "51093182771", "date": "2026-12-22"}
+{"company": "Allgo", "link": "", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and a verification page), so activity and location could not be checked on the official site. A search suggests it is a Dublin rewards and r", "run_id": "51093182771", "date": "2026-12-22"}

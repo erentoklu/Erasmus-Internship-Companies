@@ -97,9 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 1043
-  notes: Pages 1 to 16 of 31 read. Pages 15 and 16 gave 25 new, all with websites, skipped schools, associations and a law
-    firm. Continue from page 17.
+  harvested: 2109
+  notes: Pages 1 to 18 of 31 read. Pages 17 and 18 gave 23 new, all with websites, skipped schools, associations, a law firm
+    and staffing or transfer bodies. Continue from page 19.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
@@ -132,3 +132,24 @@ sources:
   estimated_companies: 70
   harvested: 48
   notes: added 20 more tech members. Skipped non tech members and a few with dead or unreadable sites
+- url: https://thedigitalhub.com/member-directory
+  name: The Digital Hub Member Directory
+  country: Ireland
+  sector: Technology, Media, Creative
+  status: done
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 45
+  harvested: 26
+  notes: One page read. 26 new companies added and MEG already known. Skipped NGOs, arts and theatre bodies, casting, insurance,
+    club, school, garage, state agency and individuals.
+- url: https://www.cita.ie/members
+  name: CitA Construction IT Alliance Members
+  country: Ireland
+  sector: Architecture, Engineering, Software
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 100
+  harvested: 0
+  notes: Static HTML, paginated /members/page/N/ (pages up to about 7; page 8 is empty). Profile links /membersarea/slug/
+    give description, website and email. Skip state bodies, universities and professional bodies.
