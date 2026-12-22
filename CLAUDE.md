@@ -10,6 +10,9 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
 - script.js builds the page with innerHTML: every sheet value in a template must go through
   `escapeHTML()`, and company links through `safeLink()` (http/https only). The bot still writes
   plain text only (`bot/scripts/validate.py`), as a second layer.
+- A sheet row is a company on the site only when its `tab` cell says `cold`. The header count, the lists, the
+  filters and Analytics all use `listedCompanies()` in script.js, and `parse_company()` in build_pages.py
+  follows the same rule. Never count with `jobsData.length`: it includes the sheet's blank and unfinished rows.
 - index.html loads chart.js from jsDelivr at a pinned version with an SRI `integrity` hash; when
   updating, change the version and the hash together.
 - The site files (index.html, script.js, style.css) use CRLF line endings; keep them.
