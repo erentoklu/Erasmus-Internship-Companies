@@ -636,6 +636,10 @@ class TestCollection(unittest.TestCase):
         self.assertEqual(append["env"]["BOT_COLLECT_ONLY"], "${{ inputs.rounds > 0 && '1' || '0' }}")
         # collection runs do not stop the weekly run
         self.assertIn("deneme|toplama", jobs["guard"]["steps"][0]["run"])
+        # a run that started on the pull request branch saves its memory to main once the branch is merged
+        save = next(s for s in jobs["publish"]["steps"] if s.get("name") == "Save the bot's memory to the repository")
+        self.assertIn('grep -q "rounds:"', save["run"])
+        self.assertIn('git push origin "HEAD:$target"', save["run"])
 
     def test_service_account_key_only_reaches_the_publish_steps(self):
         import yaml

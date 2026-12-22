@@ -233,9 +233,16 @@ jobs:
             exit 0
           fi
           git commit -m "bot: run ${{ github.run_id }} [skip netlify]"
+          # A collection started from a pull request branch saves to main once the branch is merged
+          # (main then knows "rounds"), so no run's memory stays behind on the old branch.
+          target="$GITHUB_REF_NAME"
+          if [ "$target" != "main" ] && git fetch -q origin main \
+              && git show FETCH_HEAD:.github/workflows/internerasmus-bot.yml | grep -q "rounds:"; then
+            target=main
+          fi
           # Another push can land in between (a pages run, a change to the code): try again.
           for attempt in 1 2 3 4; do
-            if git pull --rebase --autostash && git push; then
+            if git pull --rebase --autostash origin "$target" && git push origin "HEAD:$target"; then
               exit 0
             fi
             sleep $((attempt * 10))
