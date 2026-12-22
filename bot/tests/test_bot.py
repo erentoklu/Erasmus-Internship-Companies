@@ -497,6 +497,133 @@ class TestAgentLog(unittest.TestCase):
             e.close()
 
 
+class TestCollection(unittest.TestCase):
+    """Runs in a row until the Claude usage limit (Run workflow with "rounds" above 1)."""
+
+    def meta_for(self, result, stderr=""):
+        e = Env()
+        try:
+            (e.work / "transcript.jsonl").write_text(json.dumps(dict(type="result", **result)) + "\n")
+            (e.work / "claude-stderr.log").write_text(stderr)
+            e.run("agent_log.py", "1000", "1100")
+            meta = json.loads((e.work / "agents_meta.json").read_text())
+            outputs = e.run("agent_log.py", "--outputs").stdout
+            return meta, outputs
+        finally:
+            e.close()
+
+    def test_usage_limit_is_recognised(self):
+        meta, outputs = self.meta_for({"subtype": "success", "is_error": True,
+                                       "result": "Claude AI usage limit reached|1766400000"})
+        self.assertEqual((meta["limited"], meta["weekly_limit"]), (True, False))
+        self.assertEqual(outputs.split(), ["limited=true", "weekly=false"])
+        meta, outputs = self.meta_for({"subtype": "error_during_execution", "is_error": True, "result": ""},
+                                      stderr="Weekly limit reached - resets Dec 28, 9am")
+        self.assertEqual((meta["limited"], meta["weekly_limit"]), (True, True))
+        self.assertEqual(outputs.split(), ["limited=true", "weekly=true"])
+
+    def test_normal_run_is_not_limited(self):
+        meta, outputs = self.meta_for({"subtype": "success", "is_error": False,
+                                       "result": "2 rows were over the per-run limit; usage limit not reached"})
+        self.assertFalse(meta["limited"])
+        self.assertEqual(outputs.split(), ["limited=false", "weekly=false"])
+        meta, _ = self.meta_for({"subtype": "error_max_turns", "is_error": True, "result": "max turns"})
+        self.assertFalse(meta["limited"], "another failure is not a usage limit")
+
+    def test_outputs_without_a_run(self):
+        e = Env()
+        try:
+            self.assertEqual(e.run("agent_log.py", "--outputs").stdout.split(), ["limited=false", "weekly=false"])
+        finally:
+            e.close()
+
+    def test_found_companies_are_listed_for_the_excel_file(self):
+        e = Env()
+        try:
+            (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
+            (e.work / "publish_result.json").write_text(json.dumps(
+                {"ok": True, "mode": "review", "added": ["Brno Vision Systems"], "skipped": []}))
+            (e.state / "seen.jsonl").write_text(
+                json.dumps({"company": "Studio Norte", "link": "https://studionorte.pt", "status": "live",
+                            "run_id": "1", "date": "2026-12-21"}) + "\n" +
+                json.dumps({"company": "Acme Labs", "link": "x", "status": "rejected", "run_id": "1"}) + "\n")
+            out = e.run("export_rows.py").stdout
+            rows = [json.loads(line[len("excel-row "):]) for line in out.splitlines() if line.startswith("excel-row ")]
+            self.assertEqual([(r["kind"], r["company"]) for r in rows],
+                             [("new", "Brno Vision Systems"), ("site", "Studio Norte")])
+            self.assertEqual(rows[0]["contacts"], GOOD["contacts"])
+            self.assertEqual((rows[1]["site_id"], rows[1]["date"], rows[1]["location"]), ("3", "2026-12-21", "Porto, Portugal"))
+            self.assertIn("::group::", out)
+            (e.work / "publish_result.json").write_text(json.dumps({"ok": True, "dry_run": True, "added": ["Brno Vision Systems"]}))
+            self.assertNotIn("excel-row", e.run("export_rows.py").stdout)
+        finally:
+            e.close()
+
+    def next_run(self, tmp, **env):
+        """Run bot/next_run.sh with fake gh and claude commands; return (dispatched inputs, output)."""
+        bin_dir = Path(tmp) / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        (bin_dir / "gh").write_text('#!/bin/sh\necho "$@" >> "$FAKE_DIR/gh.log"\n')
+        (bin_dir / "claude").write_text('#!/bin/sh\ncat "$FAKE_DIR/probe.json"\n')
+        for f in bin_dir.iterdir():
+            f.chmod(0o755)
+        (Path(tmp) / "gh.log").write_text("")
+        base = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "FAKE_DIR": tmp, "REPO": "owner/repo", "WAIT_SECONDS": "0",
+                "CHECKS": "2", "AGENTS_RESULT": "success", "PUBLISH_RESULT": "success", "LIMITED": "false",
+                "WEEKLY": "false", "MAX_NEW": ""}
+        res = subprocess.run(["bash", str(ROOT / "bot" / "next_run.sh")], env=dict(base, **env),
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return (Path(tmp) / "gh.log").read_text(), res.stdout
+
+    def test_next_run_decisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            probe = Path(tmp) / "probe.json"
+            probe.write_text('{"type": "result", "is_error": false, "result": "OK"}')
+            gh, _ = self.next_run(tmp, ROUNDS="5")
+            self.assertIn("inputs[rounds]=4", gh)
+            self.assertIn("internerasmus-bot.yml/dispatches", gh)
+            gh, out = self.next_run(tmp, ROUNDS="1")
+            self.assertEqual(gh, "", "the last run starts nothing")
+            gh, out = self.next_run(tmp, ROUNDS="5", AGENTS_RESULT="failure")
+            self.assertEqual(gh, "", "a failed run ends the collection")
+            self.assertIn("::warning::", out)
+            gh, out = self.next_run(tmp, ROUNDS="5", PUBLISH_RESULT="failure")
+            self.assertEqual(gh, "")
+            gh, out = self.next_run(tmp, ROUNDS="5", LIMITED="true", WEEKLY="true")
+            self.assertEqual(gh, "", "the weekly limit ends the collection")
+            # the usage limit: wait, check, then go on once it has reset (even if the agents job failed)
+            gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true", AGENTS_RESULT="failure")
+            self.assertIn("inputs[rounds]=2", gh)
+            probe.write_text('{"type": "result", "is_error": true, "result": "Claude AI usage limit reached|1766400000"}')
+            gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true")
+            self.assertEqual(gh, "", "still limited after every check")
+            self.assertIn("has not reset after 2 checks", out)
+            probe.write_text('{"type": "result", "is_error": true, "result": "Weekly limit reached"}')
+            gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true")
+            self.assertEqual(gh, "")
+            self.assertIn("weekly", out)
+
+    def test_workflow_runs_a_collection(self):
+        import yaml
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "internerasmus-bot.yml").read_text())
+        on = wf.get("on", wf.get(True))
+        self.assertEqual(on["workflow_dispatch"]["inputs"]["rounds"]["type"], "number")
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["agents"]["outputs"]["limited"], "${{ steps.meta.outputs.limited }}")
+        run_step = next(s for s in jobs["agents"]["steps"] if s.get("run") == "bash bot/run_agents.sh")
+        self.assertIn("inputs.rounds > 0", run_step["env"]["BOT_UPKEEP"])
+        nxt = jobs["next"]
+        self.assertEqual(nxt["needs"], ["agents", "publish"])
+        for part in ("!cancelled()", "!inputs.dry_run", "inputs.rounds > 1"):
+            self.assertIn(part, nxt["if"], "a cancelled run or a test run must not start another")
+        self.assertEqual(nxt["permissions"], {"actions": "write", "contents": "read"})
+        self.assertEqual(nxt["steps"][-1]["run"], "bash bot/next_run.sh")
+        export = [s for s in jobs["publish"]["steps"] if s.get("run") == "python3 bot/scripts/export_rows.py"]
+        self.assertEqual(len(export), 1)
+        self.assertIn('BOT_UPKEEP:-1}" = "0"', (ROOT / "bot" / "run_agents.sh").read_text())
+
+
 class TestCommandSandbox(unittest.TestCase):
     """The agents must never run on GitHub Actions without Claude Code's command sandbox."""
 

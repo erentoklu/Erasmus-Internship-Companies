@@ -85,9 +85,34 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 - **Önce onay vermek istersen** `publish_mode: review` yap. O zaman bot şirketleri **Bot İnceleme**
   sekmesine yazar; `onay` kutusunu işaretlediklerini bir sonraki çalışmada siteye taşır. Beklemek
   istemezsen Apps Script'te `ieBot_publishApprovedNow` fonksiyonunu çalıştır.
+  22 Aralık 2026'dan beri ayar `review`: yeni şirketler siteye eklenmiyor. Tekrar doğrudan eklensin
+  istersen `bot/config.yaml` içinde `publish_mode: live` yaz.
+- **Bulunan bütün şirketler Excel olarak:** tabloda **Bot İnceleme** sekmesini aç, **Dosya → İndir →
+  Microsoft Excel (.xlsx)**. Sekmede botun sitede yayınladıkları (`yayında`) ve bekleyenler (`bekliyor`) var.
+  Her çalışmanın Actions günlüğünde de "List the companies the bot has found" adımı bu şirketleri
+  (`excel-row` satırları) yazar.
 - **Kategoriler** `bot/taxonomy.yaml` dosyasında. Bot yalnızca bu listedeki ana kategorileri kullanır.
 - **Ülkeler** de `bot/taxonomy.yaml` dosyasında (`countries`). Sitedeki konum filtresi bu listeden üretilir
   (aşağıdaki "Filtre ayarları"). İngiltere ve İsviçre 2027'de Erasmus+'a geri döndüğü için listede.
+
+## Kullanım bitene kadar toplama
+
+Bot birkaç çalışmayı arka arkaya yapabilir, örneğin Claude haftalık kullanımın bitene kadar:
+
+1. **Actions → internErasmus bot → Run workflow**.
+2. **Toplama: en fazla kaç çalışma arka arkaya** kutusuna bir sayı yaz (örneğin `40`). "Deneme" kutusu boş kalsın.
+3. **Run workflow** düğmesine bas.
+
+- Her çalışma bitince bir sonraki kendiliğinden başlar. Listede "internErasmus bot (toplama, 39 kaldı)"
+  gibi görünür.
+- Bu çalışmalar bütün zamanı yeni şirketlere ayırır: sitedeki şirketlerin bakımı yapılmaz.
+- Claude kullanım sınırına gelince bot bekler, saatte bir küçük bir istekle sınırın açılıp açılmadığına
+  bakar ve açılınca devam eder. Sınır yaklaşık 5,5 saatte açılmazsa ya da mesajda "weekly" geçerse
+  (haftalık sınır) toplama biter. Başka bir hata olursa da durur.
+- Toplama sürerken Claude'u sen de kullanırsan aynı kullanım hakkından harcanır.
+- **Durdurmak için:** Actions sekmesinde çalışan ya da bekleyen "internErasmus bot (toplama ...)" satırını aç,
+  sağ üstteki **Cancel workflow** düğmesine bas. İptal edilen çalışma yenisini başlatmaz.
+- Şirketlerin nereye yazılacağını `publish_mode` belirler (yukarıda). `review` iken siteye hiçbir şey eklenmez.
 
 ## Sitedeki şirketlerin düzeltilmesi
 

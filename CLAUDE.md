@@ -34,5 +34,8 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   (`update_live`) writes compare-and-set only: a link only while the cell still holds the old link,
   contacts only into an empty cell, each change logged with its old value in "Bot Güncellemeler". Keep
   that rule; never overwrite a value the owner typed. `bot/tests/test_apps_script.py` runs the .gs in Node.
+- Run workflow with `rounds` above 1 starts a collection: `bot/next_run.sh` (the `next` job) dispatches the next
+  run, after the Claude usage limit resets if it stopped the agents (`agent_log.py` notes `limited`). Every run
+  prints the companies the bot found as `excel-row` JSON lines (`bot/scripts/export_rows.py`) in the publish log.
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
 - The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.

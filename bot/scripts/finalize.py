@@ -256,6 +256,9 @@ def main():
         cost = f"~{stats['cost_usd']:.2f} $" if isinstance(stats.get("cost_usd"), (int, float)) else "?"
         lines.append(f"- Ajanlar: {stats.get('turns', '?')} tur, {stats.get('minutes', '?')} dk, maliyet {cost}"
                      f" ({stats.get('status', '')})")
+        if stats.get("limited"):
+            which = "haftalık kullanım sınırı" if stats.get("weekly_limit") else "kullanım sınırı"
+            lines.append(f"- Ajanlar Claude {which} yüzünden durdu; o ana kadar bulunanlar yazıldı.")
     lines.append(f"- Kuyrukta bekleyen şirket: {len(kept)}")
     lines.append("")
     if validated:

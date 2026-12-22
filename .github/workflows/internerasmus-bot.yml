@@ -2,7 +2,8 @@
 # to Google Sheets. Setup guide: bot/README.md
 name: internErasmus bot
 # Test runs ("Deneme") are marked in the run list, so the check below can leave them out.
-run-name: ${{ inputs.dry_run && 'internErasmus bot (deneme)' || 'internErasmus bot' }}
+# Runs of a collection show how many runs are left.
+run-name: ${{ inputs.dry_run && 'internErasmus bot (deneme)' || inputs.rounds > 0 && format('internErasmus bot (toplama, {0} kaldı)', inputs.rounds) || 'internErasmus bot' }}
 
 on:
   schedule:
@@ -17,6 +18,10 @@ on:
         description: "Deneme: Google Sheets'e hiçbir şey yazma"
         type: boolean
         default: false
+      rounds:
+        description: "Toplama: en fazla kaç çalışma arka arkaya yapılsın (0 = sadece bu). Kullanım sınırında bekler, haftalık sınır dolunca durur."
+        type: number
+        default: 0
 
 concurrency:
   group: internerasmus-bot
@@ -66,6 +71,9 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: read
+    outputs:
+      limited: ${{ steps.meta.outputs.limited }}
+      weekly: ${{ steps.meta.outputs.weekly }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -106,7 +114,14 @@ jobs:
           BOT_MODEL: ${{ vars.BOT_MODEL }}
           BOT_MAX_NEW: ${{ inputs.max_new }}
           BOT_RUN_ID: ${{ github.run_id }}
+          # A collection spends the whole run on new companies.
+          BOT_UPKEEP: ${{ inputs.rounds > 0 && '0' || '1' }}
         run: bash bot/run_agents.sh
+
+      - name: Note whether the Claude usage limit stopped the agents
+        id: meta
+        if: always()
+        run: python3 bot/scripts/agent_log.py --outputs >> "$GITHUB_OUTPUT"
 
       - name: Hand the results to the publish job
         if: always()
@@ -175,6 +190,12 @@ jobs:
           BOT_RUN_ID: ${{ github.run_id }}
         run: python3 bot/scripts/publish.py append
 
+      - name: List the companies the bot has found (for the owner's Excel file)
+        if: ${{ always() && !inputs.dry_run }}
+        env:
+          BOT_RUN_ID: ${{ github.run_id }}
+        run: python3 bot/scripts/export_rows.py
+
       - name: Check fixes to companies already on the site (no AI)
         run: python3 bot/scripts/upkeep.py gate
 
@@ -223,3 +244,32 @@ jobs:
             bot/work/update_result.json
           retention-days: 30
           if-no-files-found: ignore
+
+  # 3) A collection ("rounds" above 1): start the next run, once the Claude usage limit has reset
+  #    if it stopped this one. Cancelling a run in the Actions tab ends the collection.
+  next:
+    needs: [agents, publish]
+    if: ${{ !cancelled() && !inputs.dry_run && inputs.rounds > 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Start the next run of the collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ROUNDS: ${{ inputs.rounds }}
+          MAX_NEW: ${{ inputs.max_new }}
+          AGENTS_RESULT: ${{ needs.agents.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+          LIMITED: ${{ needs.agents.outputs.limited }}
+          WEEKLY: ${{ needs.agents.outputs.weekly }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: bash bot/next_run.sh

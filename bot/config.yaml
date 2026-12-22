@@ -5,7 +5,9 @@
 #         "medium" olanlar geçer; her eklenen şirket ayrıca "Bot İnceleme" sekmesine kaydedilir.
 # review: yeni şirketler önce "Bot İnceleme" sekmesine yazılır; onay kutusunu
 #         işaretlediklerin bir sonraki çalışmada siteye eklenir.
-publish_mode: live
+# 22 Aralık 2026'dan beri review: yeni şirketler siteye eklenmiyor, "Bot İnceleme"de toplanıyor.
+# Tekrar doğrudan siteye eklensin istersen "live" yaz.
+publish_mode: review
 
 # Her haftalık çalışmada en fazla kaç yeni şirket eklensin.
 max_new_companies_per_run: 30
