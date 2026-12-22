@@ -724,3 +724,44 @@
 {"company": "Broken Arms Games", "link": "", "status": "rejected", "reason": "skipped by agent: Website is in maintenance mode with no company information", "run_id": "51157947319", "date": "2026-12-22"}
 {"company": "One-O-One Games", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (SSL certificate error).", "run_id": "51157947319", "date": "2026-12-22"}
 {"company": "Trinity Team", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection failed).", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Ripple World Pictures", "link": "https://www.rippleworld.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Samson Films", "link": "https://www.samsonfilms.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "ShinAwiL", "link": "https://www.shinawil.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Subotica", "link": "https://www.subotica.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Tile Films", "link": "https://tilefilms.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Tyrone Productions", "link": "https://www.tyroneproductions.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Venom Films", "link": "https://www.venom.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Wild Atlantic Pictures", "link": "https://wildatlanticpictures.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "NTI Ireland", "link": "https://www.nti-group.com/ie/", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Oslandia", "link": "https://oslandia.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Osmoz-IT", "link": "https://osmoz-it.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Jump Films", "link": "https://www.jumpfilms.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Metropolitan Pictures", "link": "https://metropolitan.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Abú Media", "link": "https://www.abumedia.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Big Mountain Productions", "link": "https://www.bigmountainproductions.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Crossing the Line Productions", "link": "https://ctlfilms.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Deadpan Pictures", "link": "https://www.deadpanpictures.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Keeper Pictures", "link": "https://www.keeperpictures.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Loosehorse", "link": "https://loosehorse.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Port Pictures", "link": "https://www.portpictures.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Bonus Studio", "link": "https://www.studiobonus.es", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Capitán Araña", "link": "https://www.capitanarana.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Colirio Films", "link": "https://coliriofilms.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "El Gatoverde Producciones", "link": "https://elgatoverdeproducciones.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "EloraPost", "link": "https://eloraposthouse.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "2382 Studio", "link": "https://www.2382.co", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Aiama Creative", "link": "https://aiamacreative.es", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Antiestático", "link": "https://antiestatico.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Blackout Studio", "link": "https://blackout-av.com", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Nemeton TV", "link": "http://nemeton.ie", "status": "review", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Grand Pictures", "link": "", "status": "rejected", "reason": "skipped by agent: No working website: grandpictures.ie does not resolve and search found no other official site.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Mammoth Films", "link": "https://mammothfilms.com", "status": "rejected", "reason": "skipped by agent: One-producer company with no recent activity shown and no unsolicited material accepted.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Story Donkey", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; very small writing and script development company.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "ALSA INNOVACIÓN Y PROYECTOS DE MOVILIDAD, S. L. U.", "link": "https://www.alsa.es/sobre-alsa/innovacion", "status": "rejected", "reason": "skipped by agent: Already known: ALSA was rejected in an earlier bot run.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "ALTAIR HEALTH, S.L.", "link": "https://www.altair.com.es/healthcare/", "status": "rejected", "reason": "skipped by agent: Listed website redirects to a Siemens global industry page; no own site or Spanish office for Altair Health could be confirmed.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "AIDA ÁLVAREZ ESTRADA (NOMBRE COMERCIAL: CITIER, S. L.)", "link": "", "status": "rejected", "reason": "skipped by agent: Already known: CITIER was rejected in an earlier bot run; no website found.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Grand Pictures", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: grandpictures.ie does not resolve and a search found no other official site.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "BRB Internacional", "link": "", "status": "rejected", "reason": "skipped by agent: Website brb.es does not load, and web search results report the company closed after bankruptcy in 2022.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "El Exilio", "link": "", "status": "rejected", "reason": "skipped by agent: Website elexilio.es does not load and no other official site was found.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "El Viaje Imposible", "link": "", "status": "rejected", "reason": "skipped by agent: Website domain theimposiblejourney.com does not resolve and no other official site was found.", "run_id": "51160641542", "date": "2026-12-22"}
+{"company": "Southpaw Pictures", "link": "http://www.southpawpictures.ie", "status": "rejected", "reason": "skipped by agent: Two-person company with no shared mailbox; the newest work on its site dates from 2020 and pages still hold template text, so current activity could not be confirmed.", "run_id": "51160641542", "date": "2026-12-22"}

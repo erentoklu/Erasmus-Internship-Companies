@@ -156,13 +156,13 @@ sources:
   name: Madrid Film Office Company Directory
   country: Spain
   sector: MEDIA, CREATIVE
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-22'
   estimated_companies: 400
-  harvested: 0
-  notes: Static HTML. Index links to category pages /business_category/slug/, each entry has web, email and phone inline.
-    Start with productoras-de-animacion, productoras-de-cine, productoras-de-television, productoras-de-publicidad, estudios-de-postproduccion,
-    diseno-interactivos-multimedia, diseno-y-produccion-grafica. Skip catering, rental, schools, associations.
+  harvested: 38
+  notes: 'Animation category done. Left for later: postproduccion, diseno interactivo, diseno grafico, cine. Names added one
+    by one as company links read web.'
 - url: https://www.screenproducersireland.com/directory
   name: Screen Producers Ireland Production Company Directory
   country: Ireland
@@ -184,3 +184,31 @@ sources:
   harvested: 30
   notes: IIDEA members, 30 Italian studios added by hand, global publishers and other members skipped, names derived from
     domains
+- url: https://www.artemadrid.com/galerias
+  name: Arte Madrid Gallery Association Members
+  country: Spain
+  sector: ART GALLERY
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 65
+  harvested: 0
+  notes: Static single page, each Madrid gallery has its own website link and email inline. No JS or pagination.
+- url: https://www.cartoonitalia.it/associati
+  name: Cartoon Italia Animation Producers Members
+  country: Italy
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 42
+  harvested: 0
+  notes: Static page. Profile links /project/slug/, each profile links the studio website (checked on ibrido). No pagination.
+- url: https://www.angamc.com/gallerie.html
+  name: ANGAMC Italian Art Gallery Association Members
+  country: Italy
+  sector: ART GALLERY
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 191
+  harvested: 0
+  notes: Static list of 191 galleries with city, no website links in the list checked on associati.html, so websites must
+    be found by search. Also https://www.angamc.com/associati.html.
