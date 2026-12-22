@@ -396,3 +396,33 @@
 {"company": "Ahyres", "link": "https://ahyres.com/", "status": "rejected", "reason": "skipped by agent: Website does not load: connection reset over HTTPS and HTTP 403 over HTTP.", "run_id": "51084697601", "date": "2026-12-22"}
 {"company": "Air Liquide Medicinal", "link": "", "status": "rejected", "reason": "skipped by agent: Website redirects to Air Liquide Healthcare Spain, which refuses automated access (HTTP 403), so nothing could be checked on the official site.", "run_id": "51084697601", "date": "2026-12-22"}
 {"company": "Aire Networks", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (airenetworks.es returns HTTP 404). Press reports place the company in Elche, part of Grupo Aire; worth adding by hand if a working site is found.", "run_id": "51084697601", "date": "2026-12-22"}
+{"company": "Rits", "link": "https://www.ritsgroup.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Rockfield IT Services", "link": "https://rockfieldit.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Stryve", "link": "https://stryvesecure.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "SureLogik", "link": "https://surelogik.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Triangle Technology Services", "link": "https://www.triangle.ie", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Trojan IT", "link": "https://trojan.ie", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "VBT IT Solutions", "link": "https://www.vbt.ie", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Zirona", "link": "https://www.zirona.ie", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Expertise Vision", "link": "https://expertisevision.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Exyte", "link": "https://www.exyte.net", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Faactopi", "link": "https://www.faactopi.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Ferroelectric Memory Company", "link": "https://www.ferroelectric-memory.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Fibercryst", "link": "https://fibercryst.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Ficha", "link": "https://ficha.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Foliascope", "link": "https://www.foliascope.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Full Electronic System", "link": "https://www.full-elec.com", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Fyyyre", "link": "https://fyyyre.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Galeon", "link": "https://www.galeon.care", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "GEG Experts", "link": "https://www.geg-experts.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Geolithe", "link": "https://geolithe.fr", "status": "review", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "AGROTECNIO – FUNDACIÓ CENTRE DE RECERCA EN AGROTECNOLOGIA", "link": "", "status": "rejected", "reason": "skipped by agent: Already known from an earlier bot run (bot review 51081604516). Queue website did not resolve.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "AINIA Instituto Tecnológico Agroalimentario", "link": "", "status": "rejected", "reason": "skipped by agent: Already known from an earlier bot run (bot review 51084697601).", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "AIRE NETWORKS DEL MEDITERRANEO SLU", "link": "", "status": "rejected", "reason": "skipped by agent: Already known and rejected in an earlier bot run (51084697601). Queue website returned HTTP 404.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Resilium", "link": "", "status": "rejected", "reason": "skipped by agent: Official site gives no office city, e-mail or phone; only says it was founded in Ireland in 2025.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "FHElab", "link": "https://www.cryptolab.co.kr/en/home/", "status": "rejected", "reason": "skipped by agent: No own website found; the parent company site does not confirm FHElab or a Lyon office.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Fieldcloud", "link": "https://fieldcloud.com", "status": "rejected", "reason": "skipped by agent: Location not verifiable: the official website shows no address.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Fleetiz", "link": "https://fleetiz.com", "status": "rejected", "reason": "skipped by agent: Location not verifiable: the official website shows no address.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Fluidy", "link": "https://www.fluidy.fr", "status": "rejected", "reason": "skipped by agent: Location not verifiable: the official website shows no address.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "FOREIS", "link": "https://www.foreis.fr", "status": "rejected", "reason": "skipped by agent: Endowment fund that supports microelectronics start-ups, not a company offering internship work.", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Framatome", "link": "https://www.framatome.com", "status": "rejected", "reason": "skipped by agent: Not verified: framatome.com returns HTTP 403 to the bot, so location and contacts could not be checked. Large nuclear engineering company worth adding by hand; its official career po", "run_id": "51086932351", "date": "2026-12-22"}
