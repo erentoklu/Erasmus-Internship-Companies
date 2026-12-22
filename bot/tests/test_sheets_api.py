@@ -540,6 +540,8 @@ class TestCollectionLayer(unittest.TestCase):
         self.assertEqual((res["mode"], res["via"], res["collect_only"]), ("live", "service_account", False))
         self.assertEqual(sorted(res["published"]), ["Alfa Robotics", "Gamma Design"])
         self.assertEqual(len(res["added"]), 3)
+        counts = json.loads((self.state / "collection.json").read_text())
+        self.assertEqual((counts["waiting"], counts["countries"]), (1, {"Spain": 1}), "only what still waits")
         # the report and the Excel lines say where each company is
         self.m["finalize"].main()
         seen = {s["company"]: s for s in self.m["common"].read_jsonl(self.state / "seen.jsonl")}
@@ -556,8 +558,12 @@ class TestCollectionLayer(unittest.TestCase):
         self.with_service_account()
         before = [list(r) for r in self.book.rows(MAIN_ID, "Companies")]
         self.assertEqual(self.m["publish"].cmd_append(None), 0)
-        self.assertEqual(self.script.actions, ["append_review"])
+        # the ping only finds the collection, to count what waits there
+        self.assertEqual(self.script.actions, ["append_review", "ping"])
         self.assertEqual(self.book.rows(MAIN_ID, "Companies"), before)
+        counts = json.loads((self.state / "collection.json").read_text())
+        self.assertEqual((counts["waiting"], counts["countries"]), (3, {"Spain": 3}))
+        self.assertEqual(counts["categories"], {"DESIGN": 1, "ENGINEERING": 1, "SCIENCE": 1})
         self.assertEqual({(r["onay"], r["durum"]) for r in self.book.review()}, {(False, "bekliyor")})
         self.assertNotIn("write_cells", [c[0] for c in self.api.calls])
         res = self.result()
@@ -571,7 +577,7 @@ class TestCollectionLayer(unittest.TestCase):
         self.set_mode("review")
         self.with_service_account()
         self.assertEqual(self.m["publish"].cmd_append(None), 0)
-        self.assertEqual(self.script.actions, ["append_review"])
+        self.assertEqual(self.script.actions, ["append_review", "ping"])
         self.assertEqual(len(self.book.main()), 3)
 
     def test_without_service_account_the_apps_script_does_it_in_one_step(self):

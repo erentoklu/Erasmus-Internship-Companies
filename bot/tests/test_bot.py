@@ -229,6 +229,26 @@ class TestBacklogAndFinalize(unittest.TestCase):
         self.assertTrue((e.work / "queue-1.jsonl").exists())
         self.assertTrue((e.work / "queue-2.jsonl").exists())
 
+    def test_take_puts_focus_fields_first_and_plentiful_fields_last(self):
+        e = self.e
+        (e.state / "sources.yaml").write_text(
+            "sources:\n"
+            "- {url: 'https://softpark.example/members', name: Soft Park, country: Spain, sector: 'Technology, Software', status: done}\n"
+            "- {url: 'https://arquitectos.example/directorio', name: Architects, country: Spain, sector: ARCHITECTURE, status: done}\n"
+            "- {url: 'https://cluster.example/', name: Cluster, country: Spain, sector: Engineering, status: done}\n",
+            encoding="utf-8")
+        rows = [("Soft One", "https://softpark.example/members?page=2", "Spain"),
+                ("Engineering One", "https://cluster.example/list", "Spain"),
+                ("Studio Arq", "https://arquitectos.example/directorio/page/3", "Spain"),
+                ("Studio Elsewhere", "https://arquitectos.example/directorio", "Germany")]
+        (e.state / "backlog.jsonl").write_text("".join(
+            json.dumps({"company": c, "website": f"https://{c.lower().replace(' ', '')}.example", "source_url": u,
+                        "country_hint": k, "added": "2026-12-22"}) + "\n" for c, u, k in rows), encoding="utf-8")
+        e.run("backlog.py", "take", "4", "--batches", "1")
+        taken = [json.loads(x)["company"] for x in (e.work / "queue-1.jsonl").read_text().splitlines()]
+        # Spain is a priority country: its architecture studio first, the software company last
+        self.assertEqual(taken, ["Studio Arq", "Engineering One", "Studio Elsewhere", "Soft One"])
+
     def test_finalize_records_seen_and_trims_backlog(self):
         e = self.e
         (e.state / "backlog.jsonl").write_text(json.dumps({"company": "Brno Vision Systems", "website": ""}) + "\n" +
@@ -392,8 +412,11 @@ class TestPrepareRun(unittest.TestCase):
                 self.assertTrue(a["prompt"])
             prompt = (e.work / "prompt.md").read_text()
             self.assertNotIn("{{", prompt)
-            # no company in Spain, Italy, France or Ireland yet: the first three priority countries
-            self.assertIn("Focus countries for this run: Spain, Italy, France", prompt)
+            # no company in Spain, Italy, France or Ireland yet: the first three priority countries,
+            # then the first low-coverage country
+            self.assertIn("Focus countries for this run: Spain, Italy, France, Czechia\n", prompt)
+            self.assertIn("Focus fields: ARCHITECTURE, DESIGN, CREATIVE, MEDIA", prompt)
+            self.assertIn("Fields the site already has plenty of: SOFTWARE", prompt)
             self.assertIn("fix-queue-N.jsonl", prompt)
             self.assertIn("BOT_MAX_TURNS", (e.work / "run.env").read_text())
         finally:

@@ -495,6 +495,24 @@ class TestCountries(UpkeepCase):
         self.assertEqual(stats.focus_countries(cfg, tax), ["Spain", "Netherlands"])
         self.assertEqual(stats.focus_countries({}, tax), [])
 
+    def test_focus_counts_the_collection_and_adds_a_low_coverage_country(self):
+        stats = self.e.m["stats"]
+        tax = self.e.m["common"].load_taxonomy()
+        # waiting in the collection, not on the site yet
+        (self.e.state / "collection.json").write_text(json.dumps({"countries": {"Spain": 5, "Czechia": 3}}))
+        cfg = {"target_countries_priority": ["Germany", "Portugal", "Netherlands", "Spain"], "focus_countries_per_run": 2,
+               "low_coverage_countries": ["Czechia", "Sweden", "Italy"]}
+        # Netherlands 2, Portugal 3, Spain 0 + 5; then Sweden and Italy have none, Czechia 3
+        self.assertEqual(stats.focus_countries(cfg, tax), ["Netherlands", "Portugal", "Sweden"])
+        self.assertEqual(stats.focus_countries(dict(cfg, low_coverage_countries_per_run=2), tax),
+                         ["Netherlands", "Portugal", "Sweden", "Italy"])
+        self.assertEqual(stats.focus_countries(dict(cfg, low_coverage_countries_per_run=0), tax), ["Netherlands", "Portugal"])
+        self.assertEqual(stats.focus_countries(dict(cfg, excluded_countries=["Sweden"]), tax),
+                         ["Netherlands", "Portugal", "Italy"])
+        # a broken file counts as an empty collection
+        (self.e.state / "collection.json").write_text("not json")
+        self.assertEqual(stats.focus_countries(cfg, tax), ["Spain", "Netherlands", "Czechia"])
+
     def test_country_spellings(self):
         stats = self.e.m["stats"]
         tax = self.e.m["common"].load_taxonomy()
