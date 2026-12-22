@@ -24,6 +24,7 @@ work in one step each (append_live for the rows to publish, update_live for the 
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import os
 import re
@@ -33,7 +34,9 @@ import time
 import requests
 
 import sheets_api
-from common import STATE, WORK, USER_AGENT, load_config, name_key, read_jsonl, run_id, sheet_url, write_json, write_jsonl
+from common import (STATE, WORK, USER_AGENT, load_config, load_taxonomy, name_key, read_jsonl, run_id, sheet_url,
+                    today, write_json, write_jsonl)
+from stats import country_of
 
 SHEET_FIELDS = ["company", "location", "category", "subcategory", "subcategory2", "description",
                 "requirements", "contacts", "link"]
@@ -181,7 +184,39 @@ def cmd_append(_args):
           + (" (collection run: nothing goes to the site)" if result["collect_only"] else ""))
     if result.get("review_url"):
         print(f"collection sheet: {result['review_url']}")
+    # a service account that could not be used for publishing is not asked again
+    record_collection(api, layout, connect=not auto)
     return 0
+
+
+def record_collection(api, layout, connect: bool = True) -> None:
+    """Count the companies waiting in the collection per country and field (bot/state/collection.json).
+    The next run's focus adds them to the site's counts: none of them is on the site yet."""
+    if api is None:
+        if not connect:
+            return
+        api, layout = service_account("Counting the collection")
+        if api is None:
+            return
+    try:
+        rows = sheets_api.waiting_rows(api, layout)
+    except sheets_api.SheetsError as exc:
+        print(f"::warning::Could not count the companies in the collection: {share_hint(api, exc)}")
+        return
+    tax = load_taxonomy()
+    known = tax["countries"] + tax.get("extra_countries", [])
+    countries, fields = collections.Counter(), collections.Counter()
+    for r in rows:
+        country = country_of(r["location"], known, tax.get("country_aliases", {}))
+        if country:
+            countries[country] += 1
+        for f in r["category"].split(","):
+            if f.strip():
+                fields[f.strip().upper()] += 1
+    write_json(STATE / "collection.json", {"date": today(), "waiting": len(rows),
+                                           "countries": dict(sorted(countries.items())),
+                                           "categories": dict(sorted(fields.items()))})
+    print(f"collection: {len(rows)} companies wait for the owner")
 
 
 def append_to_collection(base: dict, payload_rows: list[dict], auto: set, api, layout) -> dict:

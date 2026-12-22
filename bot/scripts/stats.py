@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import re
 import sys
 
-from common import WORK, known_index, load_config, load_live, load_taxonomy, name_key, registrable_domain
+from common import STATE, WORK, known_index, load_config, load_live, load_taxonomy, name_key, registrable_domain
 
 
 def country_of(location: str, countries: list[str], aliases: dict) -> str | None:
@@ -42,20 +43,56 @@ def country_counts(rows: list[dict], tax: dict) -> collections.Counter:
     return counts
 
 
+def collection_counts() -> dict:
+    """Companies waiting in the collection ("Bot İnceleme") per country and field, as the last
+    publish step counted them (bot/state/collection.json). None of them is on the site yet."""
+    try:
+        data = json.loads((STATE / "collection.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _counter(data) -> collections.Counter:
+    out = collections.Counter()
+    for k, v in (data or {}).items() if isinstance(data, dict) else ():
+        if isinstance(v, int) and not isinstance(v, bool):
+            out[str(k)] = v
+    return out
+
+
+def coverage_counts(tax: dict) -> collections.Counter:
+    """Companies per country on the site plus those waiting in the collection."""
+    counts = country_counts(load_live(), tax) if (WORK / "live.json").exists() else collections.Counter()
+    return counts + _counter(collection_counts().get("countries"))
+
+
+def _per_run(cfg: dict, key: str, default: int) -> int:
+    value = cfg.get(key)
+    try:
+        return max(0, int(default if value is None else value))
+    except (TypeError, ValueError):
+        return default
+
+
 def focus_countries(cfg: dict | None = None, tax: dict | None = None) -> list[str]:
-    """The owner's priority countries with the fewest companies on the site (this run's focus)."""
+    """This run's focus: the owner's priority countries with the fewest companies on the site and in
+    the collection, then, the same way, one or more of the low-coverage countries."""
     cfg = cfg if cfg is not None else load_config()
     tax = tax if tax is not None else load_taxonomy()
     excluded = {c.lower() for c in (cfg.get("excluded_countries") or [])}
     prio = [c for c in (cfg.get("target_countries_priority") or []) if c.lower() not in excluded]
-    if not prio:
+    low = [c for c in (cfg.get("low_coverage_countries") or []) if c.lower() not in excluded and c not in prio]
+    if not prio and not low:
         return []
     try:
         n = max(1, int(cfg.get("focus_countries_per_run") or 3))
     except (TypeError, ValueError):
         n = 3
-    counts = country_counts(load_live(), tax) if (WORK / "live.json").exists() else collections.Counter()
-    return sorted(prio, key=lambda c: (counts[c], prio.index(c)))[:n]
+    counts = coverage_counts(tax)
+    focus = sorted(prio, key=lambda c: (counts[c], prio.index(c)))[:n]
+    focus += sorted(low, key=lambda c: (counts[c], low.index(c)))[:_per_run(cfg, "low_coverage_countries_per_run", 1)]
+    return focus
 
 
 def cmd_coverage(_args):
@@ -74,13 +111,14 @@ def cmd_coverage(_args):
             tail = str(r.get("location", "")).split(",")[-1].strip() or "(empty)"
             other[tail] += 1
     excluded = set(cfg.get("excluded_countries") or [])
-    print("Companies per site-filter country (lowest first):")
-    for c in sorted(countries, key=lambda x: (counts[x], x)):
+    waiting = _counter(collection_counts().get("countries"))
+    print("Companies per site-filter country, lowest first (on the site / waiting in the collection):")
+    for c in sorted(countries, key=lambda x: (counts[x] + waiting[x], x)):
         flag = "  [excluded]" if c in excluded else ""
-        print(f"  {counts[c]:5d}  {c}{flag}")
+        print(f"  {counts[c]:5d} / {waiting[c]:4d}  {c}{flag}")
     print("Allowed but not in the site filter:")
     for c in extra:
-        print(f"  {counts[c]:5d}  {c}")
+        print(f"  {counts[c]:5d} / {waiting[c]:4d}  {c}")
     if other:
         print("Locations that match no country:", ", ".join(f"{k} ({v})" for k, v in other.most_common(12)))
     prio = cfg.get("target_countries_priority") or []
@@ -101,9 +139,10 @@ def cmd_categories(_args):
             c = c.strip().upper()
             if c:
                 counts[c] += 1
-    print("Allowed main categories (count on the site):")
+    waiting = _counter(collection_counts().get("categories"))
+    print("Allowed main categories (on the site / waiting in the collection):")
     for c in allowed:
-        print(f"  {counts.get(c, 0):5d}  {c}")
+        print(f"  {counts.get(c, 0):5d} / {waiting[c]:4d}  {c}")
     print(f"Use at most {tax.get('max_categories_per_company', 2)} per company, comma separated.")
 
 

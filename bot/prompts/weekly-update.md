@@ -15,6 +15,8 @@ Nobody will answer questions during the run. Make reasonable decisions and keep 
 - Harvest at most {{MAX_SOURCES}} sources; keep at least {{MIN_SOURCES}} unharvested sources in the queue
 - Focus countries for this run: {{FOCUS}}
 - Owner's priority countries: {{PRIORITY}}
+- Focus fields: {{FIELDS}}
+- Fields the site already has plenty of: {{FEWER_FIELDS}}
 - Excluded countries: {{EXCLUDED}}
 
 ## Your helpers
@@ -36,20 +38,27 @@ Run each as one plain command on one line: pipes, redirects, chained commands, `
 ## Plan
 
 1. Read `bot/DATA_RULES.md`. Run `python3 bot/scripts/stats.py coverage`,
-   `python3 bot/scripts/sources.py list`, `python3 bot/scripts/backlog.py count` and
-   `python3 bot/scripts/upkeep.py status`. The focus countries for this run are {{FOCUS}}:
-   the owner's priority countries with the fewest companies on the site. If none are set,
+   `python3 bot/scripts/stats.py categories`, `python3 bot/scripts/sources.py list`,
+   `python3 bot/scripts/backlog.py count` and `python3 bot/scripts/upkeep.py status`. The focus
+   countries for this run are {{FOCUS}}: the owner's priority countries with the fewest companies
+   on the site and in the collection, plus a country that has few. If none are set,
    choose countries in the site filter with few companies, favouring countries with many
    Erasmus internships (for example Spain, Italy, France, Ireland, Czechia, Sweden, Denmark,
    Austria, Belgium, Portugal, Finland) over tiny ones.
-2. **Sources.** If fewer than {{MIN_SOURCES}} sources in the focus countries have status
-   `todo` or `partial`, call `scout` once and ask for {{MIN_SOURCES}} new sources in the focus
-   countries (spread over them).
+2. **Sources.** If fewer than {{MIN_SOURCES}} sources in the focus countries and the focus fields
+   have status `todo` or `partial`, call `scout` once and ask for {{MIN_SOURCES}} new sources in
+   the focus countries (spread over them), most of them in the focus fields ({{FIELDS}}): for
+   example member directories of architects' chambers and associations, design studio and design
+   association lists, film, TV, animation and VFX producers' associations or a film commission's
+   production guide, photography, gallery and game developer associations. Tell it to skip sources
+   that list mainly {{FEWER_FIELDS}} companies.
 3. **Backlog.** If the backlog has fewer than {{MAX_NEW}} companies, call `harvester` for
-   up to {{MAX_SOURCES}} `todo` or `partial` sources (priority countries first). You may run two
-   harvesters at the same time. Then check `backlog.py count` again.
+   up to {{MAX_SOURCES}} `todo` or `partial` sources: sources in the focus fields and the focus
+   countries first, sources that list mainly {{FEWER_FIELDS}} companies only when nothing else is
+   left. You may run two harvesters at the same time. Then check `backlog.py count` again.
 4. **Queue.** Run `python3 bot/scripts/backlog.py take {{MAX_NEW}}`. It writes
-   `bot/work/queue-1.jsonl`, `queue-2.jsonl`, ... and tells you the output file for each.
+   `bot/work/queue-1.jsonl`, `queue-2.jsonl`, ... and tells you the output file for each. It
+   takes companies from focus-field sources first and from {{FEWER_FIELDS}} sources last.
 5. **Enrich.** Call one `enricher` per queue file, up to {{PARALLEL}} at the same time
    (several Agent calls in one message). In each call give the queue file path and the
    output file path (`bot/work/enriched/batch-N.json` for `queue-N.jsonl`).
@@ -61,13 +70,14 @@ Run each as one plain command on one line: pipes, redirects, chained commands, `
    with fixable errors, or accepted rows have `medium`/`low` confidence, call `checker` once,
    then run the gate again.
 8. **Summary.** Write `bot/work/summary.md` in **Turkish** for the site owner, at most 15 lines:
-   how many companies were accepted, from which sources and countries, notable finds, which
+   how many companies were accepted, from which sources, countries and fields, notable finds, which
    sources were added or finished, how many existing companies the fixer repaired, and anything
    the owner should know or decide (for example a source that needs JavaScript, or a country
    where nothing suitable was found).
 
 If the backlog and the sources are both empty and the scout finds nothing, you may search
-for companies directly with WebSearch (for example technology companies in a focus country)
+for companies directly with WebSearch (for example architecture, design or film production
+companies in a focus country)
 and add them with `python3 bot/scripts/backlog.py add-one ...` before step 4.
 
 ## Rules

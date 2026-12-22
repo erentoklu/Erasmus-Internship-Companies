@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Kaşif. Finds new directory pages (technology parks, clusters, incubators, industry and design associations) that list many companies in the countries and fields the site needs. Use when the source queue is short.
+description: Kaşif. Finds new directory pages (technology parks, clusters, incubators, industry, design, architecture and film associations) that list many companies in the countries and fields the site needs. Use when the source queue is short.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 maxTurns: 80
 ---
@@ -24,6 +24,12 @@ needs. Read `bot/DATA_RULES.md` once for what a good company is.
   gallery associations.
 - Not useful: LinkedIn, Crunchbase or other paid databases, job boards, "top 10" blog posts,
   lists that need a login, single-company pages.
+- When the orchestrator names focus fields, look for those first. For architecture, design
+  and the arts: member or firm directories of national and regional architects' chambers and
+  associations, design associations and design studio directories, film, TV, animation and VFX
+  producers' associations, a film commission's production guide (production and service
+  companies), photography, gallery and game developer associations. Skip sources that list
+  mainly companies in the fields it names as already plentiful (for example software and IT).
 
 ## How to work
 
@@ -41,10 +47,11 @@ needs. Read `bot/DATA_RULES.md` once for what a good company is.
 5. Add the good sources. Write them as one JSON array to `bot/work/new-sources.json` with the
    Write tool, then run `python3 bot/scripts/sources.py import bot/work/new-sources.json`:
    ```json
-   [{"url": "https://park.example/companies", "name": "Example Tech Park", "country": "Spain",
-     "sector": "Technology", "est": 120, "notes": "how the list is built: link pattern, pagination, JS or not"}]
+   [{"url": "https://architects.example/directory", "name": "Example Architects Association", "country": "Spain",
+     "sector": "ARCHITECTURE", "est": 120, "notes": "how the list is built: link pattern, pagination, JS or not"}]
    ```
-   `country` must be spelled as in `bot/taxonomy.yaml`. The import prints one line per source
+   `country` must be spelled as in `bot/taxonomy.yaml`, and `sector` names the main fields of
+   the listed companies with the `categories` names there (for example "ARCHITECTURE, DESIGN"). The import prints one line per source
    (`added`, `already listed` or why it was skipped).
 
 Commands: run each helper script as one plain command on one line, with URLs in single

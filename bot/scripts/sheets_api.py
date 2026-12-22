@@ -439,6 +439,19 @@ def check_review(api: Sheets, layout: Layout) -> None:
         raise SheetsError(f'"{REVIEW_SHEET}" has no column {", ".join(missing)}')
 
 
+def waiting_rows(api: Sheets, layout: Layout) -> list[dict]:
+    """Location and category of every company that waits in the collection (durum "bekliyor")."""
+    if not layout.review_id:
+        raise SheetsError(f'"{REVIEW_SHEET}" not found')
+    values = api.values(layout.review_id, REVIEW_SHEET)
+    hdr = header_map(values[0] if values else [])
+    missing = [k for k in ("durum", "location", "category") if k not in hdr]
+    if missing:
+        raise SheetsError(f'"{REVIEW_SHEET}" has no column {", ".join(missing)}')
+    return [{"location": trim(cell(row, hdr["location"])), "category": trim(cell(row, hdr["category"]))}
+            for row in values[1:] if trim(cell(row, hdr["durum"])).lower() == STATUS_WAITING]
+
+
 def approve(api: Sheets, layout: Layout, run_id: str, companies: list[str]) -> list[str]:
     """Tick "onay" for this run's waiting rows of these companies. Returns the companies ticked."""
     want = {clean(c) for c in companies if clean(c)}

@@ -62,6 +62,8 @@ def render_prompt(cfg: dict) -> str:
         "FOCUS": ", ".join(focus_countries(cfg)) or "none set (choose by coverage)",
         "PRIORITY": ", ".join(cfg.get("target_countries_priority") or []) or "none (choose by coverage)",
         "EXCLUDED": ", ".join(cfg.get("excluded_countries") or []) or "none",
+        "FIELDS": ", ".join(cfg.get("target_fields_priority") or []) or "none set (any field)",
+        "FEWER_FIELDS": ", ".join(cfg.get("fewer_fields") or []) or "none",
     }
     text = (BOT / "prompts" / "weekly-update.md").read_text(encoding="utf-8")
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m.group(1), m.group(0)), text)

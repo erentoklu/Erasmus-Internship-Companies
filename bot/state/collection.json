@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-22",
+  "waiting": 350,
+  "countries": {
+    "Czechia": 12,
+    "France": 158,
+    "Germany": 2,
+    "Ireland": 94,
+    "Italy": 1,
+    "Spain": 80,
+    "United Kingdom": 3
+  },
+  "categories": {
+    "ARCHITECTURE": 1,
+    "BIOTECH": 10,
+    "BUSINESS": 25,
+    "CREATIVE": 16,
+    "DESIGN": 7,
+    "EDUCATION": 4,
+    "ENGINEERING": 161,
+    "FINANCE": 3,
+    "HEALTHCARE": 7,
+    "LAW": 4,
+    "LOGISTICS": 2,
+    "MARKETING": 12,
+    "MEDIA": 12,
+    "RESEARCH": 19,
+    "SOFTWARE": 176
+  }
+}

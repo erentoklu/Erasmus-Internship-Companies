@@ -24,14 +24,32 @@ enricher_batch_size: 8
 # Aynı anda en fazla kaç zenginleştirici çalışsın.
 parallel_enrichers: 4
 
-# Öncelikli ülkeler. Bot her çalışmada bunlardan sitede en az şirketi olan birkaçına odaklanır:
-# kaşif o ülkelerde yeni kaynak arar, kuyruktan önce o ülkelerin şirketleri alınır. Bir ülke
-# yetiştikçe odak kendiliğinden sıradakine geçer. Boş bırakırsan bot, sitede en az şirketi olan
-# ülkelere kendisi öncelik verir. Örnek: [Spain, Czechia, Sweden]
+# Öncelikli ülkeler. Bot her çalışmada bunlardan sitede ve koleksiyonda en az şirketi olan
+# birkaçına odaklanır: kaşif o ülkelerde yeni kaynak arar, kuyruktan önce o ülkelerin şirketleri
+# alınır. Bir ülke yetiştikçe odak kendiliğinden sıradakine geçer. Boş bırakırsan bot, sitede en az
+# şirketi olan ülkelere kendisi öncelik verir. Örnek: [Spain, Czechia, Sweden]
 target_countries_priority: [Spain, Italy, France, Ireland]
 
 # Bir çalışmada kaç öncelikli ülkeye odaklanılsın.
 focus_countries_per_run: 3
+
+# Az şirketi olan ülkeler. Her çalışmada öncelikli ülkelerin yanında bunlardan sitede ve
+# koleksiyonda en az şirketi olana da odaklanılır; orada şirket biriktikçe sıradakine geçer.
+# Boş bırakırsan bu adım atlanır.
+low_coverage_countries: [Czechia, Sweden, Belgium, Austria, Denmark, Finland, Greece, Hungary, Malta,
+  Croatia, Slovenia, Slovakia, Romania, Norway, Estonia, Lithuania, Latvia, Bulgaria, Cyprus, Luxembourg]
+
+# Bir çalışmada bu listeden kaç ülkeye odaklanılsın. 0 yazarsan bu adım atlanır.
+low_coverage_countries_per_run: 1
+
+# Öncelikli alanlar (bot/taxonomy.yaml'daki categories adlarıyla). Kaşif yeni kaynak ararken önce bu
+# alanlara bakar: mimarlar odası ve mimarlık birliği üye listeleri, tasarım stüdyoları, film, dizi,
+# animasyon ve görsel efekt yapımcıları, fotoğraf ve galeri dernekleri. Kuyruktan önce bu alanların
+# şirketleri alınır.
+target_fields_priority: [ARCHITECTURE, DESIGN, CREATIVE, MEDIA, ART GALLERY, PHOTOGRAPHY ORGANIZATION]
+
+# Sitede zaten çok olan alanlar. Bot bunlar için yeni kaynak aramaz, kuyrukta bunları en sona bırakır.
+fewer_fields: [SOFTWARE]
 
 # Hiç aranmayacak ülkeler.
 excluded_countries: []
