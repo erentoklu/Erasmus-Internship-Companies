@@ -333,8 +333,8 @@ body {
     opacity: 1;
 }
 
-.job-location { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.85rem; font-weight: 500; color: var(--text-company); }
-.job-location svg { flex-shrink: 0; color: var(--text-muted); }
+.job-location, .job-added { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.85rem; font-weight: 500; color: var(--text-company); }
+.job-location svg, .job-added svg { flex-shrink: 0; color: var(--text-muted); }
 .job-description { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .job-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: auto; padding-top: 0.9rem; }
 

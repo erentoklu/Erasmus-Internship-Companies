@@ -17,6 +17,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bot" / "scripts"))
@@ -64,6 +65,13 @@ INDEX_WITH_FILTERS = INDEX_HTML.replace(
     "    <script src=\"script.js\"></script>",
     "    <!-- internerasmus-filters:start: generated settings -->\r\n"
     "    <!-- internerasmus-filters:end -->\r\n"
+    "    <script src=\"script.js\"></script>")
+
+
+INDEX_WITH_DATES = INDEX_HTML.replace(
+    "    <script src=\"script.js\"></script>",
+    "    <!-- internerasmus-dates:start: generated dates -->\r\n"
+    "    <!-- internerasmus-dates:end -->\r\n"
     "    <script src=\"script.js\"></script>")
 
 
@@ -433,11 +441,94 @@ class TestBuild(unittest.TestCase):
             self.assertEqual((root / "index.html").read_bytes().decode("utf-8"), INDEX_HTML)
 
 
+class TestAddedDays(unittest.TestCase):
+    """The dates on the "Recently Added" cards: kept from run to run, never made up for an old company."""
+
+    KEPT = {1784: {"id": 1784, "company": "First GmbH", "link": "https://first.de", "date": "2026-12-21"},
+            1785: {"id": 1785, "company": "Second", "link": "https://second.de", "date": "2026-12-22"}}
+
+    @staticmethod
+    def rows(*companies: tuple) -> list[dict]:
+        """The sample companies and one more old row, then (id, name, link) rows."""
+        return sample_rows() + [row(i, name, "Berlin, Germany", "SOFTWARE", link=link)
+                                for i, name, link in ((1783, "Old", "https://old.de"), *companies)]
+
+    FIRST, SECOND = (1784, "First GmbH", "https://first.de"), (1785, "Second", "https://second.de")
+
+    @contextlib.contextmanager
+    def kept_site(self):
+        with site(INDEX_WITH_DATES) as root, mock.patch.object(bp, "ADDED_PATH", root / "added.jsonl"):
+            bp.write_added(bp.ADDED_PATH, self.KEPT)
+            yield root
+
+    def run_pages(self, root: Path, rows: list[dict], day: str, *options: str) -> str:
+        live = root / "live.json"
+        live.write_text(json.dumps(rows), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            bp.main(["--live", str(live), "--root", str(root), "--today", day, *options])
+        return out.getvalue()
+
+    def shown(self, root: Path) -> dict:
+        """The dates script.js reads from index.html."""
+        index = (root / "index.html").read_bytes().decode("utf-8")
+        self.assertNotIn("\n", index.replace("\r\n", ""), "index.html must keep CRLF line endings")
+        return json.loads(re.search(r'<script type="application/json" id="added-dates">(.*?)</script>',
+                                    index, re.S).group(1))
+
+    def test_new_company_gets_the_day_of_the_run(self):
+        with self.kept_site() as root:
+            rows = self.rows(self.FIRST, self.SECOND, (1786, "Third", "https://third.de"))
+            self.assertIn("tarihler güncellendi", self.run_pages(root, rows, "2026-12-29"))
+            expected = {"2026-12-21": [1784], "2026-12-22": [1785], "2026-12-29": [1786]}
+            self.assertEqual(self.shown(root), expected)
+
+            before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+            self.assertNotIn("tarihler güncellendi", self.run_pages(root, rows, "2027-01-05"))
+            self.assertEqual({p: p.read_bytes() for p in root.rglob("*") if p.is_file()}, before)
+
+    def test_corrected_company_keeps_its_day(self):
+        with self.kept_site() as root:
+            for first in ((1784, "First Robotics", "https://www.first.de/en"), (1784, "FIRST", "https://first.com")):
+                with self.subTest(first=first):
+                    bp.write_added(bp.ADDED_PATH, self.KEPT)
+                    self.run_pages(root, self.rows(first, self.SECOND), "2026-12-29")
+                    self.assertEqual(self.shown(root), {"2026-12-21": [1784], "2026-12-22": [1785]})
+
+    def test_id_of_a_deleted_company_used_again(self):
+        with self.kept_site() as root:
+            self.run_pages(root, self.rows(self.FIRST), "2026-12-28")
+            self.assertEqual(self.shown(root), {"2026-12-21": [1784], "2026-12-22": [1785]})
+            self.run_pages(root, self.rows(self.FIRST, (1785, "Other", "https://other.de")), "2026-12-29")
+            self.assertEqual(self.shown(root), {"2026-12-21": [1784], "2026-12-29": [1785]})
+
+    def test_unfinished_row_gets_its_day_once_it_is_listed(self):
+        with self.kept_site() as root:
+            rows = self.rows(self.FIRST, self.SECOND, (1786, "Third", "https://third.de"))
+            rows[-1]["tab"] = ""
+            self.run_pages(root, rows, "2026-12-29")
+            self.assertEqual(self.shown(root), {"2026-12-21": [1784], "2026-12-22": [1785]})
+            rows[-1]["tab"] = "cold"
+            self.run_pages(root, rows, "2027-01-05")
+            self.assertEqual(self.shown(root)["2027-01-05"], [1786])
+
+    def test_no_dates_are_made_up_when_the_kept_ones_are_missing(self):
+        with self.kept_site() as root:
+            bp.ADDED_PATH.unlink()
+            self.assertIn("::warning::", self.run_pages(root, self.rows(self.FIRST, self.SECOND), "2026-12-29"))
+            self.assertNotIn("added-dates", (root / "index.html").read_text(encoding="utf-8"))
+            self.assertFalse(bp.ADDED_PATH.exists())
+
+    def test_check_mode_keeps_the_days(self):
+        with self.kept_site() as root:
+            self.run_pages(root, self.rows((1786, "Third", "https://third.de")), "2026-12-29", "--check")
+            self.assertEqual(bp.read_added(bp.ADDED_PATH), self.KEPT)
+
+
 class TestRepositoryFiles(unittest.TestCase):
     def test_index_html_has_the_markers(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         for start, end in ((bp.BLOCK_START, bp.BLOCK_END), (bp.META_START, bp.META_END),
-                           (bp.FILTERS_START, bp.FILTERS_END)):
+                           (bp.FILTERS_START, bp.FILTERS_END), (bp.DATES_START, bp.DATES_END)):
             with self.subTest(marker=start):
                 self.assertEqual(index.count(start), 1)
                 self.assertEqual(index.count(end), 1)
@@ -451,6 +542,15 @@ class TestRepositoryFiles(unittest.TestCase):
                                          "python3 bot/scripts/build_pages.py --filters-only")
         self.assertLess(index.index(bp.FILTERS_END), index.index('<script src="script.js">'),
                         "script.js reads the filter settings, so they must come before it")
+
+    def test_index_html_dates_are_current(self):
+        index = (ROOT / "index.html").read_bytes().decode("utf-8")
+        added = bp.read_added(bp.ADDED_PATH)
+        self.assertGreater(min(added), bp.LAST_UNDATED_ID)
+        self.assertEqual(bp.replace_block(index, bp.dates_block(added), bp.DATES_START, bp.DATES_END), index,
+                         "index.html does not have the dates of bot/pages/added.jsonl: run the pages workflow")
+        self.assertLess(index.index(bp.DATES_END), index.index('<script src="script.js">'),
+                        "script.js reads the dates, so they must come before it")
 
     def test_home_description_fits_in_search_results(self):
         settings = bp.load_settings()
@@ -466,7 +566,7 @@ class TestRepositoryFiles(unittest.TestCase):
     def test_workflow_commits_the_generated_files(self):
         workflow = (ROOT / ".github/workflows/internerasmus-pages.yml").read_text(encoding="utf-8")
         self.assertIn("python3 bot/scripts/build_pages.py", workflow)
-        self.assertIn("git add -A internships sitemap.xml robots.txt index.html", workflow)
+        self.assertIn("git add -A internships sitemap.xml robots.txt index.html bot/pages\n", workflow)
         self.assertNotIn("skip netlify", workflow.lower(), "the pages commit must reach Netlify")
 
 

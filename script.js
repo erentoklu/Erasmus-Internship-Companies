@@ -922,23 +922,25 @@ const flagSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" 
 const leftArrowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>`;
 const rightArrowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
 const pinSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+const calendarSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`;
 
 
 // ==========================================
 // FİLTRELER: arama, ülke ve alan (çoklu seçim), sonuç sayısı ve seçili filtreler
 // ==========================================
-function readFilterSettings() {
-    const block = document.getElementById('filter-settings');
+// index.html'deki JSON bloklarını okur: filtre ayarları (filter-settings), eklenme günleri (added-dates)
+function readPageData(id) {
+    const block = document.getElementById(id);
     if (!block) return null;
     try {
         return JSON.parse(block.textContent);
     } catch (err) {
-        console.error('Filtre ayarları okunamadı:', err);
+        console.error(`index.html'deki ${id} bloğu okunamadı:`, err);
         return null;
     }
 }
 
-const FILTER_SETTINGS = prepareFilterSettings(readFilterSettings());
+const FILTER_SETTINGS = prepareFilterSettings(readPageData('filter-settings'));
 const searchInput = document.getElementById('search-input');
 const resultsCount = document.getElementById('results-count');
 const activeFiltersBox = document.getElementById('active-filters');
@@ -1203,6 +1205,19 @@ function cardTagsHTML(job) {
     (mainNames.length ? mainNames : splitValues(job.category)).slice(0, 2).forEach(label => add(label, 'job-category'));
     job.subcategory.concat(job.subcategory2).forEach(label => add(label, 'job-subcategory-tag'));
     return tags.length ? `<div class="job-tags">${tags.join('')}</div>` : '';
+}
+
+// Şirketin siteye eklendiği gün (id -> "2026-12-22"), index.html'deki internerasmus-dates bloğundan.
+// Ne zaman eklendiği bilinmeyen eski şirketler blokta yoktur.
+const addedDays = new Map();
+Object.entries(readPageData('added-dates') || {}).forEach(([day, ids]) => ids.forEach(id => addedDays.set(id, day)));
+
+// "Recently Added" kartındaki tarih satırı; tarihi bilinmeyen şirkette boş
+function addedDateHTML(job) {
+    const day = addedDays.get(job.id);
+    if (!day) return '';
+    const text = new Date(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    return `<div class="job-added">${calendarSVG}<span>Added <time datetime="${escapeHTML(day)}">${escapeHTML(text)}</time></span></div>`;
 }
 
 // Yeni veri gelince arama, seçili filtreler, yüklenen sayfa sayısı ve kaydırma yeri korunur
@@ -1652,6 +1667,7 @@ function renderJobs(resetPage = true) {
                 ${escapeHTML(job.company || 'UNKNOWN COMPANY')}
             </h3>
             <div class="job-location">${pinSVG}<span>${escapeHTML(job.location || 'LOCATION NOT SPECIFIED')}</span></div>
+            ${currentTab === 'newly_added' ? addedDateHTML(job) : ''}
             ${job.description ? `<p class="job-description">${escapeHTML(job.description)}</p>` : ''}
             ${cardTagsHTML(job)}
         `;
