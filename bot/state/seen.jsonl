@@ -456,3 +456,32 @@
 {"company": "Agrosensing", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; search results describe a research spin-off project at I2SysBio in Valencia.", "run_id": "51088198947", "date": "2026-12-22"}
 {"company": "Agrotan Natura", "link": "", "status": "rejected", "reason": "skipped by agent: Website agrotan.com (listed by El Referente) is blocked by a verification page (HTTP 403), so the company could not be checked.", "run_id": "51088198947", "date": "2026-12-22"}
 {"company": "AI-Driven Strategy Engine", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; the directory entry looks like a project name rather than a company.", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Ineso", "link": "https://inesocompany.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "INETI", "link": "https://www.ineti.fr/", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "INFICON", "link": "https://www.inficon.com/", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "iNGage", "link": "https://www.ingage-mems.com/", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Injectpower", "link": "https://www.injectpwr.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Innodura TB", "link": "https://www.innodura.fr/", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "INOUid", "link": "https://inouid.com/", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "INSIDIX", "link": "https://www.insidix.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "International Green Technology", "link": "https://igtech-inc.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Iridescence", "link": "https://www.iridescence-group.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Isitec International", "link": "https://isitec-international.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "ITEN", "link": "https://www.iten.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "IVèS", "link": "https://ives.fr", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kaffeine Technologies", "link": "https://www.kaffeine-tech.fr", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kairntech", "link": "https://kairntech.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kaizen Solutions", "link": "https://kaizen-solutions.net", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kalray", "link": "https://www.kalrayinc.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kaori", "link": "https://www.kaori-groupe.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kapah", "link": "https://kapah.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "KeplerTech", "link": "https://keplertech.io", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Keysom", "link": "https://keysom.io", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kibatic", "link": "https://kibatic.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Airgrup", "link": "https://www.airgrup.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Airlan", "link": "https://www.airlan.es", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Airtificial", "link": "https://airtificial.com", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Jay Electronique", "link": "https://www.conductix.fr/fr/lieux/conductix-wampfler-jay-electronique-saint-ismier-france", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Airestudio Geoinformation Technologies", "link": "https://www.airestudio.es", "status": "review", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Iroc Technologies", "link": "https://www.iroctech.com", "status": "rejected", "reason": "skipped by agent: Website down (connection refused on 2026-12-22).", "run_id": "51090761967", "date": "2026-12-22"}
+{"company": "Kiwi Precision", "link": "", "status": "rejected", "reason": "skipped by agent: Website kiwiprecision.fr returns HTTP 403, so the company could not be checked on its official site.", "run_id": "51090761967", "date": "2026-12-22"}

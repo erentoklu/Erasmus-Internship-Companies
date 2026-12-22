@@ -54,9 +54,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 5000
-  harvested: 379
-  notes: Pages 1 to 6 of 140 read via /en/empresas/page/N/. Page 6 gave 33 new, 26 with websites. Continue from page 7. Note
-    the list command with page-template starts at the given URL then page 2 so use --pages 1 per page.
+  harvested: 792
+  notes: Pages 1 to 7 of 140 read via /en/empresas/page/N/. Page 7 gave 34 new, 30 with websites. Profile links are /en/entidad/slug.
+    Continue from page 8. Use --pages 1 per page.
 - url: https://gda.cz/czech-game-development-entities
   name: Czech Game Developers Association - Game Development Entities
   country: Czechia
@@ -97,9 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 1018
-  notes: Pages 1 to 14 of 31 read. Pages 13 and 14 gave 20, all with websites, skipped schools, public bodies and consulting
-    firms. Continue from page 15.
+  harvested: 1043
+  notes: Pages 1 to 16 of 31 read. Pages 15 and 16 gave 25 new, all with websites, skipped schools, associations and a law
+    firm. Continue from page 17.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
