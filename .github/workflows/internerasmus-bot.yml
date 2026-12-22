@@ -23,10 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 0) GitHub sometimes starts a scheduled run hours late (on 21 Dec 2026 by 7.5 hours). If the bot
-  #    already ran in the last 20 hours, for example started by hand because the scheduled run was
-  #    late, the late scheduled run stops here instead of running a second time. Test runs do not
-  #    count, and if the check itself fails the bot runs as usual.
+  # 0) GitHub sometimes starts a scheduled run hours late (on 21 Dec 2026 by 7.5 hours). A scheduled
+  #    run stops here if the bot already ran in the last 20 hours (for example started by hand
+  #    because the scheduled run was late), so the bot does not run twice. Test runs do not count,
+  #    runs started by hand are never stopped, and if the check itself fails the bot runs as usual.
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5

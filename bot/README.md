@@ -205,7 +205,7 @@ kaç sayfanın dizine girdiğini gösterir.
 | Raporda "İzin verilmeyen komutlar" bölümü | Ajanlar bir komutu yazılışı yüzünden çalıştıramamış; komut bölümde yazılı. Bir kez görünmesi sorun değil, her hafta tekrar ederse ajan talimatı ya da `bot/run_agents.sh` içindeki izinler düzeltilmeli. |
 | Raporda "Apps Script güncellemesi gerekiyor" | "Apps Script'i güncelle" adımları yapılmamış ya da 9. adımda yeni sürüm dağıtılmamış. |
 | Raporda "iletişim (contacts) sütunu yok" | O şirketin satırı `contacts` sütunu olmayan bir sekmede. İstersen o sekmeye `contacts` başlıklı bir sütun ekle. |
-| Salı 06:23'te çalışma başlamadı | GitHub zamanlanmış çalışmaları yoğun saatlerde geciktirebiliyor (21 Aralık 2026'da 7,5 saat). Bir saat sonra hâlâ başlamadıysa **Actions → internErasmus bot → Run workflow** ile elle başlat. Geç gelen zamanlanmış çalışma, bot son 20 saatte zaten çalıştıysa hiçbir şey yapmadan biter (deneme çalışmaları sayılmaz). |
+| Salı 06:23'te çalışma başlamadı | GitHub zamanlanmış çalışmaları yoğun saatlerde geciktirebiliyor (21 Aralık 2026'da 7,5 saat). Bir saat sonra hâlâ başlamadıysa **Actions → internErasmus bot → Run workflow** ile elle başlat. Zamanlanmış çalışma, bot son 20 saatte zaten çalıştıysa (örneğin elle başlattıysan) hiçbir şey yapmadan biter, böylece bot iki kez çalışmaz. Deneme çalışmaları sayılmaz; elle başlattığın çalışma hiç durdurulmaz. |
 | Web uygulamasının adresi değişti | Repo → Settings → Secrets and variables → Actions → **Variables** → `SHEET_WEBAPP_URL` = yeni adres (sitedeki `script.js` de güncellenmeli). |
 
 ## Elle çalıştırma (isteğe bağlı)
