@@ -647,3 +647,47 @@
 {"company": "T.J. O’Connor & Associates", "link": "https://www.tjoc.ie", "status": "rejected", "reason": "skipped by agent: Website returns an empty page, so location and contacts could not be checked on it. The CitA profile describes a civil and structural consultancy in Sandyford, Dublin.", "run_id": "51151149897", "date": "2026-12-22"}
 {"company": "Masonry Fixing Service", "link": "https://www.masonryfixings.ie", "status": "rejected", "reason": "skipped by agent: Website could not be opened (HTTP 403), so the company could not be checked.", "run_id": "51151149897", "date": "2026-12-22"}
 {"company": "KSN", "link": "https://www.ksn.ie", "status": "rejected", "reason": "skipped by agent: Location and services could not be verified on the official site: ksn.ie pages show no readable content without JavaScript.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Nicomatic", "link": "https://www.nicomatic.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "NLOPTICS", "link": "https://nloptics.fr", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Noctix", "link": "https://www.noctix.io", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "noet-ia", "link": "https://noet-ia.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Nova Medicae", "link": "https://www.novamedicae.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "NSOC", "link": "https://nsoc.fr", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Reddy Architecture + Urbanism", "link": "https://reddyarchitecture.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "RPS", "link": "https://www.rpsgroup.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Strata", "link": "https://stratadigital.io", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "STS Group", "link": "https://stsgroup.ie", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alhambra IT", "link": "https://www.alhambrait.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Aliaxis Iberia", "link": "https://www.aliaxis.es", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Aliqindoi", "link": "https://aliqindoi.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Allora Laboratories", "link": "http://www.alloralabs.es", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "AllRead", "link": "https://www.allread.ai", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alstom", "link": "https://www.alstom.com/alstom-spain", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alter Enersun", "link": "https://www.alterenersun.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alter Technology TÜV Nord", "link": "https://semiconductor.altertechnology.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alternative Circuits", "link": "https://alternativecircuits.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Bioflytech", "link": "https://bioflytech.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Altum Sequencing", "link": "https://www.altumsequencing.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Oneex", "link": "https://www.oneex.fr", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "OneTreck", "link": "https://onetreck.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "OOrion", "link": "https://www.oorion.fr", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "OpenCaps", "link": "https://www.opencaps.io", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Optimistik", "link": "https://www.optimistik.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Optimiz Network", "link": "https://optimiz-network.fr", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Oriel", "link": "https://oriel.legal", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Orioma", "link": "https://www.orioma.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Altair Consultores Logisticos", "link": "https://altaircl.com", "status": "review", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Novilix", "link": "https://www.novilix.ai", "status": "rejected", "reason": "skipped by agent: Website is JavaScript-only: office location and contacts could not be checked on the official site. Very new startup (2025).", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Pfizer Ireland Pharmaceuticals Unlimited Company", "link": "https://www.pfizer.com", "status": "rejected", "reason": "skipped by agent: Duplicate: Pfizer is already in the bot review collection.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Seamless Aluminium", "link": "https://www.seamlessaluminium.ie", "status": "rejected", "reason": "skipped by agent: Company website returns no readable content, so details could not be checked on it. An Enterprise Ireland directory profile describes an aluminium products maker in County Donegal.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Seamus Monahan & Partners", "link": "https://smp.ie", "status": "rejected", "reason": "skipped by agent: Official website refuses automated reading (HTTP 403), so no fact could be checked on an opened page.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "ALGALASA TECNOLOGÍA Y SALUD SL", "link": "https://www.algalasa.com", "status": "rejected", "reason": "skipped by agent: Website down: connection timed out on repeated attempts.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "alGenio Markenting Online S.L", "link": "http://algenio.com", "status": "rejected", "reason": "skipped by agent: Website returns HTTP 403 with a browser verification page, so it could not be checked.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alianza de Nanotecnologia Diagnostica", "link": "http://www.antd.eu", "status": "rejected", "reason": "skipped by agent: Website returns HTTP 403 with a browser verification page, so it could not be checked.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Alimentaria Adin", "link": "https://www.adin.es/", "status": "rejected", "reason": "skipped by agent: Website returns HTTP 403 with a browser verification page, so it could not be checked.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "All World Certificación", "link": "https://awcertificacion.com", "status": "rejected", "reason": "skipped by agent: Official website disallows automated reading (robots.txt), so no fact could be checked on an opened page.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Animosa", "link": "http://www.animosa.es", "status": "rejected", "reason": "skipped by agent: Queue name ALMA E CORAXE SL; its website is an online shop for women's fashion and stationery.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Almar Consulting", "link": "https://www.almargroup.com", "status": "rejected", "reason": "skipped by agent: Official website refused the connection, so no fact could be checked on an opened page.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Aloha Cloud Consulting", "link": "http://www.alohaclouds.com", "status": "rejected", "reason": "skipped by agent: Website only shows a request verification screen, so the company could not be checked.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "ALSA", "link": "https://www.alsa.com", "status": "rejected", "reason": "skipped by agent: Official pages return no readable text, so no fact could be checked on an opened page.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "Altris", "link": "https://www.altris.ai", "status": "rejected", "reason": "skipped by agent: No office in Spain confirmed: the official site shows only a Chicago address; only the APTE directory lists Malaga TechPark.", "run_id": "51154842786", "date": "2026-12-22"}
