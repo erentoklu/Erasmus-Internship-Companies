@@ -562,3 +562,46 @@
 {"company": "MEERAI.IO", "link": "", "status": "rejected", "reason": "skipped by agent: Very young startup (2025) running a second-hand manga marketplace; the official site shows no address, so the location could not be verified (Minalogic lists Clermont-Ferrand).", "run_id": "51097394180", "date": "2026-12-22"}
 {"company": "Quantum", "link": "https://www.qinfosys.com", "status": "rejected", "reason": "skipped by agent: Cannot confirm an active Dublin office: US company, site dated 2017, Irish office shows a French phone number and all listed jobs are in Michigan.", "run_id": "51097394180", "date": "2026-12-22"}
 {"company": "Curious Dog Films", "link": "https://curiousdogfilms.com", "status": "rejected", "reason": "skipped by agent: One-person documentary company of Adrian McCarthy, who also freelances; no office address on its website.", "run_id": "51097394180", "date": "2026-12-22"}
+{"company": "MGA Technologies", "link": "https://www.mga-technologies.fr", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Micelia", "link": "https://www.micelia.fr", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Microlight3D", "link": "https://www.microlight3d.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Microoled", "link": "https://microoled.net", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Microtest", "link": "https://microtest-semi.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "MIMO Detect", "link": "https://www.mimodetect.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Mimorian", "link": "https://mimorian.co", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Moïz", "link": "https://www.moiz-eh.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Moncreno France", "link": "https://moncreno-france.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "MoonPhotonics", "link": "https://moon-photonics.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "MountAIn", "link": "https://www.mountainedge.ai", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "My Digital Buildings", "link": "https://mydigitalbuildings.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Myakiatto", "link": "https://myakiatto.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Mycronic", "link": "https://www.mycronic.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "mySmartMove", "link": "https://mysmartmove.fr", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "NanoXplore", "link": "https://nanoxplore.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "NCAB Group", "link": "https://www.ncabgroup.com/fr/", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Nellow", "link": "https://nellow.eu", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Neovision", "link": "https://neovision.fr", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "3D Design Bureau", "link": "https://3ddesignbureau.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Ardmac", "link": "https://www.ardmac.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Arup", "link": "https://www.arup.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Axiseng", "link": "https://axiseng.ie", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "C+W O’Brien Architects", "link": "https://cwoarchitects.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "CJK", "link": "https://cjkengineering.ie", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Coady Architects", "link": "https://coady.ie", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "ConTechDPD", "link": "https://contechdpd.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "DBFL Consulting Engineers", "link": "https://www.dbfl.ie", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Delap & Waller", "link": "https://delapandwaller.com", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Egis", "link": "https://www.egis-group.com/locations/europe-central-asia/ireland/egis-dublin", "status": "review", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Life 01", "link": "https://www.life-01.com", "status": "rejected", "reason": "skipped by agent: Official site describes the Element air purifier but gives no office address; location could not be verified.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Xwerx", "link": "https://www.xwerx.com", "status": "rejected", "reason": "skipped by agent: xwerx.com redirects to designengine.ie; Design Engine is already in bot review.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Merck Electronics", "link": "https://www.merckgroup.com", "status": "rejected", "reason": "skipped by agent: Official pages on merckgroup.com and emdgroup.com return HTTP 403; French office and contacts could not be verified. Worth a manual check (former Unity-SC, Grenoble area).", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Michelin", "link": "https://www.michelin.fr", "status": "rejected", "reason": "skipped by agent: michelin.fr and michelin.com return HTTP 403; nothing could be verified. Worth adding by hand.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Microworld", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load from the bot (network unreachable and timeout). Search results suggest the company is active near Grenoble, so it is worth checking by hand.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Multivalente", "link": "https://www.multivalente.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and a verification page), so activity and office could not be checked.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "MXDS", "link": "https://www.mxds.fr", "status": "rejected", "reason": "skipped by agent: Website is a one-line placeholder for a game not yet launched, with no address or contacts.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Nestore Green Technologies", "link": "https://www.nestore.ai", "status": "rejected", "reason": "skipped by agent: Website down: secure connection to nestore.ai fails.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Asgard Cleanroom Solutions", "link": "https://www.asgardcleanrooms.com", "status": "rejected", "reason": "skipped by agent: Official website returns HTTP 403 to the bot, so location and activity could not be checked there. Can be added by hand.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Burns Construction & Consulting Engineers", "link": "http://burnsconstruction.ie", "status": "rejected", "reason": "skipped by agent: Website does not load (connection reset or refused).", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "C.J. Falconer & Associates", "link": "https://www.cjfa.ie", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Cpac Modular", "link": "https://www.cpacmodular.com", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Cummins + Voortman", "link": "https://www.cvltd.ie", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
