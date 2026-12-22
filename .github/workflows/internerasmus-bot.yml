@@ -264,6 +264,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
           ROUNDS: ${{ inputs.rounds }}
           MAX_NEW: ${{ inputs.max_new }}
           AGENTS_RESULT: ${{ needs.agents.result }}

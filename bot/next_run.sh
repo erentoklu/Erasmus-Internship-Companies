@@ -8,7 +8,10 @@
 #   or the limit has not reset after about five and a half hours, the collection ends here.
 # - Anything else went wrong: the collection ends, so a fault does not repeat all day.
 #
-# Environment: REPO, ROUNDS (runs left, this one included), MAX_NEW, AGENTS_RESULT and
+# The next run goes to main once main has this feature (the pull request was merged), otherwise
+# to the branch this run came from (REF), so a collection can start before the merge.
+#
+# Environment: REPO, REF, ROUNDS (runs left, this one included), MAX_NEW, AGENTS_RESULT and
 # PUBLISH_RESULT (job results), LIMITED and WEEKLY (true/false), GH_TOKEN, and
 # CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY for the check. WAIT_SECONDS and CHECKS are for tests.
 set -euo pipefail
@@ -54,6 +57,11 @@ elif [ "${AGENTS_RESULT:-}" != "success" ] || [ "${PUBLISH_RESULT:-}" != "succes
   exit 0
 fi
 
+ref=main
+if [ "${REF:-main}" != "main" ] && ! gh api "repos/$REPO/contents/.github/workflows/internerasmus-bot.yml?ref=main" \
+    -H "Accept: application/vnd.github.raw" 2>/dev/null | grep -q "rounds:"; then
+  ref=$REF
+fi
 gh api -X POST "repos/$REPO/actions/workflows/internerasmus-bot.yml/dispatches" \
-  -f ref=main -f "inputs[rounds]=$left" -f "inputs[max_new]=${MAX_NEW:-}" -f "inputs[dry_run]=false" >/dev/null
-echo "Started the next run of the collection ($left runs left)."
+  -f "ref=$ref" -f "inputs[rounds]=$left" -f "inputs[max_new]=${MAX_NEW:-}" -f "inputs[dry_run]=false" >/dev/null
+echo "Started the next run of the collection on $ref ($left runs left)."

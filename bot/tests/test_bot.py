@@ -563,7 +563,9 @@ class TestCollection(unittest.TestCase):
         """Run bot/next_run.sh with fake gh and claude commands; return (dispatched inputs, output)."""
         bin_dir = Path(tmp) / "bin"
         bin_dir.mkdir(exist_ok=True)
-        (bin_dir / "gh").write_text('#!/bin/sh\necho "$@" >> "$FAKE_DIR/gh.log"\n')
+        (bin_dir / "gh").write_text('#!/bin/sh\necho "$@" >> "$FAKE_DIR/gh.log"\n'
+                                    'case "$*" in *contents/*) [ -n "$MAIN_HAS_ROUNDS" ] && echo "      rounds:" ;; esac\n'
+                                    'exit 0\n')
         (bin_dir / "claude").write_text('#!/bin/sh\ncat "$FAKE_DIR/probe.json"\n')
         for f in bin_dir.iterdir():
             f.chmod(0o755)
@@ -582,7 +584,12 @@ class TestCollection(unittest.TestCase):
             probe.write_text('{"type": "result", "is_error": false, "result": "OK"}')
             gh, _ = self.next_run(tmp, ROUNDS="5")
             self.assertIn("inputs[rounds]=4", gh)
-            self.assertIn("internerasmus-bot.yml/dispatches", gh)
+            self.assertIn("internerasmus-bot.yml/dispatches -f ref=main", gh)
+            # started from a branch before the merge: stay on the branch; after the merge: main
+            gh, _ = self.next_run(tmp, ROUNDS="5", REF="claude/x")
+            self.assertIn("-f ref=claude/x", gh)
+            gh, _ = self.next_run(tmp, ROUNDS="5", REF="claude/x", MAIN_HAS_ROUNDS="1")
+            self.assertIn("dispatches -f ref=main", gh)
             gh, out = self.next_run(tmp, ROUNDS="1")
             self.assertEqual(gh, "", "the last run starts nothing")
             gh, out = self.next_run(tmp, ROUNDS="5", AGENTS_RESULT="failure")
