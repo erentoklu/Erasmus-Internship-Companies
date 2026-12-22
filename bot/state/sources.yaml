@@ -215,3 +215,44 @@ sources:
   estimated_companies: 191
   harvested: 20
   notes: 20 of 191 member galleries added from larger cities, no website links on the list, rest left for a later run
+- url: https://gamedevestonia.ee/database
+  name: GameDev Estonia Studio Database
+  country: Estonia
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 60
+  harvested: 0
+  notes: Static HTML. Profile pages /database/slug/, 10 per page, game studios at /database/category/gamedev/page/N/ (43 studios,
+    plus services and outsourcing categories). The front page gamedevestonia.ee also links many studio websites directly
+- url: https://filmestonia.eu/production_companies
+  name: Film Estonia Production Companies
+  country: Estonia
+  sector: MEDIA, CREATIVE
+  status: partial
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 50
+  harvested: 31
+  notes: first 3 list pages done, further pages left
+- url: https://www.miafairbnpparibas.it/catalogo/catalogo-espositori
+  name: MIA Photo Fair Milan Exhibitors
+  country: Italy
+  sector: PHOTOGRAPHY GALLERY, PHOTOGRAPHY ORGANIZATION
+  status: done
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 100
+  harvested: 24
+  notes: Selected Italian galleries and photography organizations only, sponsors and publishers skipped. Colombari left out
+    as its email domain shows an unrelated site
+- url: https://www.ippva.com/find-a-professional-photographer-videographer
+  name: Irish Professional Photographers and Videographers Association Members
+  country: Ireland
+  sector: PHOTOGRAPHY ORGANIZATION
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 150
+  harvested: 0
+  notes: Static single page, profile pages /members/slug show an e-mail whose domain usually gives the website. Many are sole
+    freelancers, prefer commercial studios

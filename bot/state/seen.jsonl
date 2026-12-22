@@ -996,3 +996,46 @@
 {"company": "Galleria Continua", "link": "https://www.galleriacontinua.com", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out on several attempts). It may be worth checking by hand.", "run_id": "51178818146", "date": "2026-12-22"}
 {"company": "Galleria Massimo Minini", "link": "https://www.galleriaminini.it", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timed out on several attempts). It may be worth checking by hand.", "run_id": "51178818146", "date": "2026-12-22"}
 {"company": "TW Films", "link": "https://www.twfilms.ie", "status": "rejected", "reason": "skipped by agent: No sign of recent activity: site footer dated 2020 and the latest release named is from 2019. Only personal e-mails and a phone that may be a personal mobile.", "run_id": "51178818146", "date": "2026-12-22"}
+{"company": "Tallinn Postworks", "link": "https://postworks.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Galleria Raffaella De Chirico", "link": "https://www.dechiricogalleriadarte.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "TAU Visual", "link": "https://fotografi.org", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "August Rentals", "link": "https://augustrentals.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Fookus Pookus", "link": "https://fookuspookus.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Zolba Productions", "link": "https://zolba.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Widescreen Studios", "link": "https://widescreenstudios.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Vita Pictura", "link": "https://vitapictura.co", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Tier Music", "link": "https://tiermusic.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Acousmatic Film Sound", "link": "https://www.acousmaticfilmsound.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Plankfilm", "link": "https://plankfilm.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Stunts", "link": "https://www.stunts.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Stimscape", "link": "https://stimscape.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Orbital Vox Studios", "link": "https://orbital.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Location Unit", "link": "https://locationunit.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Iconstudios", "link": "https://www.iconstudios.eu", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "High Voltage", "link": "https://highvoltage.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Flink Studios", "link": "https://www.flink.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Film Audio", "link": "https://www.filmaudio.ee", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "A Pick Gallery", "link": "https://apickgallery.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Archivio Fotografico Italiano", "link": "https://www.archiviofotograficoitaliano.it", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Alberto Damian Gallery", "link": "https://www.albertodamian.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Alessia Paladini Gallery", "link": "https://www.alessiapaladinigallery.it", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Antonia Jannone Disegni di Architettura", "link": "https://www.antoniajannone.it", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "BUILDING", "link": "https://building-gallery.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Crumb Gallery", "link": "https://www.crumbgallery.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Fabbrica Eos", "link": "https://www.fabbricaeos.it", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Federico Rui Arte Contemporanea", "link": "https://www.federicorui.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Galleria 13", "link": "https://galleria13.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Galleria Gaburro", "link": "https://www.galleriagaburro.com", "status": "review", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Estonian Casting", "link": "https://estoniancasting.com", "status": "rejected", "reason": "skipped by agent: Casting agency and talent database for actors and models, treated as a recruitment type agency.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "B6 Studios", "link": "https://b6studios.ee", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve) and no other official site found.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Baltic Green Film Initiative", "link": "https://balticgreenfilm.com", "status": "rejected", "reason": "skipped by agent: Website is a single placeholder-like page about a network, with no office address, contacts or team.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Three Brothers", "link": "https://www.threebrothers.ee", "status": "rejected", "reason": "skipped by agent: Website down (HTTP 404).", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Wedia Productions", "link": "https://wedia.ee", "status": "rejected", "reason": "skipped by agent: Website shows only the company name; office location and contacts could not be checked on the official site.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Nordic Face", "link": "https://nordicface.ee", "status": "rejected", "reason": "skipped by agent: Casting and talent agency, treated like a recruitment agency.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Menufilmid", "link": "", "status": "rejected", "reason": "skipped by agent: No office city on the official site or directory profile; very small company with only a named contact e-mail.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Skycam", "link": "", "status": "rejected", "reason": "skipped by agent: Drone cinematography company in Estonia, but no office city found on the official site or directory profile.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Post Estonia", "link": "", "status": "rejected", "reason": "skipped by agent: Website postestonia.com does not resolve; described as an alliance of post-production companies.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Quartal Studio", "link": "", "status": "rejected", "reason": "skipped by agent: Website quartalstudio.com is broken and shows only PHP warnings.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Jams Foley", "link": "https://jamsfoley.com", "status": "rejected", "reason": "skipped by agent: Personal page of a single freelance foley artist", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Agency Icon", "link": "https://agencyicon.com", "status": "rejected", "reason": "skipped by agent: Model and casting agency, treated like a recruitment agency.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Galleria Valeria Bella", "link": "https://www.valeriabella.com/it", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so location and activity could not be checked on the official site.", "run_id": "51183441791", "date": "2026-12-22"}
