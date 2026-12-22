@@ -605,3 +605,45 @@
 {"company": "C.J. Falconer & Associates", "link": "https://www.cjfa.ie", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
 {"company": "Cpac Modular", "link": "https://www.cpacmodular.com", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
 {"company": "Cummins + Voortman", "link": "https://www.cvltd.ie", "status": "rejected", "reason": "skipped by agent: Website could not be checked: it returns HTTP 403 and shows only a request verification page.", "run_id": "51148726516", "date": "2026-12-22"}
+{"company": "Napletsys", "link": "https://www.napletsys.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "ENGDOC", "link": "https://engdoc.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "EPS Group", "link": "https://epswater.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Evercam", "link": "https://www.evercam.com/ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Garland", "link": "https://www.garlandconsultancy.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Henry J Lyons", "link": "https://henryjlyons.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "IES", "link": "https://www.iesve.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Jones Engineering Group", "link": "https://joneseng.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Kosmos", "link": "https://kosmos.company", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Hyceon", "link": "https://hyceon.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "MCORM", "link": "https://mcorm.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "MGM Partnership", "link": "https://www.mgmpartnership.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "MPA Consulting Engineers", "link": "https://mpa.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Mulcahy McDonagh and Partners", "link": "https://mmp.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "O'Mahony Pike Architects", "link": "https://omahonypike.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "OBFA Architects", "link": "https://www.obfa.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "OSENG", "link": "https://oseng.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "PJ Hegarty", "link": "https://www.pjhegarty.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "ArcDox", "link": "https://www.arcdox.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "NT2I", "link": "https://nt2i.fr", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Numerisat", "link": "https://numerisat.fr", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "O-TECHNO", "link": "https://o-techno.com/en/", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Omundu", "link": "https://www.omundu.ai", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "OneOrtho Medical", "link": "https://oneortho-medical.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Varming Consulting Engineers", "link": "https://www.varming.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Welltec", "link": "https://www.welltec.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Winthrop Technologies", "link": "https://winthrop.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "King & Moffatt", "link": "https://kingmoffatt.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Pfizer", "link": "https://www.pfizer.ie", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "PUNCH Consulting Engineers", "link": "https://punchconsulting.com", "status": "review", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Malone O’Regan Consulting Engineers", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load: maloneoregan.ie timed out on repeated tries, so nothing could be checked on the official site. The firm appears active, worth a manual check.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Murphy Geospatial", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load: the certificate of murphygs.ie has expired. Search results show an active surveying company in Kilcullen, so it is worth a manual check.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Pinnacle Infotech", "link": "", "status": "rejected", "reason": "skipped by agent: No office in Ireland found: the official contact page lists only the headquarters in Durgapur, India.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "FABRIK 38", "link": "", "status": "rejected", "reason": "skipped by agent: No official website found: fabrik38.fr did not load and fabrik38.com is a site under construction page.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Airmoney (El Cubo)", "link": "", "status": "rejected", "reason": "skipped by agent: No official website found. The APTE profile gives no link or description, airmoney.es is blocked by robots.txt and airmoney.io did not load.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "AIRPRIM ISLA", "link": "", "status": "rejected", "reason": "skipped by agent: No official website found. The APTE profile gives only an address in San Jose de la Rinconada and the aeronautical sector.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "AKRIBEA 6174 S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Website not loading: akribea.com has a certificate mismatch and returns HTTP 403 over http, so it could not be confirmed as the company site.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "ALETA AZUL CAPITAL SL", "link": "", "status": "rejected", "reason": "skipped by agent: No official website or activity description found.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Obo World", "link": "https://obo-world.com/vitrine/", "status": "rejected", "reason": "skipped by agent: Website does not load: TLS certificate verification fails.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "T.J. O’Connor & Associates", "link": "https://www.tjoc.ie", "status": "rejected", "reason": "skipped by agent: Website returns an empty page, so location and contacts could not be checked on it. The CitA profile describes a civil and structural consultancy in Sandyford, Dublin.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "Masonry Fixing Service", "link": "https://www.masonryfixings.ie", "status": "rejected", "reason": "skipped by agent: Website could not be opened (HTTP 403), so the company could not be checked.", "run_id": "51151149897", "date": "2026-12-22"}
+{"company": "KSN", "link": "https://www.ksn.ie", "status": "rejected", "reason": "skipped by agent: Location and services could not be verified on the official site: ksn.ie pages show no readable content without JavaScript.", "run_id": "51151149897", "date": "2026-12-22"}

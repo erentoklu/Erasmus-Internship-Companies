@@ -97,8 +97,8 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 2135
-  notes: pages 19 and 20 of 31 read, continue from page 21
+  harvested: 2150
+  notes: pages 19 to 21 of 31 read, continue from page 22 using /annuaire/page/N/ addresses
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
@@ -146,10 +146,10 @@ sources:
   name: CitA Construction IT Alliance Members
   country: Ireland
   sector: Architecture, Engineering, Software
-  status: partial
+  status: done
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 100
-  harvested: 39
-  notes: 40 of 93 members processed, state bodies, universities and most builders left out, remaining members on pages 4 to
-    5 for a later run
+  harvested: 92
+  notes: All 5 pages of 93 members read, state bodies, universities, institutes and pure builders left out. Woods Ps Engineering
+    skipped, no working website found
