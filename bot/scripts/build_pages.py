@@ -374,9 +374,10 @@ def find_city(location: str, settings: Settings) -> str:
 
 
 def parse_company(row: dict, settings: Settings) -> Company | None:
+    """None for a row that is not on the site: the main page lists only the rows whose tab cell says
+    "cold" (listedCompanies() in script.js), so an empty tab does not count here either."""
     name = clean(row.get("company"))
-    tab = clean(row.get("tab")).lower()
-    if not name or (tab and tab != "cold"):
+    if not name or clean(row.get("tab")).lower() != "cold":
         return None
     raw_id = clean(row.get("id"))
     location = clean(row.get("location"))

@@ -112,6 +112,51 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(out["link"], list(self.LINKS.values()) + [""])
 
 
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestCompanyCount(unittest.TestCase):
+    """The number in the header is the number of companies in the list, whatever else is in the sheet."""
+
+    @staticmethod
+    def sheet(companies: int, tab: str = "cold") -> list[dict]:
+        rows = [{"id": i, "company": f"Company {i}", "location": "Berlin, Germany", "category": "SOFTWARE",
+                 "tab": tab, "link": "https://example.com"} for i in range(1, companies + 1)]
+        # rows the owner has not finished: a note with a link, a company without its tab, blank rows
+        rows.append({"id": companies + 1, "company": "Look at this one", "tab": "", "link": "https://example.com"})
+        rows.append({"id": companies + 2, "company": "Half Done", "location": "Berlin, Germany", "tab": ""})
+        rows += [{"id": companies + 3 + i, "company": "", "location": "", "tab": ""} for i in range(10)]
+        return rows
+
+    def visit(self, rows: list[dict], cache: list[dict] | None = None) -> dict:
+        result = subprocess.run(["node", str(Path(__file__).with_name("site_harness.js"))],
+                                input=json.dumps({"rows": rows, "cache": cache}), capture_output=True,
+                                text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = json.loads(result.stdout)
+        self.assertEqual(out["errors"], [])
+        return out
+
+    def test_unfinished_rows_are_not_counted(self):
+        out = self.visit(self.sheet(1003))
+        self.assertEqual(out["list"], "1,003 companies")
+        self.assertEqual(out["header"], "(1,003)")
+        self.assertEqual(out["analytics"], "ALL COMPANIES (1,003)")
+
+    def test_unfinished_rows_are_not_recently_added(self):
+        self.assertEqual(self.visit(self.sheet(60))["recent"], "60 companies, newest first")
+
+    def test_space_or_capitals_in_the_tab_cell(self):
+        out = self.visit(self.sheet(60, tab=" Cold "))
+        self.assertEqual((out["header"], out["list"]), ("(60)", "60 companies"))
+
+    def test_returning_visitor(self):
+        """The list saved by an earlier visit has the unfinished rows too; then the owner finishes one."""
+        rows = self.sheet(60)
+        rows[61]["tab"] = "cold"
+        out = self.visit(rows, cache=self.sheet(60))
+        self.assertEqual(out["cached"], {"header": "(60)", "list": "60 companies"})
+        self.assertEqual((out["header"], out["list"]), ("(61)", "61 companies"))
+
+
 class TestSearchConsole(unittest.TestCase):
     def test_google_verification_file_is_kept(self):
         """Google Search Console checks this file now and then; without it the site loses its verification."""

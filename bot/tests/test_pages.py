@@ -97,6 +97,7 @@ def sample_rows() -> list[dict]:
             description='Writes "quotes" & <b>tags</b>.'),
         row(37, "", "Berlin, Germany", "SOFTWARE"),
         {"id": 38, "company": "Hidden Row", "location": "Berlin, Germany", "category": "SOFTWARE", "tab": "about"},
+        {"id": 39, "company": "Unfinished Row", "location": "Berlin, Germany", "category": "SOFTWARE", "tab": ""},
     ]
     return rows
 
@@ -201,6 +202,7 @@ class TestCompanies(unittest.TestCase):
         names = [c.name for c in bp.load_companies(sample_rows(), self.settings)]
         self.assertNotIn("", names)
         self.assertNotIn("Hidden Row", names)
+        self.assertNotIn("Unfinished Row", names)  # not in the list of the main page either
         self.assertIn("Valley Corp", names)
 
     def test_text_cleanup(self):

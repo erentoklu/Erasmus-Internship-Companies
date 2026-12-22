@@ -1009,21 +1009,24 @@ function filtersActive() {
     return searchInput.value.trim() !== '' || filterState.location.selected.size > 0 || filterState.field.selected.size > 0;
 }
 
+// Sitede listelenen şirketler: "tab" sütununda cold yazan satırlar. Tablodaki boş ya da yarım kalmış
+// satırlar girmez. Üstteki sayı, listeler, filtreler ve Analytics hep bunları sayar (jobsData.length değil);
+// /internships/ sayfaları da aynı kuralı kullanır (build_pages.py, parse_company()).
+function listedCompanies() {
+    return jobsData.filter(job => job.tab === 'cold');
+}
+
 // Açık sekmedeki şirketler (arama ve filtrelerden önce)
 function jobsInTab() {
     if (currentTab === 'kaydedilenler') return jobsData.filter(job => savedJobs.includes(job.id));
-    if (currentTab === 'newly_added') {
-        return jobsData.filter(job => job.tab !== 'about' && job.tab !== 'analytics' && job.tab !== 'recommendations');
-    }
-    return jobsData.filter(job => job.tab === currentTab);
+    return listedCompanies();
 }
 
 // Ülke ve alan listeleri: sayılar tablodaki şirketlerden, şirketi olmayan seçenek gösterilmez
 function rebuildFilterOptions() {
     const countryCounts = new Map();
     const fieldCounts = new Map();
-    jobsData.forEach(job => {
-        if (job.tab !== 'cold') return;
+    listedCompanies().forEach(job => {
         job.countries.forEach(name => countryCounts.set(name, (countryCounts.get(name) || 0) + 1));
         job.fields.forEach(slug => fieldCounts.set(slug, (fieldCounts.get(slug) || 0) + 1));
     });
@@ -1243,13 +1246,6 @@ let fakeAnimationReqId = null;
 let realAnimationReqId = null;
 let isFakeAnimating = false;
 
-function updateCompaniesCount() {
-    if (isFakeAnimating || realAnimationReqId) return; 
-    if (companiesCount) {
-        companiesCount.textContent = `(${jobsData.length})`;
-    }
-}
-
 function startFakeAnimation(start, fakeTarget, duration = 8000) {
     isFakeAnimating = true;
     let startTimestamp = null;
@@ -1263,7 +1259,7 @@ function startFakeAnimation(start, fakeTarget, duration = 8000) {
         currentDisplayedCount = Math.floor(easeOut * (fakeTarget - start) + start);
         
         if (companiesCount) {
-            companiesCount.innerHTML = `(${currentDisplayedCount}) <span style="display:inline-block; font-size:0.75rem; color:var(--accent-text); animation: spin 1s linear infinite;">⏳</span>`;
+            companiesCount.innerHTML = `(${formatCount(currentDisplayedCount)}) <span style="display:inline-block; font-size:0.75rem; color:var(--accent-text); animation: spin 1s linear infinite;">⏳</span>`;
         }
         
         if (progress < 1) {
@@ -1295,7 +1291,7 @@ function finishAnimationToReal(realTarget) {
         currentDisplayedCount = Math.floor(easeOut * (realTarget - start) + start);
         
         if (companiesCount) {
-            companiesCount.innerHTML = `(${currentDisplayedCount}) <span style="display:inline-block; font-size:0.75rem; color:var(--accent-text); animation: spin 1s linear infinite;">⏳</span>`;
+            companiesCount.innerHTML = `(${formatCount(currentDisplayedCount)}) <span style="display:inline-block; font-size:0.75rem; color:var(--accent-text); animation: spin 1s linear infinite;">⏳</span>`;
         }
         
         if (progress < 1) {
@@ -1304,7 +1300,7 @@ function finishAnimationToReal(realTarget) {
             realAnimationReqId = null;
             currentDisplayedCount = realTarget;
             if (companiesCount) {
-                companiesCount.textContent = `(${realTarget})`;
+                companiesCount.textContent = `(${formatCount(realTarget)})`;
             }
         }
     };
@@ -1329,8 +1325,8 @@ async function fetchJobs() {
 
     if (parsedCache) {
         currentDisplayedCount = 50;
-        finishAnimationToReal(parsedCache.length);
         setJobs(parsedCache, true);
+        finishAnimationToReal(listedCompanies().length);
     } else {
         currentDisplayedCount = 50;
         startFakeAnimation(50, 1783, 8000); 
@@ -1362,7 +1358,7 @@ async function fetchJobs() {
                 category: job.category ? String(job.category).toUpperCase() : '',
                 subcategory: job.subcategory ? String(job.subcategory).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
                 subcategory2: job.subcategory2 ? String(job.subcategory2).toUpperCase().split(',').map(s => s.trim()).filter(s => s) : [],
-                tab: job.tab ? String(job.tab).toLowerCase() : '',
+                tab: job.tab ? String(job.tab).trim().toLowerCase() : '',
                 description: job.description ? toSentenceCase(String(job.description)) : '',
                 requirements: job.requirements ? toSentenceCase(String(job.requirements)) : '',
                 contact: (job.contacts || job.contact) ? String(job.contacts || job.contact) : '', 
@@ -1379,12 +1375,14 @@ async function fetchJobs() {
 
         // Tablo değiştiyse (ya da sayfada örnek satırlar varsa) liste yenilenir. Arama kutusundaki yazı,
         // seçili filtreler ve yüklenen sayfalar korunur, yani tablo gelmeden yazılan arama da uygulanır.
+        const cachedCount = parsedCache ? listedCompanies().length : null;
         if (!parsedCache || freshData !== cachedData) {
             setJobs(formattedData, true);
         }
 
-        if (!parsedCache || jobsData.length !== parsedCache.length) {
-            finishAnimationToReal(jobsData.length);
+        const freshCount = listedCompanies().length;
+        if (freshCount !== cachedCount) {
+            finishAnimationToReal(freshCount);
         }
         
     } catch (error) {
@@ -1397,7 +1395,7 @@ async function fetchJobs() {
             `;
         }
         if (!parsedCache) {
-            finishAnimationToReal(jobsData.length);
+            finishAnimationToReal(listedCompanies().length);
             showJobs(true);
         }
     }
@@ -1469,7 +1467,7 @@ function renderJobs(resetPage = true) {
                 });
             }
         } else if (currentTab === 'analytics') {
-            const totalCompanies = jobsData.length;
+            const companies = listedCompanies();
             const savedJobsData = jobsData.filter(job => savedJobs.includes(job.id));
             const savedCountTotal = savedJobsData.length;
             
@@ -1497,8 +1495,8 @@ function renderJobs(resetPage = true) {
                 return Object.entries(counts).sort((a, b) => b[1] - a[1]);
             };
 
-            const allLocData = getCountryCounts(jobsData);
-            const allCatData = getFixedCategoryCounts(jobsData);
+            const allLocData = getCountryCounts(companies);
+            const allCatData = getFixedCategoryCounts(companies);
             const savedLocData = getCountryCounts(savedJobsData);
             const savedCatData = getFixedCategoryCounts(savedJobsData);
 
@@ -1508,7 +1506,7 @@ function renderJobs(resetPage = true) {
                     
                     <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
                         <div style="flex: 1; min-width: 300px; background: var(--box-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
-                            <h3 style="color: var(--accent-text); margin-bottom: 1.5rem; text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">ALL COMPANIES (${totalCompanies})</h3>
+                            <h3 style="color: var(--accent-text); margin-bottom: 1.5rem; text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">ALL COMPANIES (${formatCount(companies.length)})</h3>
                             <div style="margin-bottom: 2.5rem;">
                                 <h4 style="text-align: center; color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem; font-weight: 500;">COMPANIES BY COUNTRY</h4>
                                 <canvas id="chart-all-loc"></canvas>
