@@ -30,6 +30,8 @@ Subagents (call them with the Agent tool):
 Scripts you may run yourself (always as `python3 bot/scripts/NAME.py ...`):
 `stats.py coverage|categories|subcategories|lookup`, `sources.py list`, `backlog.py count|take`,
 `validate.py check|gate`, `upkeep.py status|check`, `page.py` for a quick look at a page.
+Run each as one plain command on one line: pipes, redirects, chained commands, `for` loops and
+`cd` are refused. `page.py` takes up to 5 URLs and `stats.py lookup` several names in one call.
 
 ## Plan
 

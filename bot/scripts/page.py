@@ -2,6 +2,9 @@
 """Read a web page politely and print what the agents need.
 
   page.py URL                      readable text (title, description, body text)
+  page.py URL1 URL2 ...            several pages in one call, one after the other (up to 5,
+                                   2,500 characters each unless --max-chars says otherwise);
+                                   works with every mode below
   page.py URL --offset 6000        next part of a long page
   page.py URL --links [--internal|--external] [--match REGEX]
   page.py URL --contact            e-mails, phones, address lines and careers links
@@ -32,6 +35,8 @@ from common import USER_AGENT, WORK, is_role_email, registrable_domain
 
 MAX_BYTES = 3_000_000
 TIMEOUT = 25
+MAX_URLS = 5          # several URLs in one call (agents may not write shell loops)
+MULTI_BUDGET = 90     # seconds: no further URL is started after this, so one call stays short
 HOST_GAP_SECONDS = 1.5
 
 CONTACT_RE = re.compile(
@@ -450,7 +455,7 @@ def mode_raw(url, args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("url")
+    ap.add_argument("url", nargs="+", help=f"one URL, or up to {MAX_URLS} read one after the other")
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--links", action="store_true")
     group.add_argument("--contact", action="store_true")
@@ -460,26 +465,44 @@ def main():
     ap.add_argument("--match", help="with --links: regex on URL or link text")
     ap.add_argument("--max-links", type=int, default=400)
     ap.add_argument("--max-pages", type=int, default=4, help="with --contact: extra pages to read")
-    ap.add_argument("--max-chars", type=int, default=6000)
+    ap.add_argument("--max-chars", type=int, help="text per page (default 6000, or 2500 with several URLs)")
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    url = args.url.strip()
-    if "://" not in url:
-        url = "https://" + url
-    try:
-        if args.links:
-            mode_links(url, args)
-        elif args.contact:
-            mode_contact(url, args)
-        elif args.raw:
-            mode_raw(url, args)
-        else:
-            mode_text(url, args)
-    except FetchError as exc:
-        print(f"FETCH FAILED: {exc}")
-        return 3
-    return 0
+    urls = [u.strip() for u in args.url if u.strip()]
+    if not urls:
+        ap.error("give a URL")
+    if len(urls) > MAX_URLS:
+        ap.error(f"at most {MAX_URLS} URLs in one call; call again for the rest")
+    several = len(urls) > 1
+    if args.max_chars is None:
+        args.max_chars = 2500 if several else 6000
+    deadline = time.monotonic() + MULTI_BUDGET
+    failed = 0
+    for i, url in enumerate(urls):
+        if "://" not in url:
+            url = "https://" + url
+        if several and not args.json:
+            print(("\n" if i else "") + f"=== {url}")
+        if i and time.monotonic() > deadline:
+            failed += 1
+            print(json.dumps({"url": url, "error": "time limit"}) if args.json
+                  else "NOT READ (time limit): call page.py again for this URL")
+            continue
+        try:
+            if args.links:
+                mode_links(url, args)
+            elif args.contact:
+                mode_contact(url, args)
+            elif args.raw:
+                mode_raw(url, args)
+            else:
+                mode_text(url, args)
+        except FetchError as exc:
+            failed += 1
+            print(json.dumps({"url": url, "error": str(exc)}, ensure_ascii=False) if args.json and several
+                  else f"FETCH FAILED: {exc}")
+    return 3 if failed == len(urls) else 0
 
 
 if __name__ == "__main__":
