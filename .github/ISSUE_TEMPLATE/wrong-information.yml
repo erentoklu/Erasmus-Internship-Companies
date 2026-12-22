@@ -1,0 +1,33 @@
+name: Report wrong or outdated information
+description: A company on internerasmus.com with a broken link, an old address or another mistake
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: The name as it appears on internerasmus.com
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - Website link
+        - Contact details
+        - Location
+        - Field or description
+        - The company has closed
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct?
+      description: A link to the page that shows it helps. Issues are public, so please leave out names, personal email addresses and phone numbers.
+    validations:
+      required: true

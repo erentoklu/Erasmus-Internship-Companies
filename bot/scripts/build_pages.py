@@ -15,6 +15,8 @@ engine sees an almost empty page. This script writes the same companies into sta
                                              between the internerasmus-filters markers,
                                              the dates of the "Recently Added" cards between the
                                              internerasmus-dates markers
+  README.md                                  the countries and fields between the internerasmus-readme
+                                             markers, for visitors on GitHub
   bot/pages/added.jsonl                      the day each company was added, kept from run to run
 
 Usage (after python3 bot/scripts/fetch_live.py):
@@ -61,6 +63,8 @@ FILTERS_ID = "filter-settings"  # script.js reads the JSON in <script type="appl
 DATES_START = "<!-- internerasmus-dates:start"
 DATES_END = "<!-- internerasmus-dates:end -->"
 DATES_ID = "added-dates"
+README_START = "<!-- internerasmus-readme:start"
+README_END = "<!-- internerasmus-readme:end -->"
 # Companies 1 to 1783 were on the site before the days were kept. Nobody wrote down when they were added,
 # so they get no date.
 LAST_UNDATED_ID = 1783
@@ -925,9 +929,27 @@ def dates_block(added: dict[int, dict]) -> list[str]:
             *[row + "," for row in rows[:-1]], *rows[-1:], "}", "</script>"]
 
 
+def readme_block(plan: Plan, day: dt.date) -> list[str]:
+    """Markdown for README.md, between the internerasmus-readme markers: links to the page of every
+    country and field, the largest first. day: the day the pages last changed."""
+    s = plan.settings
+
+    def links(pages: dict[str, Page], name) -> str:
+        ranked = sorted(pages.values(), key=lambda p: (-len(p.companies), name(p)))
+        return " · ".join(f"[{name(p)}]({s.url(p.path)}) ({fmt(len(p.companies))})" for p in ranked)
+
+    return ["",
+            f"**{fmt(len(plan.companies))} companies**, last updated on {human_date(day)}.",
+            "",
+            f"**By country:** {links(plan.countries, lambda p: p.country.name)}",
+            "",
+            f"**By field:** {links(plan.fields, lambda p: p.field.name)}",
+            ""]
+
+
 def replace_block(text: str, lines: list[str], start_marker: str = BLOCK_START,
                   end_marker: str = BLOCK_END) -> str | None:
-    """index.html with new lines between the markers, keeping its line endings and indent."""
+    """The file with new lines between the markers, keeping its line endings and indent."""
     start = text.find(start_marker)
     end = text.find(end_marker)
     if start < 0 or end < 0 or end < start:
@@ -961,6 +983,8 @@ class Result:
     filters_missing_markers: bool = False
     dates_updated: bool = False
     dates_missing_markers: bool = False
+    readme_updated: bool = False
+    readme_missing_markers: bool = False
 
 
 def generated_pages(out_dir: Path) -> list[Path]:
@@ -1058,6 +1082,19 @@ def build(plan: Plan, root: Path, today: dt.date, *, write: bool, allow_shrink: 
             result.written.append("index.html")
             if write:
                 index.write_bytes(new.encode("utf-8"))
+
+    readme = root / "README.md"
+    if readme.exists():
+        raw = readme.read_bytes().decode("utf-8")
+        day = dt.date.fromisoformat(max(dates.values()))
+        new = replace_block(raw, readme_block(plan, day), README_START, README_END)
+        if new is None:
+            result.readme_missing_markers = True
+        elif new != raw:
+            result.readme_updated = True
+            result.written.append("README.md")
+            if write:
+                readme.write_bytes(new.encode("utf-8"))
     return result
 
 
@@ -1125,6 +1162,11 @@ def report(plan: Plan, result: Result, write: bool) -> str:
                      "güncellenmedi.")
     elif result.dates_updated:
         lines.append("- \"Recently Added\" kartlarındaki tarihler güncellendi.")
+    if result.readme_missing_markers:
+        lines.append("- UYARI: README.md'de internerasmus-readme işaretleri yok, GitHub'daki ülke ve alan "
+                     "bağlantıları güncellenmedi.")
+    elif result.readme_updated:
+        lines.append("- GitHub'daki README'nin ülke ve alan bağlantıları güncellendi.")
     if len(result.description) > DESCRIPTION_MAX:
         lines.append(f"- UYARI: ana sayfanın açıklaması {len(result.description)} karakter; Google yaklaşık "
                      f"{DESCRIPTION_MAX} karakterden sonrasını keser. Kısaltmak için: bot/pages.yaml → "
