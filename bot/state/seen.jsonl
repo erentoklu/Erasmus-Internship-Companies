@@ -426,3 +426,33 @@
 {"company": "Fluidy", "link": "https://www.fluidy.fr", "status": "rejected", "reason": "skipped by agent: Location not verifiable: the official website shows no address.", "run_id": "51086932351", "date": "2026-12-22"}
 {"company": "FOREIS", "link": "https://www.foreis.fr", "status": "rejected", "reason": "skipped by agent: Endowment fund that supports microelectronics start-ups, not a company offering internship work.", "run_id": "51086932351", "date": "2026-12-22"}
 {"company": "Framatome", "link": "https://www.framatome.com", "status": "rejected", "reason": "skipped by agent: Not verified: framatome.com returns HTTP 403 to the bot, so location and contacts could not be checked. Large nuclear engineering company worth adding by hand; its official career po", "run_id": "51086932351", "date": "2026-12-22"}
+{"company": "Ginger BURGEAP", "link": "https://www.ginger-burgeap.com/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Gleam", "link": "https://www.gleamflow.fr", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "G2M", "link": "https://g2m-ai.com/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Golana Computing", "link": "https://www.golana.fr/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Goodfloow", "link": "https://www.goodfloow.com/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Doliam", "link": "https://doliam.fr/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Hemera", "link": "https://www.hemera.fr/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "SEALS", "link": "https://www.seals.co", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Holoprods", "link": "https://www.holoprods.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "HORIBA France", "link": "https://www.horiba.com/fra/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Hprobe", "link": "https://www.hprobe.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Huawei Technologies France", "link": "https://www.huawei.com/fr/", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Hummink", "link": "https://hummink.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Hurence", "link": "https://hurence.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "IALab", "link": "https://ia-lab.fr", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "ICOSA", "link": "https://icosa-group.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "ID4US", "link": "https://www.id4us.fr", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Ideee", "link": "https://ideee.fr", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Idyllic Technology", "link": "https://www.idyllic.technology", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "IFOTEC", "link": "https://www.ifotec.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "iMIND", "link": "https://www.imind-ai.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "In&motion", "link": "https://www.inemotion.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Inceptive", "link": "https://inceptive.tech", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Cycubix", "link": "https://www.cycubix.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "IDEMIA StarChip", "link": "https://www.idemia.com", "status": "review", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "HEIDENHAIN", "link": "", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403), so the French office address and contacts could not be verified. Worth adding by hand.", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Agropecuaria del Pirineo", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; directory listings describe a pig farming business.", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Agrosensing", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; search results describe a research spin-off project at I2SysBio in Valencia.", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "Agrotan Natura", "link": "", "status": "rejected", "reason": "skipped by agent: Website agrotan.com (listed by El Referente) is blocked by a verification page (HTTP 403), so the company could not be checked.", "run_id": "51088198947", "date": "2026-12-22"}
+{"company": "AI-Driven Strategy Engine", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; the directory entry looks like a project name rather than a company.", "run_id": "51088198947", "date": "2026-12-22"}

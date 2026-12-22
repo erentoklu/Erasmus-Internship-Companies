@@ -97,9 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 998
-  notes: Pages 1 to 12 of 31 read. Pages 11 and 12 gave 24, skipped consulting firms, a school, a local authority and an investor
-    club. FABRIK 38 added without website. Continue from page 13.
+  harvested: 1018
+  notes: Pages 1 to 14 of 31 read. Pages 13 and 14 gave 20, all with websites, skipped schools, public bodies and consulting
+    firms. Continue from page 15.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
@@ -119,9 +119,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 150
-  harvested: 111
-  notes: 23 more Irish member IT and security firms added, 54 from this list in total. Some smaller members left. Cybralytix
-    and CyCubix profiles resolve to the footer credit link, their real sites need checking
+  harvested: 223
+  notes: CyCubix added with its real site. Members page returned HTTP 403 and a verification screen so remaining members were
+    not read. Cybralytix site cybralytix.com was unreachable and still needs checking. Retry later.
 - url: https://portershed.com/portershed-members
   name: PorterShed Members Galway
   country: Ireland
