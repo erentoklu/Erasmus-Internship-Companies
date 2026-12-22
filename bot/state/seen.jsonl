@@ -1072,3 +1072,37 @@
 {"company": "AARCH - Alfieri Architettura", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (connection refused).", "run_id": "51186369411", "date": "2026-12-22"}
 {"company": "Alvisi Kirimoto", "link": "https://www.alvisikirimoto.it", "status": "rejected", "reason": "skipped by agent: Official site returned no description, address or e-mail to the page tools, so location and field could not be checked there. Third-party listings place the studio in Rome; worth a m", "run_id": "51186369411", "date": "2026-12-22"}
 {"company": "Gap Architetti Associati", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: gap-architettura.it does not resolve, with or without www.", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Migliore + Servetto Architects", "link": "https://architettimiglioreservetto.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "One Works", "link": "https://www.one-works.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Openfabric", "link": "https://www.openfabric.eu", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Park Associati", "link": "https://parkassociati.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Peia Associati", "link": "https://www.peiaassociati.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Pica Ciamarra Associati", "link": "https://www.pcaint.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Piuarch", "link": "https://piuarch.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Politecnica", "link": "https://www.politecnica.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Schiattarella Associati", "link": "https://www.schiattarella.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Settanta7", "link": "https://settanta7.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "stARTT", "link": "https://www.startt.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Stefano Boeri Architetti", "link": "https://www.stefanoboeriarchitetti.net", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Tectoo", "link": "https://tectoo.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "WiP Architetti", "link": "https://www.wiparchitetti.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Zamboni Associati Architettura", "link": "https://www.zamboniassociati.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Silmviburlane", "link": "http://silmviburlane.ee", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "AVP Stuudio", "link": "https://avpstuudio.ee", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "AJ Electric", "link": "https://ajelectric.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Alberta Group", "link": "https://alberta.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Alter Domus", "link": "https://alterdomus.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Bortex", "link": "https://bortexgroupholdings.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "E.J. Busuttil", "link": "https://www.ejbusuttil.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Fino", "link": "https://fino.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Forestals", "link": "https://forestals.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "PISEO", "link": "https://piseo.fr", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Piwio", "link": "https://www.piwio.fr", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Pixfield", "link": "https://www.pixfield.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Lexip", "link": "https://www.lexip.co", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Avenue 77", "link": "https://avenue77.com.mt", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so nothing could be checked.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Bank of Valletta", "link": "https://www.bov.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so nothing could be checked. Large Maltese bank, may be worth adding by hand.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "BT Commercial", "link": "https://btmalta.com", "status": "rejected", "reason": "skipped by agent: Official website returns HTTP 403, so details could not be checked. Appears to be an air conditioning company; worth a manual look.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Busy Bee", "link": "https://busybee.com.mt/", "status": "rejected", "reason": "skipped by agent: Food business centred on coffee shops, catering and a cake shop.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "PwC Malta", "link": "https://www.pwc.com/mt", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Large firm in Qormi with student programmes according to search results; worth adding by hand.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Misco", "link": "https://miscomalta.com", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Search results describe a Maltese research and consulting firm; worth checking by hand.", "run_id": "51188273804", "date": "2026-12-22"}

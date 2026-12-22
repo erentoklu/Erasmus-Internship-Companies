@@ -297,3 +297,26 @@ sources:
   harvested: 19
   notes: Single page read. 19 companies with website links added, The Quad skipped as name already known. Public bodies and
     members without a website link left out
+- url: https://www.adcv.com/miembros
+  name: ADCV Valencian Designers Association Members
+  country: Spain
+  sector: DESIGN
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 180
+  harvested: 0
+  notes: 'Static single page, member names link straight to their websites (page.py --links). Many are individuals: skip LinkedIn,
+    Behance, Instagram and Drive links and students, prefer studios with their own domain. Sponsor logos at the end are mostly
+    manufacturers and schools'
+- url: https://www.100archive.com/community
+  name: 100 Archive Design Workplaces
+  country: Ireland
+  sector: DESIGN
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 250
+  harvested: 0
+  notes: 'Static. Workplaces list is in the second half of the page text (page.py --offset 11000). Profiles /workplaces/slug
+    (e.g. /workplaces/detail-design-studio) link the website and often an e-mail. page.py --links stops at 400 links by default,
+    use --match /workplaces/ to get the profiles. Mostly Irish studios, but some are abroad, closed, in-house teams or individuals:
+    check location'
