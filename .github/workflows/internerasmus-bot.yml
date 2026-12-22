@@ -1,5 +1,5 @@
 # internErasmus bot: every Tuesday morning it finds new companies, checks them and writes them
-# to Google Sheets. Setup guide: bot/README.md
+# to Google Sheets.
 name: internErasmus bot
 # Test runs ("Deneme") are marked in the run list, so the check below can leave them out.
 # Runs of a collection show how many runs are left.
@@ -227,7 +227,9 @@ jobs:
         run: |
           git config user.name "internerasmus-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bot/state bot/runs
+          # Run reports stay out of the repository: they are on the run's summary page.
+          git rm -r -q --cached --ignore-unmatch bot/runs
+          git add bot/state
           if git diff --cached --quiet; then
             echo "nothing to save"
             exit 0

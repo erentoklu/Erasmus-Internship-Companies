@@ -5,8 +5,10 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
 (`SHEET_URL`) that reads a Google Sheet. The owner edits the sheet by hand.
 
 - `bot/` holds the weekly update bot: Claude Code subagents in `.claude/agents/`, helper scripts in
-  `bot/scripts/`, settings in `bot/config.yaml`, data rules in `bot/DATA_RULES.md`, setup guide
-  (Turkish) in `bot/README.md`. Workflow: `.github/workflows/internerasmus-bot.yml`.
+  `bot/scripts/`, settings in `bot/config.yaml`, data rules in `bot/DATA_RULES.md`.
+  Workflow: `.github/workflows/internerasmus-bot.yml`.
+- Public texts stay short: README files, comments and pull request descriptions carry no setup steps, account
+  details or run reports. `bot/README.md` is only an overview; the setup guide is kept outside the repository.
 - script.js builds the page with innerHTML: every sheet value in a template must go through
   `escapeHTML()`, and company links through `safeLink()` (http/https only). The bot still writes
   plain text only (`bot/scripts/validate.py`), as a second layer.
@@ -27,8 +29,8 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   `python3 bot/scripts/build_pages.py --filters-only`.
 - `google96b74d28b3bbc6f6.html` in the root verifies the site in Google Search Console, which checks it
   again from time to time: never delete, rename or edit it (`test_site.py` checks it).
-- Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
-  monthly credits, so avoid needless pushes to main. Bot bookkeeping commits use `[skip netlify]`.
+- Netlify publishes every push to main and the number of deploys is limited, so avoid needless pushes to
+  main. Bot bookkeeping commits use `[skip netlify]`.
 - `bot/scripts/upkeep.py` fixes rows already on the site (directory-page links, empty contacts) before the
   agents run; leftovers go to the `fixer` agent and every fix passes `upkeep.py gate`. The fixes are written
   compare-and-set only: a link only while the cell still holds the old link, contacts only into an empty
@@ -45,4 +47,5 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   run, after the Claude usage limit resets if it stopped the agents (`agent_log.py` notes `limited`). Every run
   prints the companies the bot found as `excel-row` JSON lines (`bot/scripts/export_rows.py`) in the publish log.
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
-- The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.
+- The owner reads Turkish: write run reports and messages to the owner in Turkish. README files and data rows
+  are in English.
