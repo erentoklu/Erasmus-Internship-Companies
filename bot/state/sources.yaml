@@ -97,8 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 16
-  notes: Read pages 1 and 2 of 31, took 16 companies up to AIoTrust, continue with the rest later
+  harvested: 44
+  notes: Pages 1 to 3 of 31 read, up to Arlumen. Page 3 gave 12, skipped Alp Valley, Andyamo and Arc en Ciel. Continue from
+    page 4.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
@@ -110,3 +111,24 @@ sources:
   notes: Static HTML table (sector, company, address, Web link 'Visitar sitio'). About 600 companies on one page, long text
     so read with --offset. Skip restaurants, finance and services rows; keep Telecomunicaciones e Informatica, Ingenieria,
     Electronica, Imagen y Comunicacion.
+- url: https://cyberireland.ie/membership-2/members
+  name: Cyber Ireland Current Members
+  country: Ireland
+  sector: Cybersecurity, Software
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 150
+  harvested: 0
+  notes: Static HTML, one page, about 220 members linking to /member/slug/ profiles; each profile has the company website
+    link. Skip government bodies, universities, banks, insurers and law firms. Prefer Irish indigenous security and software
+    firms and check the Irish office.
+- url: https://portershed.com/portershed-members
+  name: PorterShed Members Galway
+  country: Ireland
+  sector: Technology, Software
+  status: partial
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 70
+  harvested: 14
+  notes: added 14 software companies with websites, a few more tech members left for a later run
