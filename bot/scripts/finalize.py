@@ -134,9 +134,11 @@ def upkeep_report(dry_run: bool, records: list[dict]) -> list[str]:
                 reasons[r.get("reason", "")] = reasons.get(r.get("reason", ""), 0) + 1
         for reason, count in sorted(reasons.items(), key=lambda kv: -kv[1]):
             lines.append(f"- Tabloya yazılmayan {count} düzeltme: {SKIP_REASONS.get(reason, reason or 'nedeni bilinmiyor')}")
+        if res.get("service_account_error"):
+            lines.append(f"- Servis hesabı tabloya yazamadı: {res['service_account_error']}")
         if res.get("needs_script_update"):
-            lines.append(f"- **Apps Script güncellemesi gerekiyor:** {res.get('pending', 0)} düzeltme bekliyor. "
-                         "bot/README.md'deki \"Apps Script'i güncelle\" adımlarını yapınca bir sonraki çalışmada yazılır.")
+            lines.append(f"- **Kurulum gerekiyor:** {res.get('pending', 0)} düzeltme bekliyor. bot/README.md'deki "
+                         "\"Google servis hesabı\" adımlarını yapınca bir sonraki çalışmada yazılır.")
         elif res and not res.get("ok", True):
             lines.append(f"- Tabloya yazarken hata: {res.get('error')} ({res.get('pending', 0)} düzeltme sonraki çalışmaya kaldı)")
         if res.get("log_url"):
@@ -189,19 +191,29 @@ def main():
 
     # ---- seen.jsonl
     added_names = {name_key(n) for n in publish.get("added", [])} if publish.get("ok") else set()
+    if "published" in publish:
+        on_site = {name_key(n) for n in publish.get("published") or []}
+    else:  # result of an older version: everything went to one place
+        on_site = added_names if publish.get("mode", mode) == "live" else set()
+    site_ids = {name_key(k): v for k, v in (publish.get("published_ids") or {}).items()}
     seen_rows = []
     if not dry_run:
         for v in validated:
-            if name_key(v["company"]) in added_names:
-                seen_rows.append({"company": v["company"], "link": v["link"], "status": mode,
-                                  "run_id": rid, "date": today()})
+            key = name_key(v["company"])
+            if key in added_names:
+                row = {"company": v["company"], "link": v["link"], "status": "live" if key in on_site else "review",
+                       "run_id": rid, "date": today()}
+                if site_ids.get(key) not in (None, ""):
+                    row["id"] = site_ids[key]
+                seen_rows.append(row)
         for r in rejected:
             errs = "; ".join(r.get("errors", []))
             if "over the per-run limit" in errs or "already known" in errs:
                 continue
             seen_rows.append({"company": r.get("company", ""), "link": r.get("link", ""),
                               "status": "rejected", "reason": errs[:200], "run_id": rid, "date": today()})
-    for p in approved.get("published", []) or []:
+    owner_approved = list(approved.get("published", []) or []) + list(publish.get("also_published", []) or [])
+    for p in owner_approved:
         seen_rows.append({"company": p.get("company", ""), "link": p.get("link", ""), "status": "published",
                           "id": p.get("id"), "run_id": rid, "date": today()})
     append_jsonl(STATE / "seen.jsonl", seen_rows)
@@ -235,17 +247,37 @@ def main():
         report_path = RUNS / f"{today()}-{number}.md"
         number += 1
     lines = [f"# Bot çalışması {today()} (run {rid})", ""]
-    lines.append(f"- Yayın modu: {'inceleme (önce sen onaylarsın)' if mode == 'review' else 'doğrudan yayın'}")
+    collecting = bool(publish.get("collect_only"))
+    if collecting:
+        lines.append("- Toplama çalışması: yeni şirketler siteye eklenmedi, koleksiyonda (Bot İnceleme) bekliyor")
+    elif mode == "review":
+        lines.append("- Yayın modu: inceleme (önce sen onaylarsın)")
+    else:
+        lines.append("- Yayın modu: önce koleksiyon (Bot İnceleme), güveni yüksek ve orta olanlar oradan siteye")
     if dry_run:
         lines.append("- Deneme modu: Google Sheets'e hiçbir şey yazılmadı (SHEET_BOT_TOKEN yok ya da dry run).")
-    target = "inceleme sayfasına" if mode == "review" else "siteye"
-    verb = "yazılacaktı (deneme olduğu için yazılmadı)" if dry_run else "yazıldı"
-    lines.append(f"- Yeni şirket: {len(publish.get('added', []) or validated)} tanesi {target} {verb}"
-                 f" ({len(validated)} doğrulamadan geçti, {len(rejected)} reddedildi)")
+    counts = f"({len(validated)} doğrulamadan geçti, {len(rejected)} reddedildi)"
+    collected = len(publish.get("added", []) or validated)
+    if dry_run:
+        lines.append(f"- Yeni şirket: {collected} tanesi koleksiyona yazılacaktı (deneme olduğu için yazılmadı) {counts}")
+    elif collecting or mode == "review" or "published" not in publish:
+        lines.append(f"- Yeni şirket: {collected} tanesi koleksiyona yazıldı {counts}")
+    else:
+        lines.append(f"- Yeni şirket: {collected} tanesi koleksiyona yazıldı, {len(publish.get('published') or [])} "
+                     f"tanesi oradan siteye eklendi {counts}")
+        waiting = collected - len(publish.get("published") or [])
+        if waiting > 0:
+            lines.append(f"- Koleksiyonda onayını bekleyen: {waiting} (güveni düşük ya da siteye geçemedi; "
+                         "Bot İnceleme'de 'onay' kutusunu işaretlersen bir sonraki çalışmada siteye eklenir)")
     if publish.get("skipped"):
         lines.append(f"- Zaten tabloda olduğu için atlanan: {len(publish['skipped'])}")
-    if approved.get("published"):
-        lines.append(f"- Onayladığın {len(approved['published'])} şirket siteye taşındı")
+    if publish.get("approve_error"):
+        lines.append(f"- Servis hesabı koleksiyonda onay kutusunu işaretleyemedi: {publish['approve_error']}")
+    if publish.get("publish_error"):
+        lines.append(f"- Koleksiyondan siteye taşırken hata: {publish['publish_error']} "
+                     "(işaretli satırlar bir sonraki çalışmada taşınır)")
+    if owner_approved:
+        lines.append(f"- Onayladığın {len(owner_approved)} şirket siteye taşındı")
     if approved and not approved.get("ok", True):
         lines.append(f"- Onaylananları taşırken hata: {approved.get('error')}")
     if publish and not publish.get("ok", True):
@@ -256,6 +288,9 @@ def main():
         cost = f"~{stats['cost_usd']:.2f} $" if isinstance(stats.get("cost_usd"), (int, float)) else "?"
         lines.append(f"- Ajanlar: {stats.get('turns', '?')} tur, {stats.get('minutes', '?')} dk, maliyet {cost}"
                      f" ({stats.get('status', '')})")
+        if stats.get("limited"):
+            which = "haftalık kullanım sınırı" if stats.get("weekly_limit") else "kullanım sınırı"
+            lines.append(f"- Ajanlar Claude {which} yüzünden durdu; o ana kadar bulunanlar yazıldı.")
     lines.append(f"- Kuyrukta bekleyen şirket: {len(kept)}")
     lines.append("")
     if validated:

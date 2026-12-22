@@ -2,20 +2,26 @@
 """Summarise one agents run from its Claude Code transcript (bot/work/transcript.jsonl).
 
   agent_log.py STARTED FINISHED     (Unix times in seconds, taken by run_agents.sh)
+  agent_log.py --outputs            "limited=..." and "weekly=..." lines for $GITHUB_OUTPUT
 
 Prints a short summary for the Actions log and writes bot/work/agents_meta.json for the
 run report: result, turns, cost, minutes on the clock and the tool calls that were refused.
 A refused call usually means a helper command was written in a form the permission rules
-do not allow, so the report lists it.
+do not allow, so the report lists it. It also notes whether the Claude usage limit stopped
+the run, so a collection (bot/next_run.sh) can wait for the limit to reset.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 from common import WORK
 
 REFUSAL_WORDS = ("permission", "denied", "not allowed", "haven't granted", "requires approval")
+# Messages of a run stopped by the plan's usage limit (or an API too busy to answer). Only
+# looked at when the run did not end normally: a summary may well mention a "per-run limit".
+LIMIT_RE = re.compile(r"limit reached|hit your (usage |session |weekly )?limit|usage limit|rate.?limit|overloaded", re.I)
 MAX_LISTED = 20
 
 
@@ -74,12 +80,34 @@ def read_transcript(path):
     return result, refused
 
 
+def usage_limit(result: dict, stderr: str) -> tuple[bool, bool]:
+    """(limited, weekly): whether the usage limit stopped the run, and whether it was the weekly one."""
+    if result.get("subtype") == "success" and not result.get("is_error"):
+        return False, False
+    text = " ".join([str(result.get("result") or ""), str(result.get("error") or ""), stderr[-4000:]])
+    if not LIMIT_RE.search(text):
+        return False, False
+    return True, "weekly" in text.lower()
+
+
+def outputs() -> int:
+    try:
+        meta = json.loads((WORK / "agents_meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        meta = {}
+    print(f"limited={'true' if meta.get('limited') else 'false'}")
+    print(f"weekly={'true' if meta.get('weekly_limit') else 'false'}")
+    return 0
+
+
 def log_safe(text: str) -> str:
     """Agent text for the Actions log; a line starting with '::' would be read as a workflow command."""
     return "\n".join(" " + line if line.lstrip().startswith("::") else line for line in text.splitlines())
 
 
 def main():
+    if sys.argv[1:] == ["--outputs"]:
+        return outputs()
     try:
         started, finished = float(sys.argv[1]), float(sys.argv[2])
     except (IndexError, ValueError):
@@ -87,6 +115,11 @@ def main():
         return 2
     result, refused = read_transcript(WORK / "transcript.jsonl")
     result = result or {}
+    try:
+        stderr = (WORK / "claude-stderr.log").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        stderr = ""
+    limited, weekly = usage_limit(result, stderr)
     meta = {
         "status": result.get("subtype"),
         "is_error": result.get("is_error"),
@@ -95,6 +128,8 @@ def main():
         "minutes": round(max(finished - started, 0) / 60, 1),
         "refused": refused[:MAX_LISTED],
         "refused_total": len(refused),
+        "limited": limited,
+        "weekly_limit": weekly,
     }
     WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "agents_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -104,6 +139,8 @@ def main():
     else:
         cost = meta["cost_usd"] if isinstance(meta["cost_usd"], (int, float)) else 0
         print(f"result: {meta['status']}, turns {meta['turns']}, cost ${cost:.2f}, {meta['minutes']} min")
+    if limited:
+        print(f"::warning::The Claude {'weekly ' if weekly else ''}usage limit stopped the agents.")
     if refused:
         print(f"::warning::{len(refused)} tool call(s) were refused by the permission rules; see the run report.")
         for r in refused[:MAX_LISTED]:

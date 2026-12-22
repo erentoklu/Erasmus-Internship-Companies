@@ -418,6 +418,8 @@ class TestPublishAndReport(UpkeepCase):
         validated = self.prepare()
         publish, finalize, common = self.e.m["publish"], self.e.m["finalize"], self.e.m["common"]
         os.environ["SHEET_BOT_TOKEN"] = "t"
+        live_config = dict(common.load_config(), publish_mode="live")  # whatever bot/config.yaml says now
+        publish.load_config = finalize.load_config = lambda: live_config
         sent = []
 
         def call(action, payload=None, attempts=3):

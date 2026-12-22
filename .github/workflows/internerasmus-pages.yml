@@ -1,6 +1,6 @@
 # internErasmus pages: builds the country and field pages (internships/), sitemap.xml, robots.txt and
 # the "Browse" links on the main page from the live company list, and commits them. Netlify then
-# publishes the commit. Runs after every "internErasmus bot" run; you can also start it by hand
+# publishes the commit. Runs after every "internErasmus bot" run except collection runs; you can also start it by hand
 # (Actions → internErasmus pages → Run workflow), for example after editing the sheet.
 # A run that finds no change commits nothing, so Netlify does not publish (and spends no credits).
 # Settings: bot/pages.yaml. Guide: bot/README.md
@@ -12,13 +12,16 @@ on:
     types: [completed]
   workflow_dispatch:
 
-# Same group as the bot, so the two never push to the repository at the same time.
+# Same group as the bot, so the two never push to the repository at the same time. After a
+# collection run ("toplama": nothing new on the site) the job does nothing and uses its own group,
+# so it cannot cancel the collection's next run, which waits in the bot's group.
 concurrency:
-  group: internerasmus-bot
+  group: ${{ github.event_name == 'workflow_run' && contains(github.event.workflow_run.display_title, '(toplama') && format('internerasmus-pages-idle-{0}', github.run_id) || 'internerasmus-bot' }}
   cancel-in-progress: false
 
 jobs:
   pages:
+    if: ${{ github.event_name != 'workflow_run' || !contains(github.event.workflow_run.display_title, '(toplama') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

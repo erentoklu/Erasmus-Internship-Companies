@@ -1,8 +1,9 @@
 # internErasmus botu
 
 Her salı sabahı (Türkiye saatiyle 06:23) kendiliğinden çalışır, sitede olmayan yeni şirketleri
-bulur, her birini kendi web sitesinde kontrol eder ve doğrudan Google Sheets'teki ana tabloya yazar.
-Site zaten o tablodan beslendiği için yeni şirketler "Recently Added" sekmesinde görünür.
+bulur ve her birini kendi web sitesinde kontrol eder. Bulduğu her şirketi önce koleksiyona, yani
+tablodaki **Bot İnceleme** sekmesine yazar; güveni yüksek ve orta olanları oradan ana tabloya (siteye)
+geçirir. Site zaten o tablodan beslendiği için yeni şirketler "Recently Added" sekmesinde görünür.
 Ayrıca sitede zaten olan şirketlerin eksiklerini kapatır: linki bir dizin sayfasına giden şirketlere
 kendi sitesini, iletişim bilgisi boş olanlara kendi sitesindeki genel e-postayı yazar.
 Sitenin kendi dosyalarına (index.html, script.js, style.css) dokunmaz.
@@ -29,7 +30,9 @@ Sitenin kendi dosyalarına (index.html, script.js, style.css) dokunmaz.
    tekrar kontrolü. Düzeltmelerde ayrıca: şirket adı sitedekiyle aynı mı, e-posta şirketin kendi alan
    adında mı, iki şirkete aynı site verilmiş mi.
 7. **Denetçi** (`checker`): reddedilen ama düzeltilebilen kayıtları düzeltir, birkaç kaydı yeniden kontrol eder.
-8. **Yayıncı** (`bot/scripts/publish.py`): yeni şirketleri ve düzeltmeleri Apps Script üzerinden tabloya yazar.
+8. **Yayıncı** (yapay zekâ yok, `bot/scripts/publish.py`): yeni şirketlerin hepsini koleksiyona (Bot İnceleme)
+   yazar, güveni `high` ya da `medium` olanların `onay` kutusunu işaretler ve onları siteye taşır. Düzeltmeleri
+   de tabloya yazar. Tabloya Apps Script üzerinden ve Google servis hesabıyla (kurulumun 5. adımı) yazar.
 
 Ajanların talimatları `.claude/agents/` klasöründe, veri kuralları `bot/DATA_RULES.md` dosyasında.
 
@@ -67,6 +70,8 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `SHEET_BOT_TOKEN` | 1. adımın 5. maddesindeki anahtar |
 | `CLAUDE_CODE_OAUTH_TOKEN` | abonelik anahtarı (2. adım), **ya da** |
 | `ANTHROPIC_API_KEY` | API anahtarı (2. adım) |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | servis hesabının anahtar dosyası (5. adım) |
+| `SHEET_SPREADSHEET_URL` | sitenin verisinin olduğu tablonun adresi (5. adım) |
 
 ### 4. İlk çalıştırma
 
@@ -75,19 +80,87 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
    yazılmaz; bulunan şirketler çalışmanın özet sayfasında listelenir (30-60 dakika sürer).
 3. Sonuç hoşuna giderse kutuyu işaretlemeden bir kez daha çalıştır. Bundan sonra bot her salı kendisi çalışır.
 
+### 5. Google servis hesabı (bir kez, yaklaşık 10 dakika)
+
+Servis hesabı, botun tabloya Apps Script'i güncellemene gerek kalmadan yazabilmesi için Google'da açılan
+ayrı bir "robot" hesaptır. Yalnızca onunla paylaştığın dosyalara erişebilir. Bot onunla koleksiyondaki
+`onay` kutularını işaretler ve sitedeki şirketlerin düzeltmelerini yazar. Kurmazsan bot yine çalışır:
+yeni şirketleri Apps Script tek adımda yazar, düzeltmeler ise bekler.
+
+**Google Cloud**
+
+1. https://console.cloud.google.com/projectcreate adresini tablonun sahibi olan Google hesabınla aç.
+   Şartları kabul etmeni isterse kutuyu işaretleyip **Kabul et ve devam et**'e bas.
+2. **Proje adı**na `internErasmus bot` yaz, **Oluştur**'a bas. Sağ üstteki bildirimde **Projeyi seç**'e bas.
+3. https://console.cloud.google.com/apis/library/sheets.googleapis.com adresini aç. Üstte seçili projenin
+   `internErasmus bot` olduğuna bak, **Etkinleştir**'e bas.
+4. https://console.cloud.google.com/iam-admin/serviceaccounts/create adresini aç. Ada `internerasmus-bot` yaz,
+   **Oluştur ve devam et**'e bas. Sonraki iki bölümü boş bırakıp **Bitti**'ye bas. (Bitti'ye basmadan
+   çıktıysan sorun yok, hesap "Oluştur ve devam et"le oluştu.)
+5. Hizmet hesapları listesinde ilk sütun **E-posta**. Oradaki mavi `internerasmus-bot@….iam.gserviceaccount.com`
+   adresini kopyala (7. madde için), sonra adrese tıkla.
+6. Üstteki **Anahtarlar** sekmesi → **Anahtar ekle** → **Yeni anahtar oluştur** → **JSON** → **Oluştur**.
+   Bilgisayarına bir `.json` dosyası iner.
+
+**Google Sheets**
+
+7. Sitenin verisinin olduğu tabloyu aç → sağ üstte **Paylaş** → 5. maddedeki adresi yapıştır → yetki
+   **Düzenleyen** → **Kişileri bilgilendir** işaretini kaldır → **Paylaş**. "Bot İnceleme" bu tablonun bir
+   sekmesi değil de ayrı bir dosyaysa onu da aynı şekilde paylaş.
+
+**GitHub** (Settings → Secrets and variables → Actions → **New repository secret**)
+
+8. **Name**: `GOOGLE_SERVICE_ACCOUNT_JSON`. **Secret**: indirilen `.json` dosyasını Not Defteri ile aç,
+   **Ctrl+A** ile hepsini seç, kopyalayıp yapıştır. **Add secret**.
+9. Tekrar **New repository secret**. **Name**: `SHEET_SPREADSHEET_URL`. **Secret**: tablonun adres
+   çubuğundaki link. **Add secret**.
+10. İndirilen `.json` dosyasını bilgisayarından sil. O bir anahtardır; kimseyle paylaşma, sohbete yapıştırma.
+
+Bir sonraki çalışmanın raporunda düzeltmeler "düzeltildi" diye görünür. Erişim sorunu olursa rapor
+hangi adresle paylaşman gerektiğini yazar.
+
 ## Günlük kullanım
 
 - **Ne eklendi?** Her çalışmanın raporu `bot/runs/TARİH.md` dosyasında ve Actions'taki çalışma sayfasında.
-  Eklenen her şirket ayrıca tablodaki **Bot İnceleme** sekmesine `yayında` durumu ve site numarasıyla kaydedilir.
+- **Koleksiyon (Bot İnceleme sekmesi):** botun bulduğu her şirket burada. `durum` sütunu: `yayında` = sitede
+  (`site_id` sitedeki numarası), `bekliyor` = koleksiyonda, siteye eklenmedi (güveni düşük ya da toplama
+  çalışmasında bulundu), `zaten sitede` = siteye taşınırken aynısı bulundu.
+- **Koleksiyondan siteye eklemek için** satırın `onay` kutusunu işaretle; bir sonraki çalışmada siteye taşınır.
+  Beklemek istemezsen Apps Script'te `ieBot_publishApprovedNow` fonksiyonunu çalıştır.
 - **Beğenmediğin bir şirket mi var?** Ana tablodan satırını silmen yeterli. Bot onu hatırlar, tekrar eklemez.
 - **Ayarlar** `bot/config.yaml` dosyasında: her turda kaç şirket, öncelikli ülkeler, hariç ülkeler,
   model, bütçe. GitHub'da dosyayı açıp kalem simgesiyle düzenleyebilirsin.
-- **Önce onay vermek istersen** `publish_mode: review` yap. O zaman bot şirketleri **Bot İnceleme**
-  sekmesine yazar; `onay` kutusunu işaretlediklerini bir sonraki çalışmada siteye taşır. Beklemek
-  istemezsen Apps Script'te `ieBot_publishApprovedNow` fonksiyonunu çalıştır.
+- **Hiçbir şirket sana sormadan siteye geçmesin istersen** `bot/config.yaml` içinde `publish_mode: review`
+  yap. O zaman bot her şeyi koleksiyona yazar, siteye yalnızca senin işaretlediklerin geçer.
+- **Bulunan bütün şirketler Excel olarak:** tabloda **Bot İnceleme** sekmesini aç, **Dosya → İndir →
+  Microsoft Excel (.xlsx)**. Sekme her çalışmada güncellenir, yani her indirdiğinde en güncel hâlini alırsın.
+  Her çalışmanın Actions günlüğünde de "List the companies the bot has found" adımı bu şirketleri
+  (`excel-row` satırları) yazar.
 - **Kategoriler** `bot/taxonomy.yaml` dosyasında. Bot yalnızca bu listedeki ana kategorileri kullanır.
 - **Ülkeler** de `bot/taxonomy.yaml` dosyasında (`countries`). Sitedeki konum filtresi bu listeden üretilir
   (aşağıdaki "Filtre ayarları"). İngiltere ve İsviçre 2027'de Erasmus+'a geri döndüğü için listede.
+
+## Kullanım bitene kadar toplama
+
+Bot birkaç çalışmayı arka arkaya yapabilir, örneğin Claude haftalık kullanımın bitene kadar:
+
+1. **Actions → internErasmus bot → Run workflow**.
+2. **Toplama: en fazla kaç çalışma arka arkaya** kutusuna bir sayı yaz (örneğin `40`). "Deneme" kutusu boş kalsın.
+3. **Run workflow** düğmesine bas.
+
+- Her çalışma bitince bir sonraki kendiliğinden başlar. Listede "internErasmus bot (toplama, 39 kaldı)"
+  gibi görünür.
+- Bu çalışmalar bütün zamanı yeni şirketlere ayırır: sitedeki şirketlerin bakımı yapılmaz.
+- Claude kullanım sınırına gelince bot bekler, saatte bir küçük bir istekle sınırın açılıp açılmadığına
+  bakar ve açılınca devam eder. Sınır yaklaşık 5,5 saatte açılmazsa ya da mesajda "weekly" geçerse
+  (haftalık sınır) toplama biter. Başka bir hata olursa da durur.
+- Toplama sürerken Claude'u sen de kullanırsan aynı kullanım hakkından harcanır.
+- **Durdurmak için:** Actions sekmesinde çalışan ya da bekleyen "internErasmus bot (toplama ...)" satırını aç,
+  sağ üstteki **Cancel workflow** düğmesine bas. İptal edilen çalışma yenisini başlatmaz.
+- Toplama çalışmaları yeni şirketleri yalnızca koleksiyona (Bot İnceleme) yazar, `publish_mode` ne olursa olsun
+  siteye eklemez. Beğendiklerinin `onay` kutusunu işaretlersen bir sonraki çalışmada siteye geçerler.
+- Toplama çalışmalarından sonra ülke ve alan sayfaları yeniden üretilmez (siteye yeni şirket girmediği için);
+  Netlify kredisi harcanmaz.
 
 ## Sitedeki şirketlerin düzeltilmesi
 
@@ -103,12 +176,13 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
   şirket, şimdi 15; Claude kullanımından düşer). 0 yazarsan o iş yapılmaz.
 - `publish_mode: review` iken düzeltmeler ana tabloya yazılmaz, yalnızca Bot Güncellemeler'e `öneri`
   olarak listelenir.
+- Düzeltmeleri bot, Google servis hesabıyla (kurulumun 5. adımı) kendisi yazar; aynı kurallarla: yazmadan
+  hemen önce hücreleri tekrar okur, değişmişse dokunmaz. Servis hesabı yoksa düzeltmeler
+  `bot/state/pending_updates.jsonl` dosyasında bekler ve rapor "Kurulum gerekiyor" der.
 
-### Apps Script'i güncelle (bu özellik için bir kez)
+### Servis hesabı kurmak istemezsen: Apps Script'i güncelle
 
-Düzeltmeleri tabloya yazabilmesi için Apps Script'teki `BotWebhook` dosyasının yeni sürümü gerekir.
-Güncellemezsen bot hiçbir şeyi bozmaz: düzeltmeler `bot/state/pending_updates.jsonl` dosyasında bekler,
-rapor "Apps Script güncellemesi gerekiyor" der ve güncellediğin haftaki çalışmada yazılır.
+Servis hesabı yerine Apps Script'teki `BotWebhook` dosyasının yeni sürümü de düzeltmeleri yazabilir:
 
 1. GitHub'da repoyu aç → `bot` klasörü → `apps_script` → `BotWebhook.gs` dosyasına tıkla.
 2. Dosyanın sağ üstündeki **Copy raw file** düğmesine bas (üst üste iki kare simgesi). Bütün dosya kopyalanır.
@@ -184,13 +258,17 @@ kaç sayfanın dizine girdiğini gösterir.
 
 ## Güvenlik
 
-- Yapay zekânın çalıştığı işin repoya yazma izni ve Google Sheets anahtarı yoktur. Sadece `bot/scripts`
-  içindeki yardımcıları çalıştırabilir, web'de arama yapıp sayfa okuyabilir ve `bot/work/` klasörüne yazabilir.
+- Yapay zekânın çalıştığı işin repoya yazma izni, Google Sheets anahtarı ve servis hesabı anahtarı yoktur.
+  Sadece `bot/scripts` içindeki yardımcıları çalıştırabilir, web'de arama yapıp sayfa okuyabilir ve
+  `bot/work/` klasörüne yazabilir.
 - Tabloya yazan ikinci iş yapay zekâ kullanmaz; yalnızca doğrulamadan geçen satırları gönderir.
 - Bot sadece `info@`, `jobs@`, `hr@` gibi ortak e-postaları yazar, kişilere ait e-postaları siler.
   Sitedeki bir şirkete e-posta eklerken yalnızca şirketin kendi alan adındaki ortak adresleri kullanır.
 - Web sayfası okurken `robots.txt` kurallarına uyar ve aynı siteye arka arkaya istek atmaz.
 - `SHEET_BOT_TOKEN` sızdıysa Apps Script'te `ieBot_rotateToken` çalıştır ve GitHub'daki secret'ı yeni anahtarla değiştir.
+- Servis hesabının anahtarı sızdıysa: Google Cloud → hizmet hesapları → `internerasmus-bot` → **Anahtarlar** →
+  eski anahtarın yanındaki çöp kutusu → sil. Sonra kurulumun 6. ve 8. maddeleriyle yenisini ekle. Servis
+  hesabının erişimini tamamen kesmek için tablonun **Paylaş** penceresinden adresini kaldırman yeterli.
 
 ## Sorun giderme
 
@@ -203,7 +281,12 @@ kaç sayfanın dizine girdiğini gösterir.
 | `Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY` | 3. adımdaki Claude anahtarı eksik. |
 | `command sandbox is not usable` | Ajanların komut kutusu (bubblewrap ve socat) kurulamamış. Actions kaydında "Install the command sandbox" adımına bak. Bot bu durumda güvenlik için hiç çalışmaz. |
 | Raporda "İzin verilmeyen komutlar" bölümü | Ajanlar bir komutu yazılışı yüzünden çalıştıramamış; komut bölümde yazılı. Bir kez görünmesi sorun değil, her hafta tekrar ederse ajan talimatı ya da `bot/run_agents.sh` içindeki izinler düzeltilmeli. |
-| Raporda "Apps Script güncellemesi gerekiyor" | "Apps Script'i güncelle" adımları yapılmamış ya da 9. adımda yeni sürüm dağıtılmamış. |
+| Raporda "Kurulum gerekiyor" | Google servis hesabı (kurulumun 5. adımı) kurulmamış. |
+| Raporda "no access" ve bir `…iam.gserviceaccount.com` adresi | Tablo (ve ayrıysa Bot İnceleme dosyası) o adresle **Düzenleyen** olarak paylaşılmamış (5. adımın 7. maddesi). |
+| Raporda "Google Sheets API is not enabled" | 5. adımın 3. maddesi yapılmamış: Google Sheets API'yi servis hesabının projesinde etkinleştir. |
+| Raporda "the main spreadsheet is unknown" | `SHEET_SPREADSHEET_URL` secret'ı eksik (5. adımın 9. maddesi). |
+| Raporda "no sheet with id, company and link columns" | `SHEET_SPREADSHEET_URL` başka bir dosyayı gösteriyor; sitenin verisinin olduğu tablonun adresini yaz. |
+| Raporda "is not valid JSON" | `GOOGLE_SERVICE_ACCOUNT_JSON` secret'ına anahtar dosyasının tamamı yapıştırılmamış. Dosyayı Not Defteri ile açıp hepsini kopyala. |
 | Raporda "iletişim (contacts) sütunu yok" | O şirketin satırı `contacts` sütunu olmayan bir sekmede. İstersen o sekmeye `contacts` başlıklı bir sütun ekle. |
 | Salı 06:23'te çalışma başlamadı | GitHub zamanlanmış çalışmaları yoğun saatlerde geciktirebiliyor (21 Aralık 2026'da 7,5 saat). Bir saat sonra hâlâ başlamadıysa **Actions → internErasmus bot → Run workflow** ile elle başlat. Zamanlanmış çalışma, bot son 20 saatte zaten çalıştıysa (örneğin elle başlattıysan) hiçbir şey yapmadan biter, böylece bot iki kez çalışmaz. Deneme çalışmaları sayılmaz; elle başlattığın çalışma hiç durdurulmaz. |
 | Web uygulamasının adresi değişti | Repo → Settings → Secrets and variables → Actions → **Variables** → `SHEET_WEBAPP_URL` = yeni adres (sitedeki `script.js` de güncellenmeli). |
@@ -216,9 +299,9 @@ python3 bot/scripts/fetch_live.py          # canlı listeyi indir
 python3 bot/scripts/upkeep.py auto         # sitedeki şirketlerin linki ve iletişimi (yapay zekâ yok)
 bash bot/run_agents.sh                      # ajanlar (ANTHROPIC_API_KEY ya da CLAUDE_CODE_OAUTH_TOKEN gerekir)
 python3 bot/scripts/validate.py gate        # doğrulama
-python3 bot/scripts/publish.py append       # tabloya yaz (SHEET_BOT_TOKEN gerekir)
+python3 bot/scripts/publish.py append       # koleksiyona, oradan siteye yaz (SHEET_BOT_TOKEN, GOOGLE_SERVICE_ACCOUNT_JSON, SHEET_SPREADSHEET_URL)
 python3 bot/scripts/upkeep.py gate          # düzeltmelerin kontrolü
-python3 bot/scripts/publish.py update      # düzeltmeleri tabloya yaz (SHEET_BOT_TOKEN gerekir)
+python3 bot/scripts/publish.py update       # düzeltmeleri tabloya yaz (aynı anahtarlar)
 python3 bot/scripts/finalize.py             # rapor
 python3 bot/scripts/build_pages.py          # ülke ve alan sayfaları (--check: sadece rapor)
 python3 -m unittest discover -s bot/tests   # testler

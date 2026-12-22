@@ -220,3 +220,235 @@
 {"id": 474, "company": "Khoki Unidos", "field": "link", "result": "not_found", "date": "2026-12-22", "run_id": "50969124002", "reason": "not found: UPTEC profile shows an e-mail at khokiunited.com, but that site is Khoki United Ltd with a UK address and the pages checked showed no Portugal office. Owner should check by hand."}
 {"id": 477, "company": "Matter", "field": "link", "result": "not_found", "date": "2026-12-22", "run_id": "50969124002", "reason": "not found: UPTEC profile links to www.matter.eco, but it is only a Coming soon page that shows no company name or location in its text."}
 {"id": 480, "company": "MoveIQ", "field": "link", "result": "not_found", "date": "2026-12-22", "run_id": "50969124002", "reason": "not found: UPTEC profile now redirects to the company list and two web searches found no website of the company."}
+{"id": 1, "company": "MENTOR", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@mentor.de.com"}
+{"id": 4, "company": "ACCORDIA", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "welcome@accordia.gr, 00302310787202"}
+{"id": 7, "company": "Arline Srl", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@arline.it"}
+{"id": 10, "company": "BACnet Interest Group Europe e.V.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@big-eu.org"}
+{"id": 12, "company": "Battery-Kutter GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@battery-kutter.de, +49404011610"}
+{"id": 15, "company": "Bihl + Wiedemann GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "mail@bihl-wiedemann.de, +4962133996449"}
+{"id": 17, "company": "Bird Home Automation GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hello@doorbird.com"}
+{"id": 21, "company": "CIMCO Werkzeuge GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@cimco.de, +49 2191 3718-01"}
+{"id": 22, "company": "Citel Electronics GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@citel.de"}
+{"id": 25, "company": "Docter Optics SE", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@docteroptics.com, +4936481270"}
+{"id": 26, "company": "DOYMA GmbH & Co", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@doyma.de"}
+{"id": 27, "company": "Drees GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@drees-gmbh.eu, 0293397040"}
+{"id": 28, "company": "Elektrotechnische Werke Fritz Driescher & Söhne GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@driescher.de, +4987616810"}
+{"id": 40, "company": "GBE S.p.A.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@gbeonline.com"}
+{"id": 44, "company": "GL Optic", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "office@gloptic.com, +48611024721"}
+{"id": 47, "company": "GOSSEN Foto- und Lichtmesstechnik GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@gossen-photo.de"}
+{"id": 50, "company": "HAKEL spol. s r.o.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@hakel.com, +420494942314"}
+{"id": 51, "company": "Hausmann & Wynen Datenverarbeitung GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "kontakt@powerbird.de, +492173936480"}
+{"id": 53, "company": "HEP GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@hepgmbh.de, +492355509190"}
+{"id": 55, "company": "HORA eTec GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@hora-etec.com, +49522349800"}
+{"id": 62, "company": "INOTEC Sicherheitstechnik GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "bewerbung@inotec-licht.de, info@inotec-licht.de, +49293897300"}
+{"id": 63, "company": "ION Industries BV", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@ionindustries.com, +31(0)854890525"}
+{"id": 65, "company": "IT Gesellschaft für Informationstechnik mbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "bewerbung@it-gmbh.de, info@it-gmbh.de"}
+{"id": 68, "company": "JETPLAN GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@jetplan.de"}
+{"id": 69, "company": "Jola Spezialschalter GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "kontakt@jola-info.de"}
+{"id": 70, "company": "Kastro Kablo San. ve Tic A.S.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@kastrokablo.com"}
+{"id": 74, "company": "Klein Tools Europe GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@kleintools.eu"}
+{"id": 76, "company": "Koral Global Elektrik Dis. Tic. Ltd. Sti.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@koralelektrik.com.tr, 02324498808"}
+{"id": 77, "company": "KPS Euman, S.L.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info.na@kps-intl.com, info.latam@kps-intl.com"}
+{"id": 78, "company": "G. Adolf Lemp & Co. GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@lemp.de, +49123456780"}
+{"id": 79, "company": "lichtvoll GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@lichtvoll-gmbh.de"}
+{"id": 81, "company": "LIZ Smart Office GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@liz.solutions, 030863205200"}
+{"id": 87, "company": "NetPeppers GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "mail@netpeppers.com, +4989219097300"}
+{"id": 90, "company": "NZR Nordwestdeutsche Zählerrevision Ing. Aug. Knemeyer GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@nzr.de"}
+{"id": 91, "company": "OBO Bettermann Holding GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@obo.de, +49 (0)2373-89-2000"}
+{"id": 94, "company": "Pamukkale Kablo Sanayi Ve Tic. A.S.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@pk.com.tr"}
+{"id": 96, "company": "Pollmann Elektrotechnik GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@pollmann-elektrotechnik.de, +49252293210"}
+{"id": 97, "company": "PQ-PLUS", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@pq-plus.de, +49-9133-60640-0"}
+{"id": 98, "company": "Prima sistemi d.o.o.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@primasystems.eu"}
+{"id": 99, "company": "J. Pröpster GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "bewerbung@proepster.de, info@proepster.de, +49918125900"}
+{"id": 100, "company": "Raycap GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@raycap.de"}
+{"id": 102, "company": "Salcavi Spa", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@salcavi.com, +390541921101"}
+{"id": 104, "company": "Schiefer Signaal & Speciaallampen BV", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@schiefer.nl"}
+{"id": 109, "company": "Sigma Elektrik San. ve Tic. A.S.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@sigmaelektrik.com"}
+{"id": 110, "company": "Softing IT Networks GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info.itnetworks@softing.com, info@softing.com, +498945656660"}
+{"id": 112, "company": "SSL Resource Oy", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "office@sslresource.com"}
+{"id": 114, "company": "STREIT Software GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@streit-software.de, +49 (0) 7832 / 995 - 30"}
+{"id": 119, "company": "Testboy GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "personal@testboy.de, info@testboy.de"}
+{"id": 120, "company": "Treesoft GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@treesoft.de, +4922664763800"}
+{"id": 122, "company": "uesa GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "mail@uesa.de"}
+{"id": 124, "company": "Vysoké uceni technické v Brne UEEN", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "fekt-info@vut.cz"}
+{"id": 126, "company": "Wichmann Brandschutzsysteme GmbH & Co. KG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@wichmann.biz, +49272263820"}
+{"id": 132, "company": "9elements GmbH Cyber Security", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@9elements.com, +49-234-6894188"}
+{"id": 133, "company": "A-Switch GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.a-switch.de/"}
+{"id": 133, "company": "A-Switch GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@a-switch.de, +49 8122 89 200 89"}
+{"id": 134, "company": "A1 Digital", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@a1.digital, +43506640"}
+{"id": 136, "company": "AbsInt GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@absint.com"}
+{"id": 145, "company": "altec ComputerSysteme GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@altec-cs.com"}
+{"id": 147, "company": "amec GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://amec-gmbh.de/"}
+{"id": 147, "company": "amec GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@amec-gmbh.de, +49 5130 58642-0"}
+{"id": 155, "company": "AST-X GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.ast-x.de/"}
+{"id": 155, "company": "AST-X GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@ast-x.de, +49 (0)9191 736 29 27"}
+{"id": 159, "company": "Axelera AI", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "careers@axelera.ai, info@axelera.ai"}
+{"id": 165, "company": "Bluewind Srl", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@bluewind.it"}
+{"id": 180, "company": "Chipdesign Germany", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.chipdesign-germany.de/en/"}
+{"id": 180, "company": "Chipdesign Germany", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@chipdesign-germany.de, +49 511 762-19699"}
+{"id": 186, "company": "Componeers GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.componeers.net/en/"}
+{"id": 186, "company": "Componeers GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@componeers.net, +49 (0)711.82651210"}
+{"id": 200, "company": "Display LC AG", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.displaylc.com/en/"}
+{"id": 200, "company": "Display LC AG", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@displaylc.com, +41 56 201 00 11"}
+{"id": 220, "company": "Elevake GmbH - EPCB24", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://epcb24.de/"}
+{"id": 220, "company": "Elevake GmbH - EPCB24", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@epcb24.de"}
+{"id": 222, "company": "embedded data GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://embedded-data.de/"}
+{"id": 222, "company": "embedded data GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@embedded-data.de, +49 2641 89729"}
+{"id": 224, "company": "embeff GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://embeff.com/"}
+{"id": 224, "company": "embeff GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@embeff.com, +49 (451) 16088690"}
+{"id": 245, "company": "Fein Elektronik", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.fein-elektronik.de/"}
+{"id": 245, "company": "Fein Elektronik", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@fein-elektronik.de, +49 6172 5970642"}
+{"id": 260, "company": "GLÜCK Industrie-Elektronik GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://glueck-elektronik.de/"}
+{"id": 260, "company": "GLÜCK Industrie-Elektronik GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@glueck-elektronik.de, +49 7127 811650"}
+{"id": 286, "company": "Innovation River S.r.l.", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://innovationriver.it/"}
+{"id": 286, "company": "Innovation River S.r.l.", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@innovationriver.it, recruiting@innovationriver.it"}
+{"id": 328, "company": "Neuron Engineering Tools GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.neuron-automation.eu/"}
+{"id": 368, "company": "RooflineAl GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.roofline.ai/"}
+{"id": 368, "company": "RooflineAl GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@roofline.ai"}
+{"id": 422, "company": "Tria Technologies GmbH", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "[Link Not Found]", "new": "https://www.tria-technologies.com/"}
+{"id": 422, "company": "Tria Technologies GmbH", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@tria-technologies.com, +49 72499100"}
+{"id": 437, "company": "ACE development & engineering", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/ace-development--engineering", "new": "https://www.ace.eu/en-pt"}
+{"id": 437, "company": "ACE development & engineering", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@ace.eu"}
+{"id": 438, "company": "ARCP CoLAB", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/arcp-co-lab", "new": "https://www.arcp.pt/pt"}
+{"id": 439, "company": "Adyta", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/adyta", "new": "https://www.adyta.pt/"}
+{"id": 440, "company": "Astrolabium", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/astrolabium", "new": "https://astrolabium.io/"}
+{"id": 441, "company": "Axelera AI", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/axelera-ai", "new": "https://axelera.ai/"}
+{"id": 441, "company": "Axelera AI", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "careers@axelera.ai, info@axelera.ai"}
+{"id": 442, "company": "Azitek", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/azitek", "new": "https://azitek.io/"}
+{"id": 442, "company": "Azitek", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@azitek.io"}
+{"id": 443, "company": "BULL & STEIN", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/bull--stein", "new": "https://www.bullstein.com/"}
+{"id": 443, "company": "BULL & STEIN", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@bullstein.com"}
+{"id": 445, "company": "Bliss Applications", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/bliss-applications", "new": "https://www.blissapplications.com/"}
+{"id": 446, "company": "Boah Nova", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/boah-nova", "new": "https://www.boahnova.com/"}
+{"id": 446, "company": "Boah Nova", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@boahnova.com"}
+{"id": 447, "company": "Bottlebooks", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/bottlebooks", "new": "https://www.bottlebooks.me/"}
+{"id": 447, "company": "Bottlebooks", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@bottlebooks.me"}
+{"id": 448, "company": "COSMOS OMNI", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/cosmos-omni", "new": "https://www.cosmosomni.com/"}
+{"id": 449, "company": "CREA", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/crea", "new": "https://crea.pt/"}
+{"id": 449, "company": "CREA", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@crea.pt, +351919484555"}
+{"id": 450, "company": "Cachupa Creative Studio", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/cachupa-creative-studio", "new": "https://www.cachupa.pt/"}
+{"id": 451, "company": "CodeSpell", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/code-spell", "new": "https://www.codespell.net/"}
+{"id": 451, "company": "CodeSpell", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hello@codespell.net"}
+{"id": 452, "company": "Companhia de Energia Oceânica", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/companhia-de-energia-oceanica", "new": "https://ceo.pt/"}
+{"id": 453, "company": "Cooltouria", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/cooltouria", "new": "https://cooltouria.com/"}
+{"id": 453, "company": "Cooltouria", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@cooltouria.com"}
+{"id": 454, "company": "Daskapital", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/daskapital", "new": "https://daskapital.eu/"}
+{"id": 454, "company": "Daskapital", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@daskapital.eu, +351220301543"}
+{"id": 455, "company": "DomiTrack", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/domi-track", "new": "https://domi-track.com/"}
+{"id": 456, "company": "Dropdepot", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/dropdepot", "new": "https://dropdepot.com/pt"}
+{"id": 456, "company": "Dropdepot", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@dropdepot.com"}
+{"id": 457, "company": "Eleven Steps", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/eleven-steps", "new": "https://www.elevensteps.pt/"}
+{"id": 457, "company": "Eleven Steps", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@elevensteps.pt"}
+{"id": 458, "company": "Extraflow", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/extraflow", "new": "https://extraflow.ai/en"}
+{"id": 459, "company": "FAUSTO", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/fausto", "new": "https://faustoseaartisans.com/"}
+{"id": 459, "company": "FAUSTO", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@faustoseaartisans.com"}
+{"id": 460, "company": "FISBU", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/fisbu", "new": "https://fisbu.pt/en"}
+{"id": 460, "company": "FISBU", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@fisbu.pt"}
+{"id": 461, "company": "Flighter", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/flighter", "new": "https://www.flighter.ai/"}
+{"id": 461, "company": "Flighter", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hello@flighter.ai"}
+{"id": 462, "company": "Flowtech", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/flowtech", "new": "https://flowtech.pt/en/"}
+{"id": 462, "company": "Flowtech", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@flowtech.pt, +351 220 500 541"}
+{"id": 464, "company": "GAMMA Visual Effects Studio", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/gamma-visual-effects-studio", "new": "https://gammavfxstudio.com/"}
+{"id": 464, "company": "GAMMA Visual Effects Studio", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@gammavfxstudio.com"}
+{"id": 465, "company": "HAEDES", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/haedes", "new": "https://haedes.eu/"}
+{"id": 465, "company": "HAEDES", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@haedes.eu"}
+{"id": 466, "company": "Happy Tree", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/happy-tree", "new": "https://happytree.pt/"}
+{"id": 469, "company": "Interpretica", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/interpretica", "new": "https://interpretica.io/"}
+{"id": 469, "company": "Interpretica", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@interpretica.io, team@interpretica.io"}
+{"id": 470, "company": "Isabel Ferreirua Arquitecto", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/isabel-ferreirua-arquitecto", "new": "https://isabelferreirua.com/pt-pt/"}
+{"id": 470, "company": "Isabel Ferreirua Arquitecto", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@isabelferreirua.com, +34 610830130"}
+{"id": 471, "company": "Jscrambler", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/jscrambler", "new": "https://jscrambler.com/"}
+{"id": 472, "company": "Junicoders", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/junicoders", "new": "https://junicoders.pt/"}
+{"id": 472, "company": "Junicoders", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@junicoders.pt, +351928328960"}
+{"id": 475, "company": "Losch Digital Lab", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/losch-digital-lab", "new": "https://www.loschdigitallab.lu/"}
+{"id": 476, "company": "Manecas AI", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/manecas-ai", "new": "https://manecas.ai/"}
+{"id": 478, "company": "MedTiles", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/med-tiles", "new": "https://med.tiles-ai.com/"}
+{"id": 478, "company": "MedTiles", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@tiles-ai.com"}
+{"id": 479, "company": "Metric4", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/metric4", "new": "https://www.metric4.io/"}
+{"id": 481, "company": "NCREP - Heritage Consultancy", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/ncrep---heritage-consultancy", "new": "https://www.ncrep.com/"}
+{"id": 481, "company": "NCREP - Heritage Consultancy", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@ncrep.com, +351220301598"}
+{"id": 482, "company": "NILG.AI", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/nilgai", "new": "https://nilg.ai/en_us/"}
+{"id": 483, "company": "NIUM", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/nium", "new": "https://nium.bio/"}
+{"id": 483, "company": "NIUM", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@nium.bio"}
+{"id": 485, "company": "OXIR Healthcare", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/oxir-healthcare", "new": "https://oxir.io/"}
+{"id": 487, "company": "PFx Biotech", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/pfx-biotech", "new": "https://pfxbiotech.com/"}
+{"id": 487, "company": "PFx Biotech", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@pfxbiotech.com"}
+{"id": 488, "company": "PPA-LeaderTek", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/ppa-leader-tek", "new": "https://www.ppa-leadertek.com/"}
+{"id": 489, "company": "PhotoUP", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/photo-up", "new": "https://www.photoup.pt/"}
+{"id": 490, "company": "Portus Park", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/portus-park", "new": "https://portuspark.org/"}
+{"id": 490, "company": "Portus Park", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@portuspark.org, +351229431690"}
+{"id": 491, "company": "Present Technologies", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/present-technologies", "new": "https://www.present-technologies.com/"}
+{"id": 491, "company": "Present Technologies", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@present-technologies.com, +351239781834"}
+{"id": 492, "company": "PropWise", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/prop-wise", "new": "https://propwise.eu/"}
+{"id": 492, "company": "PropWise", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@propwise.eu"}
+{"id": 493, "company": "RECRU", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/recru", "new": "https://recru-app.com/en"}
+{"id": 494, "company": "Recycle Geeks", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/recycle-geeks", "new": "https://recyclegeeks.pt/"}
+{"id": 494, "company": "Recycle Geeks", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@recyclegeeks.pt, +351 910 540 370"}
+{"id": 495, "company": "RedShift", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/red-shift", "new": "https://redshift.global/"}
+{"id": 496, "company": "Remote Flags", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/remote-flags", "new": "https://remoteflags.com/"}
+{"id": 496, "company": "Remote Flags", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@remoteflags.com"}
+{"id": 497, "company": "ReverLog", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/rever-log", "new": "https://www.reverlog.eu/home-information"}
+{"id": 498, "company": "SCEMAI", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/scemai", "new": "https://scemai.com/"}
+{"id": 498, "company": "SCEMAI", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hello@scemai.com"}
+{"id": 499, "company": "Savearth", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/savearth", "new": "https://savearth.io/"}
+{"id": 500, "company": "Seedsight", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/seedsight", "new": "https://seedsight.io/en"}
+{"id": 500, "company": "Seedsight", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@seedsight.io, +351220731373"}
+{"id": 501, "company": "SentiVue", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/senti-vue", "new": "https://sentivue.com/"}
+{"id": 501, "company": "SentiVue", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@sentivue.com"}
+{"id": 502, "company": "Solenix Engineering Portugal", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/solenix-engineering-portugal", "new": "https://www.solenix.ch/"}
+{"id": 502, "company": "Solenix Engineering Portugal", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@solenix.ch"}
+{"id": 503, "company": "Spaceo", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/spaceo", "new": "https://spaceo.pt/"}
+{"id": 503, "company": "Spaceo", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@spaceo.pt"}
+{"id": 504, "company": "Subdron", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/subdron", "new": "https://subdron.com/"}
+{"id": 504, "company": "Subdron", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@subdron.com, +436649238228"}
+{"id": 505, "company": "Tagpeak", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/tagpeak", "new": "https://www.tagpeak.com/"}
+{"id": 505, "company": "Tagpeak", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@tagpeak.com"}
+{"id": 506, "company": "Tilect", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/tilect", "new": "https://tilect.ai/"}
+{"id": 507, "company": "Upmax Pro", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/upmax-pro", "new": "https://www.upmaxpro.pt/"}
+{"id": 508, "company": "VENN", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/venn", "new": "https://venncanteen.com/"}
+{"id": 509, "company": "Vasco da Gama CoLAB", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/vasco-da-gama-co-lab", "new": "https://www.vgcolab.com/"}
+{"id": 509, "company": "Vasco da Gama CoLAB", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@vgcolab.com"}
+{"id": 510, "company": "Venenu", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/venenu", "new": "https://www.venenu.com/"}
+{"id": 511, "company": "VirtualCare", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/virtual-care", "new": "https://virtualcare.pt/"}
+{"id": 511, "company": "VirtualCare", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "rh@virtualcare.pt, geral@virtualcare.pt, +351 918 069 762"}
+{"id": 513, "company": "Winalist", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/winalist", "new": "https://www.winalist.com/"}
+{"id": 514, "company": "Wisecrop", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/wisecrop", "new": "https://wisecrop.com/"}
+{"id": 514, "company": "Wisecrop", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@wisecrop.com"}
+{"id": 515, "company": "Wiselife", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/wiselife", "new": "https://wiselife.pt/"}
+{"id": 515, "company": "Wiselife", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@wiselife.pt"}
+{"id": 516, "company": "Yellow!Studio", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/yellowstudio", "new": "https://www.yellow-studio.pt/"}
+{"id": 516, "company": "Yellow!Studio", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "geral@yellow-studio.pt"}
+{"id": 518, "company": "byAR", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/by-ar", "new": "https://www.byar.pt/"}
+{"id": 518, "company": "byAR", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@byar.pt"}
+{"id": 519, "company": "outdo", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://uptec.up.pt/en/community/companies/outdo-", "new": "https://www.outdoapp.com/"}
+{"id": 519, "company": "outdo", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hello@outdoapp.com"}
+{"id": 555, "company": "Instytut Archeologii I Etnologii Pan", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://ppnt.poznan.pl/en/strefa-firm/instytut-archeologii-i-etnologii-pan-osrodek-studiow-pradziejowych-i-sredniowiecznych/", "new": "http://iaepan.edu.pl/instytut/struktura/osrodki/osrodek-studiow-pradziejowych-i-sredniowiecznych/"}
+{"id": 756, "company": "28DIGITAL", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/28digital/", "new": "https://28digital.eu/"}
+{"id": 757, "company": "365optimizers", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/365optimizers/", "new": "https://www.365optimizers.nl/"}
+{"id": 757, "company": "365optimizers", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@365optimizers.nl"}
+{"id": 758, "company": "3EALITY", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/3eality/", "new": "https://in3eality.com/"}
+{"id": 762, "company": "Aalberts advanced mechatronics", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/aalberts/", "new": "https://aalberts.com/"}
+{"id": 763, "company": "ABB E-Mobility", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/abb/", "new": "https://e-mobility.abb.com/en"}
+{"id": 765, "company": "Act Right", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/act-right/", "new": "https://actright.nl/"}
+{"id": 765, "company": "Act Right", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@actright.nl, 040 306 00 80"}
+{"id": 767, "company": "AddSecure", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/addsecure/", "new": "https://www.addsecure.com/"}
+{"id": 768, "company": "AI Innovation Center", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/ai-innovationcenter/", "new": "https://aiinnovationcenter.nl/"}
+{"id": 769, "company": "AIKON Health", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/aikon-health/", "new": "https://www.aikonhealth.com/"}
+{"id": 769, "company": "AIKON Health", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@aikonhealth.com"}
+{"id": 770, "company": "AIM Solutions", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/aim-solutions/", "new": "https://aim-solutions.nl/"}
+{"id": 770, "company": "AIM Solutions", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "contact@aim-solutions.nl, +31408516480"}
+{"id": 771, "company": "Aircision", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/aircision/", "new": "https://www.aircision.com/"}
+{"id": 771, "company": "Aircision", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@aircision.com"}
+{"id": 772, "company": "Airvision", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/airvision/", "new": "https://airvision.ai/"}
+{"id": 772, "company": "Airvision", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@airvision.ai"}
+{"id": 774, "company": "Amaris", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/amaris/", "new": "https://amaris.com/"}
+{"id": 776, "company": "ams OSRAM", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/ams-osram/", "new": "https://ams-osram.com/"}
+{"id": 777, "company": "AMSYSTEMS", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/amsystems/", "new": "https://www.amsystems.nl/"}
+{"id": 777, "company": "AMSYSTEMS", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@amsystems.nl"}
+{"id": 779, "company": "Anders Adviseert", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/anders-adviseert/", "new": "https://andersadviseert.nl/"}
+{"id": 779, "company": "Anders Adviseert", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@andersadviseert.nl"}
+{"id": 780, "company": "Andes", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/andes/", "new": "https://www.andes.nl/"}
+{"id": 780, "company": "Andes", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "hr@andes.nl"}
+{"id": 781, "company": "Antenna Company", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/antenna-company/", "new": "https://www.antennacompany.com/"}
+{"id": 782, "company": "Apollo Seiko Europe", "field": "link", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "old": "https://hightechcampus.com/companies/apollo-seiko/", "new": "https://www.apollo-seiko-europe.com/"}
+{"id": 782, "company": "Apollo Seiko Europe", "field": "contacts", "result": "updated", "date": "2026-12-22", "run_id": "51029193758", "new": "info@apollo-seiko-europe.com, 0031492792856"}

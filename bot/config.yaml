@@ -1,10 +1,12 @@
 # internErasmus bot ayarları
 # Bu dosyayı GitHub'da düzenleyip kaydetmen yeterli; bir sonraki çalışmada geçerli olur.
 
-# live:   yeni şirketler doğrudan ana tabloya (siteye) yazılır. Sadece güveni "high" veya
-#         "medium" olanlar geçer; her eklenen şirket ayrıca "Bot İnceleme" sekmesine kaydedilir.
-# review: yeni şirketler önce "Bot İnceleme" sekmesine yazılır; onay kutusunu
-#         işaretlediklerin bir sonraki çalışmada siteye eklenir.
+# Bot bulduğu her şirketi önce koleksiyona, yani "Bot İnceleme" sekmesine yazar.
+# live:   güveni "high" veya "medium" olanlar oradan siteye (ana tabloya) geçer, "low" olanlar
+#         koleksiyonda senin onayını bekler.
+# review: hiçbiri kendiliğinden siteye geçmez; "onay" kutusunu işaretlediklerin bir sonraki
+#         çalışmada siteye eklenir.
+# "Toplama" çalışmaları (Run workflow'da rounds 1'den büyük) her iki modda da sadece toplar.
 publish_mode: live
 
 # Her haftalık çalışmada en fazla kaç yeni şirket eklensin.

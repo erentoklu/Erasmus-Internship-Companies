@@ -2,7 +2,8 @@
 # to Google Sheets. Setup guide: bot/README.md
 name: internErasmus bot
 # Test runs ("Deneme") are marked in the run list, so the check below can leave them out.
-run-name: ${{ inputs.dry_run && 'internErasmus bot (deneme)' || 'internErasmus bot' }}
+# Runs of a collection show how many runs are left.
+run-name: ${{ inputs.dry_run && 'internErasmus bot (deneme)' || inputs.rounds > 0 && format('internErasmus bot (toplama, {0} kaldı)', inputs.rounds) || 'internErasmus bot' }}
 
 on:
   schedule:
@@ -17,6 +18,10 @@ on:
         description: "Deneme: Google Sheets'e hiçbir şey yazma"
         type: boolean
         default: false
+      rounds:
+        description: "Toplama: en fazla kaç çalışma arka arkaya yapılsın (0 = sadece bu). Kullanım sınırında bekler, haftalık sınır dolunca durur."
+        type: number
+        default: 0
 
 concurrency:
   group: internerasmus-bot
@@ -25,8 +30,9 @@ concurrency:
 jobs:
   # 0) GitHub sometimes starts a scheduled run hours late (on 21 Dec 2026 by 7.5 hours). A scheduled
   #    run stops here if the bot already ran in the last 20 hours (for example started by hand
-  #    because the scheduled run was late), so the bot does not run twice. Test runs do not count,
-  #    runs started by hand are never stopped, and if the check itself fails the bot runs as usual.
+  #    because the scheduled run was late), so the bot does not run twice. Test runs and collection
+  #    runs (which put nothing on the site) do not count, runs started by hand are never stopped,
+  #    and if the check itself fails the bot runs as usual.
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -48,7 +54,7 @@ jobs:
             since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
             others=$(gh api -X GET "repos/$REPO/actions/workflows/internerasmus-bot.yml/runs" \
               -f created=">=$since" -F per_page=50 \
-              --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select((.display_title | test(\"deneme\"; \"i\")) | not) | select(.status != \"completed\" or .conclusion == \"success\")] | length") \
+              --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select((.display_title | test(\"deneme|toplama\"; \"i\")) | not) | select(.status != \"completed\" or .conclusion == \"success\")] | length") \
               || others=0
             if [ "${others:-0}" -gt 0 ]; then
               skip=true
@@ -58,7 +64,8 @@ jobs:
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
   # 1) The agents research companies. This job has read-only repository access and no
-  #    Google Sheets token, so whatever a web page says cannot reach the sheet or the repo.
+  #    Google Sheets token or service account key, so whatever a web page says cannot reach the
+  #    sheet or the repo.
   agents:
     needs: guard
     if: ${{ needs.guard.outputs.skip != 'true' }}
@@ -66,6 +73,9 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: read
+    outputs:
+      limited: ${{ steps.meta.outputs.limited }}
+      weekly: ${{ steps.meta.outputs.weekly }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -106,7 +116,14 @@ jobs:
           BOT_MODEL: ${{ vars.BOT_MODEL }}
           BOT_MAX_NEW: ${{ inputs.max_new }}
           BOT_RUN_ID: ${{ github.run_id }}
+          # A collection spends the whole run on new companies.
+          BOT_UPKEEP: ${{ inputs.rounds > 0 && '0' || '1' }}
         run: bash bot/run_agents.sh
+
+      - name: Note whether the Claude usage limit stopped the agents
+        id: meta
+        if: always()
+        run: python3 bot/scripts/agent_log.py --outputs >> "$GITHUB_OUTPUT"
 
       - name: Hand the results to the publish job
         if: always()
@@ -167,13 +184,24 @@ jobs:
           BOT_MAX_NEW: ${{ inputs.max_new }}
         run: python3 bot/scripts/validate.py gate
 
-      - name: Write new rows to Google Sheets
+      # Every new row goes to the collection ("Bot İnceleme") first; in publish_mode live the ones
+      # with high or medium confidence then go from there to the site. A collection run only collects.
+      - name: Write new rows to the collection, then to the site
         if: ${{ !inputs.dry_run }}
         env:
           SHEET_BOT_TOKEN: ${{ secrets.SHEET_BOT_TOKEN }}
           SHEET_WEBAPP_URL: ${{ vars.SHEET_WEBAPP_URL }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_SPREADSHEET_URL: ${{ secrets.SHEET_SPREADSHEET_URL }}
           BOT_RUN_ID: ${{ github.run_id }}
+          BOT_COLLECT_ONLY: ${{ inputs.rounds > 0 && '1' || '0' }}
         run: python3 bot/scripts/publish.py append
+
+      - name: List the companies the bot has found (for the owner's Excel file)
+        if: ${{ always() && !inputs.dry_run }}
+        env:
+          BOT_RUN_ID: ${{ github.run_id }}
+        run: python3 bot/scripts/export_rows.py
 
       - name: Check fixes to companies already on the site (no AI)
         run: python3 bot/scripts/upkeep.py gate
@@ -183,6 +211,8 @@ jobs:
         env:
           SHEET_BOT_TOKEN: ${{ secrets.SHEET_BOT_TOKEN }}
           SHEET_WEBAPP_URL: ${{ vars.SHEET_WEBAPP_URL }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_SPREADSHEET_URL: ${{ secrets.SHEET_SPREADSHEET_URL }}
           BOT_RUN_ID: ${{ github.run_id }}
         run: python3 bot/scripts/publish.py update
 
@@ -203,8 +233,22 @@ jobs:
             exit 0
           fi
           git commit -m "bot: run ${{ github.run_id }} [skip netlify]"
-          git pull --rebase --autostash
-          git push
+          # A collection started from a pull request branch saves to main once the branch is merged
+          # (main then knows "rounds"), so no run's memory stays behind on the old branch.
+          target="$GITHUB_REF_NAME"
+          if [ "$target" != "main" ] && git fetch -q origin main \
+              && git show FETCH_HEAD:.github/workflows/internerasmus-bot.yml | grep -q "rounds:"; then
+            target=main
+          fi
+          # Another push can land in between (a pages run, a change to the code): try again.
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$target" && git push origin "HEAD:$target"; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "Could not save the bot's memory." >&2
+          exit 1
 
       - name: Keep the publish results
         if: always()
@@ -223,3 +267,33 @@ jobs:
             bot/work/update_result.json
           retention-days: 30
           if-no-files-found: ignore
+
+  # 3) A collection ("rounds" above 1): start the next run, once the Claude usage limit has reset
+  #    if it stopped this one. Cancelling a run in the Actions tab ends the collection.
+  next:
+    needs: [agents, publish]
+    if: ${{ !cancelled() && !inputs.dry_run && inputs.rounds > 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Start the next run of the collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+          ROUNDS: ${{ inputs.rounds }}
+          MAX_NEW: ${{ inputs.max_new }}
+          AGENTS_RESULT: ${{ needs.agents.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+          LIMITED: ${{ needs.agents.outputs.limited }}
+          WEEKLY: ${{ needs.agents.outputs.weekly }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: bash bot/next_run.sh

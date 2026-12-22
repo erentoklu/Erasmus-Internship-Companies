@@ -67,8 +67,13 @@ export DISABLE_AUTOUPDATER=1
 # Upkeep of companies already on the site, without AI: the company's own website instead of a
 # directory page, shared e-mail addresses for empty contacts. Links it cannot find go to the fixer
 # agent through bot/work/fix-queue-N.jsonl. A failure here must not stop the search for new companies.
-echo "Upkeep without AI started at $(date -u +%H:%M) UTC"
-python3 bot/scripts/upkeep.py auto || echo "::warning::upkeep.py auto failed; the agents run without it."
+# During a collection (BOT_UPKEEP=0) the whole run goes to finding new companies.
+if [ "${BOT_UPKEEP:-1}" = "0" ]; then
+  echo "Upkeep of companies already on the site is off for this run (collection)."
+else
+  echo "Upkeep without AI started at $(date -u +%H:%M) UTC"
+  python3 bot/scripts/upkeep.py auto || echo "::warning::upkeep.py auto failed; the agents run without it."
+fi
 
 echo "Starting agents at $(date -u +%H:%M) UTC"
 started=$(date +%s)
