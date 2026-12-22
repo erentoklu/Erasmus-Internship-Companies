@@ -331,3 +331,39 @@
 {"company": "StoreAutomator", "link": "https://www.storeautomator.com", "status": "rejected", "reason": "skipped by agent: No European office found; business directories place the company in Nutley, New Jersey, USA.", "run_id": "51036534220", "date": "2026-12-22"}
 {"company": "Aciturri", "link": "", "status": "rejected", "reason": "skipped by agent: Split: Aerostructures is now Sonaca Spain and Aeroengines has its own site; both are already in bot review.", "run_id": "51036534220", "date": "2026-12-22"}
 {"company": "Luna Connect", "link": "https://lunaconnect.io", "status": "rejected", "reason": "skipped by agent: Cannot verify current activity: official site returns no readable text and the description rests on a 2022 article. Not proven closed.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "DM Engineering", "link": "https://www.dm-e.fr", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Dolphin Semiconductor", "link": "https://dolphin-semiconductor.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Dracula Technologies", "link": "https://dracula-technologies.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "E.RE.CA", "link": "https://bureau-etudes-electronique.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "EASii IC", "link": "https://easii-ic.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "ECM Greentech", "link": "https://ecm-greentech.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "ECRIN Systems", "link": "https://ecrin.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Faure QEI", "link": "https://www.faure-qei.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Elecsyor", "link": "https://www.elecsyor.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Elethic", "link": "https://elethic.fr", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "eLichens", "link": "https://www.elichens.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Elpack Pharel", "link": "https://www.elpackpharel.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "EMG2", "link": "https://emg2.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "ENGO", "link": "https://www.engoeyewear.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Pennacchiotti", "link": "https://www.pennacchiotti.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Eumetrys", "link": "https://www.eumetrys.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Euris", "link": "https://euris-semiconductor.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Evaveo", "link": "https://evaveo.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Exanodia", "link": "https://www.exanodia.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "ExcellerIA", "link": "https://www.excelleria.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "AGRO3", "link": "http://agro3.es", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Sanzar Group", "link": "https://www.sanzar-group.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agrointel", "link": "https://agrointel.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agrolinera", "link": "https://agrolinera.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agrotecnio", "link": "https://agrotecnio.org", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agrow Analytics", "link": "https://agrowanalytics.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agrupalab", "link": "https://agrupalab.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "AGTA", "link": "https://agta.es", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Ubago Group", "link": "https://ubagogroup.com", "status": "review", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "E2I Solutions", "link": "", "status": "rejected", "reason": "skipped by agent: Official site shows no office address; only directories give Saint-Nazaire-en-Royans. Small company founded in 2023.", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "en-core", "link": "https://en-core.io", "status": "rejected", "reason": "skipped by agent: Recruitment agency for electronics and embedded software engineers.", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "AGROOE", "link": "", "status": "rejected", "reason": "skipped by agent: agrooe.com redirects to valitio.com, a family business succession consultancy; no current AGROOE website found.", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agropulysa", "link": "", "status": "rejected", "reason": "skipped by agent: Small trader of agri-food and animal feed products founded in 2023; no sign of roles suited to a student internship.", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Agroturn Research", "link": "https://www.agroturn.es", "status": "rejected", "reason": "skipped by agent: Official site gives no office location and no shared mailbox; only the APTE profile places it in Paterna.", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Ahead Therapeutics", "link": "https://www.aheadtherapeutics.com", "status": "rejected", "reason": "skipped by agent: Website down (shows a disabled page).", "run_id": "51081604516", "date": "2026-12-22"}
+{"company": "Enerbee Technology", "link": "https://www.enerbee-technology.fr", "status": "rejected", "reason": "skipped by agent: No longer independent: assets bought by F2A at the Grenoble court in 2022, now part of the F2A group. Latest news on the site is from 2020.", "run_id": "51081604516", "date": "2026-12-22"}

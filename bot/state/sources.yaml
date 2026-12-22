@@ -52,11 +52,11 @@ sources:
   sector: Technology
   status: partial
   added: '2026-12-21'
-  updated: '2026-12-21'
+  updated: '2026-12-22'
   estimated_companies: 5000
-  harvested: 173
-  notes: Pages 1 to 5 of 140 read via /en/empresas/page/N/ (40 per page). Pages 4 and 5 added with resolved websites. Continue
-    from page 6. Note the list command with page-template starts at the given URL then page 2 so use --pages 1 per page.
+  harvested: 379
+  notes: Pages 1 to 6 of 140 read via /en/empresas/page/N/. Page 6 gave 33 new, 26 with websites. Continue from page 7. Note
+    the list command with page-template starts at the given URL then page 2 so use --pages 1 per page.
 - url: https://gda.cz/czech-game-development-entities
   name: Czech Game Developers Association - Game Development Entities
   country: Czechia
@@ -97,9 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 232
-  notes: Pages 1 to 8 of 31 read. Pages 6 to 8 gave 18, skipped public bodies, associations and service firms. Deep Watt left
-    out because its profile links to a wrong website. Continue from page 9.
+  harvested: 487
+  notes: Pages 1 to 10 of 31 read. Pages 9 and 10 gave 23, skipped schools, a ski area, cleaning, consulting and stock exchange
+    entries. DOORS Photonics and Deep Watt left out because their profiles link to wrong websites. Continue from page 11.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
