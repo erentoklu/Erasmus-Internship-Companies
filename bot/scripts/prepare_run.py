@@ -18,7 +18,7 @@ import sys
 import yaml
 
 from common import BOT, ROOT, WORK, load_config, max_new, today
-from stats import focus_countries
+from stats import focus_field, focus_parts
 
 
 def parse_agent(path):
@@ -51,6 +51,7 @@ def build_agents(cfg: dict) -> dict:
 
 def render_prompt(cfg: dict) -> str:
     mode = cfg.get("publish_mode", "review")
+    top, low = focus_parts(cfg)
     values = {
         "TODAY": today(),
         "MAX_NEW": str(max_new(cfg)),
@@ -59,11 +60,13 @@ def render_prompt(cfg: dict) -> str:
         "PARALLEL": str(cfg.get("parallel_enrichers", 4)),
         "MAX_SOURCES": str(cfg.get("max_sources_per_run", 2)),
         "MIN_SOURCES": str(cfg.get("min_new_sources_in_queue", 3)),
-        "FOCUS": ", ".join(focus_countries(cfg)) or "none set (choose by coverage)",
+        "FOCUS": ", ".join(top + low) or "none set (choose by coverage)",
+        "LOW_FOCUS": ", ".join(low) or "none",
         "PRIORITY": ", ".join(cfg.get("target_countries_priority") or []) or "none (choose by coverage)",
         "EXCLUDED": ", ".join(cfg.get("excluded_countries") or []) or "none",
         "FIELDS": ", ".join(cfg.get("target_fields_priority") or []) or "none set (any field)",
         "FEWER_FIELDS": ", ".join(cfg.get("fewer_fields") or []) or "none",
+        "FOCUS_FIELD": focus_field(cfg) or "none",
     }
     text = (BOT / "prompts" / "weekly-update.md").read_text(encoding="utf-8")
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m.group(1), m.group(0)), text)

@@ -58,7 +58,7 @@ class Env:
         self.env = dict(os.environ, BOT_WORK_DIR=str(self.work), BOT_STATE_DIR=str(self.state),
                         BOT_RUNS_DIR=str(self.runs), BOT_RUN_ID="test-run", PYTHONPATH=str(SCRIPTS))
         for key in ("SHEET_BOT_TOKEN", "BOT_MAX_NEW", "GOOGLE_SERVICE_ACCOUNT_JSON", "SHEET_SPREADSHEET_URL",
-                    "BOT_COLLECT_ONLY"):
+                    "BOT_COLLECT_ONLY", "GITHUB_RUN_NUMBER"):
             self.env.pop(key, None)
 
     def run(self, script, *args, check=True):
@@ -415,6 +415,9 @@ class TestPrepareRun(unittest.TestCase):
             # no company in Spain, Italy, France or Ireland yet: the first three priority countries,
             # then the first low-coverage country
             self.assertIn("Focus countries for this run: Spain, Italy, France, Czechia\n", prompt)
+            self.assertIn("Country with few companies in this run's focus: Czechia\n", prompt)
+            self.assertIn("Focus field this run makes sure has sources: ARCHITECTURE\n", prompt)
+            self.assertIn("- Czechia has no `todo` or `partial` source: ask for 2 sources there", prompt)
             self.assertIn("Focus fields: ARCHITECTURE, DESIGN, CREATIVE, MEDIA", prompt)
             self.assertIn("Fields the site already has plenty of: SOFTWARE", prompt)
             self.assertIn("fix-queue-N.jsonl", prompt)

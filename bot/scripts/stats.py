@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import re
 import sys
 
@@ -75,24 +76,55 @@ def _per_run(cfg: dict, key: str, default: int) -> int:
         return default
 
 
-def focus_countries(cfg: dict | None = None, tax: dict | None = None) -> list[str]:
-    """This run's focus: the owner's priority countries with the fewest companies on the site and in
-    the collection, then, the same way, one or more of the low-coverage countries."""
+# A low-coverage country or a focus field that the scout finds nothing for must not hold the focus
+# for good: each run takes the next of the few low-coverage countries with the fewest companies,
+# and the next focus field.
+ROTATION = 4
+
+
+def run_number() -> int:
+    """GitHub's run number: the same in every step of a run, one higher in the next run (0 elsewhere)."""
+    try:
+        return max(0, int(os.environ.get("GITHUB_RUN_NUMBER") or 0))
+    except ValueError:
+        return 0
+
+
+def focus_parts(cfg: dict | None = None, tax: dict | None = None) -> tuple[list[str], list[str]]:
+    """This run's focus countries: (the owner's priority countries with the fewest companies on the
+    site and in the collection, the low-coverage countries). The low-coverage ones take turns among
+    the few with the fewest companies, so one that yields nothing gives way in the next run."""
     cfg = cfg if cfg is not None else load_config()
     tax = tax if tax is not None else load_taxonomy()
     excluded = {c.lower() for c in (cfg.get("excluded_countries") or [])}
     prio = [c for c in (cfg.get("target_countries_priority") or []) if c.lower() not in excluded]
     low = [c for c in (cfg.get("low_coverage_countries") or []) if c.lower() not in excluded and c not in prio]
     if not prio and not low:
-        return []
+        return [], []
     try:
         n = max(1, int(cfg.get("focus_countries_per_run") or 3))
     except (TypeError, ValueError):
         n = 3
     counts = coverage_counts(tax)
-    focus = sorted(prio, key=lambda c: (counts[c], prio.index(c)))[:n]
-    focus += sorted(low, key=lambda c: (counts[c], low.index(c)))[:_per_run(cfg, "low_coverage_countries_per_run", 1)]
-    return focus
+    top = sorted(prio, key=lambda c: (counts[c], prio.index(c)))[:n]
+    k = _per_run(cfg, "low_coverage_countries_per_run", 1)
+    window = sorted(low, key=lambda c: (counts[c], low.index(c)))[:max(k, ROTATION)]
+    if not k or not window:
+        return top, []
+    start = run_number() % len(window)
+    return top, (window[start:] + window[:start])[:k]
+
+
+def focus_countries(cfg: dict | None = None, tax: dict | None = None) -> list[str]:
+    top, low = focus_parts(cfg, tax)
+    return top + low
+
+
+def focus_field(cfg: dict | None = None) -> str:
+    """The focus field this run makes sure has sources: the focus fields take turns."""
+    cfg = cfg if cfg is not None else load_config()
+    fields = [str(f).strip() for f in (cfg.get("target_fields_priority") or []) if str(f).strip()]
+    return fields[run_number() % len(fields)] if fields else ""
 
 
 def cmd_coverage(_args):
@@ -124,7 +156,8 @@ def cmd_coverage(_args):
     prio = cfg.get("target_countries_priority") or []
     if prio:
         print("Owner's priority countries:", ", ".join(f"{c} ({counts[c]})" for c in prio))
-        print("Focus this run (priority countries with the fewest companies):", ", ".join(focus_countries(cfg, tax)))
+        print("Focus this run (priority countries with the fewest companies, then one with few):",
+              ", ".join(focus_countries(cfg, tax)))
     else:
         low = [c for c in sorted(countries, key=lambda x: (counts[x], x)) if c not in excluded][:10]
         print("Suggested focus (fewest companies):", ", ".join(low))

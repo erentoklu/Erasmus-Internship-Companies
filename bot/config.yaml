@@ -33,9 +33,9 @@ target_countries_priority: [Spain, Italy, France, Ireland]
 # Bir çalışmada kaç öncelikli ülkeye odaklanılsın.
 focus_countries_per_run: 3
 
-# Az şirketi olan ülkeler. Her çalışmada öncelikli ülkelerin yanında bunlardan sitede ve
-# koleksiyonda en az şirketi olana da odaklanılır; orada şirket biriktikçe sıradakine geçer.
-# Boş bırakırsan bu adım atlanır.
+# Az şirketi olan ülkeler. Her çalışmada öncelikli ülkelerin yanında, bunlardan sitede ve
+# koleksiyonda en az şirketi olan dört ülkeden biri sırayla odağa girer ve kaşif orada kaynak yoksa
+# yeni kaynak arar. Bir ülkede şirket biriktikçe sıradaki ülke gelir. Boş bırakırsan bu adım atlanır.
 low_coverage_countries: [Czechia, Sweden, Belgium, Austria, Denmark, Finland, Greece, Hungary, Malta,
   Croatia, Slovenia, Slovakia, Romania, Norway, Estonia, Lithuania, Latvia, Bulgaria, Cyprus, Luxembourg]
 
@@ -45,7 +45,8 @@ low_coverage_countries_per_run: 1
 # Öncelikli alanlar (bot/taxonomy.yaml'daki categories adlarıyla). Kaşif yeni kaynak ararken önce bu
 # alanlara bakar: mimarlar odası ve mimarlık birliği üye listeleri, tasarım stüdyoları, film, dizi,
 # animasyon ve görsel efekt yapımcıları, fotoğraf ve galeri dernekleri. Kuyruktan önce bu alanların
-# şirketleri alınır.
+# şirketleri alınır. Her çalışmada bu alanlardan biri sırayla öne çıkar: o alanda kaynak kalmadıysa
+# kaşif yeni kaynak arar.
 target_fields_priority: [ARCHITECTURE, DESIGN, CREATIVE, MEDIA, ART GALLERY, PHOTOGRAPHY ORGANIZATION]
 
 # Sitede zaten çok olan alanlar. Bot bunlar için yeni kaynak aramaz, kuyrukta bunları en sona bırakır.
