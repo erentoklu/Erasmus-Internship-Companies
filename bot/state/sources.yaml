@@ -97,9 +97,9 @@ sources:
   added: '2026-12-21'
   updated: '2026-12-22'
   estimated_companies: 380
-  harvested: 107
-  notes: Pages 1 to 5 of 31 read, up to CARL Berger-Levrault. Pages 4 and 5 gave 19, skipped banks, associations and service
-    firms. Continue from page 6.
+  harvested: 232
+  notes: Pages 1 to 8 of 31 read. Pages 6 to 8 gave 18, skipped public bodies, associations and service firms. Deep Watt left
+    out because its profile links to a wrong website. Continue from page 9.
 - url: https://sevillatechpark.es/en/empresas
   name: Sevilla TechPark Installed Companies
   country: Spain
@@ -119,9 +119,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 150
-  harvested: 13
-  notes: Picked Irish security and software firms only, more members left. Profile pages give websites, but check for the
-    footer credit link pictureandword
+  harvested: 44
+  notes: 18 more Irish office security and IT firms added, 31 in total. Other members left, mostly smaller firms. CyCubix
+    profile resolves to the footer credit link, its real site needs checking
 - url: https://portershed.com/portershed-members
   name: PorterShed Members Galway
   country: Ireland

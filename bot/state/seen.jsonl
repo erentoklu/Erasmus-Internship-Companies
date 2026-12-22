@@ -269,3 +269,39 @@
 {"company": "AGENCIA DIGITAL HOMIA, S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Duplicate: now trades as Grupo Verko (grupoverko.com), which is already in the bot review collection.", "run_id": "51032072536", "date": "2026-12-22"}
 {"company": "Acrómata, taller de impresión", "link": "", "status": "rejected", "reason": "skipped by agent: Website only shows an under-construction page; already rejected earlier.", "run_id": "51032072536", "date": "2026-12-22"}
 {"company": "Trout Software", "link": "https://trout.software", "status": "rejected", "reason": "skipped by agent: Website returned HTTP 429 on every attempt, so it could not be checked. Cyber Ireland lists it at UCD, Belfield, Dublin; worth a manual check.", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Octiga", "link": "https://www.octiga.io", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "TitanHQ", "link": "https://www.titanhq.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Vaultree", "link": "https://www.vaultree.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "CWSI", "link": "https://cwsisecurity.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "DNA IT Solutions", "link": "https://www.dnait.ie", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "EKCO", "link": "https://www.ek.co", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Future Range", "link": "https://futurerange.ie", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Integrity360", "link": "https://www.integrity360.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Lantech IT Services", "link": "https://lantechgrp.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Nostra", "link": "https://nostra.ie", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Savenet Solutions", "link": "https://www.savenetsolutions.ie", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Secora Consulting", "link": "https://secoraconsulting.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Sedicii", "link": "https://sedicii.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Servecentric", "link": "https://servecentric.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Smarttech247", "link": "https://www.smarttech247.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Topsec Cloud Solutions", "link": "https://www.topsec.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Viso", "link": "https://www.viso.ie", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Waratek", "link": "https://waratek.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Cedrat Technologies", "link": "https://cedrat-technologies.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "CISTEME", "link": "https://cisteme.net", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Clhynn", "link": "https://clhynn.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Codeffekt", "link": "https://codeffekt.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Cognidis", "link": "https://www.cognidis.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "COMSOL", "link": "https://www.comsol.fr", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Cortus", "link": "https://cortus.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Cross Data", "link": "https://www.crossdata.tech", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Datailor", "link": "https://www.datailor.fr", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Defacto Technologies", "link": "https://defactotech.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Delair", "link": "https://delair.aero", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Delta Concept", "link": "https://www.delta-concept.com", "status": "review", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Aerofybers Technologies – Isaac Benito", "link": "https://aerofybers-technologies.com", "status": "rejected", "reason": "skipped by agent: Small spin-off of IATA-CSIC. Directory linked the science park site instead. Only mailbox is a company-name address, left out. Isaac Benito in the queue name is probably a person; co", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Getvisibility", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (SSL handshake failure). Acquired by Forcepoint in March 2025.", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Ailtire Technologies", "link": "", "status": "rejected", "reason": "skipped by agent: Pre-launch start-up of three founders in Cork; too early for internships for now.", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "L2 Cyber Security Solutions", "link": "https://www.l2cybersecurity.com", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person training and consulting practice; no careers page.", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "Netlumi", "link": "https://netlumi.com", "status": "rejected", "reason": "skipped by agent: Very early founder-only startup in Cork; no team or careers page.", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "CS Technologies", "link": "https://www.cstechnologies.fr", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person engineering consultancy: the site presents a single engineer with a personal mobile and e-mail, and no team or careers page.", "run_id": "51033863914", "date": "2026-12-22"}
