@@ -1,6 +1,8 @@
 # internErasmus bot: every Tuesday morning it finds new companies, checks them and writes them
 # to Google Sheets. Setup guide: bot/README.md
 name: internErasmus bot
+# Test runs ("Deneme") are marked in the run list, so the check below can leave them out.
+run-name: ${{ inputs.dry_run && 'internErasmus bot (deneme)' || 'internErasmus bot' }}
 
 on:
   schedule:
@@ -21,9 +23,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 0) GitHub sometimes starts a scheduled run hours late (on 21 Dec 2026 by 7.5 hours). A scheduled
+  #    run stops here if the bot already ran in the last 20 hours (for example started by hand
+  #    because the scheduled run was late), so the bot does not run twice. Test runs do not count,
+  #    runs started by hand are never stopped, and if the check itself fails the bot runs as usual.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Skip a late scheduled run if the bot already ran
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          skip=false
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            others=$(gh api -X GET "repos/$REPO/actions/workflows/internerasmus-bot.yml/runs" \
+              -f created=">=$since" -F per_page=50 \
+              --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select((.display_title | test(\"deneme\"; \"i\")) | not) | select(.status != \"completed\" or .conclusion == \"success\")] | length") \
+              || others=0
+            if [ "${others:-0}" -gt 0 ]; then
+              skip=true
+              echo "::notice::The bot already ran in the last 20 hours, so this late scheduled run does nothing."
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
   # 1) The agents research companies. This job has read-only repository access and no
   #    Google Sheets token, so whatever a web page says cannot reach the sheet or the repo.
   agents:
+    needs: guard
+    if: ${{ needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
@@ -84,7 +122,7 @@ jobs:
   # 2) Deterministic checks and publishing. No AI runs here.
   publish:
     needs: agents
-    if: ${{ always() && needs.agents.result != 'cancelled' }}
+    if: ${{ always() && needs.agents.result != 'cancelled' && needs.agents.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

@@ -230,6 +230,10 @@ def main():
     # ---- report
     RUNS.mkdir(parents=True, exist_ok=True)
     report_path = RUNS / f"{today()}.md"
+    number = 2
+    while report_path.exists():  # a second run on the same day keeps the first report
+        report_path = RUNS / f"{today()}-{number}.md"
+        number += 1
     lines = [f"# Bot çalışması {today()} (run {rid})", ""]
     lines.append(f"- Yayın modu: {'inceleme (önce sen onaylarsın)' if mode == 'review' else 'doğrudan yayın'}")
     if dry_run:

@@ -256,6 +256,14 @@ class TestBacklogAndFinalize(unittest.TestCase):
         self.assertIn("## İzin verilmeyen komutlar", report)
         self.assertIn("- Bash: `python3 bot/scripts/sources.py add --notes 'x' | tail`", report)
 
+    def test_finalize_keeps_the_first_report_of_the_day(self):
+        e = self.e
+        e.run("finalize.py")
+        e.run("finalize.py")
+        names = {p.name for p in e.runs.glob("*.md")}
+        day = next(n for n in names if not n.endswith("-2.md"))[:-3]
+        self.assertEqual(names, {f"{day}.md", f"{day}-2.md"})
+
     def test_finalize_dry_run_marks_nothing(self):
         e = self.e
         (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
@@ -302,6 +310,56 @@ class TestPageParsing(unittest.TestCase):
         for url in ("http://127.0.0.1/", "http://localhost/", "file:///etc/passwd", "http://169.254.169.254/latest"):
             with self.assertRaises(page.FetchError):
                 page.check_public(url)
+
+
+class TestPageSeveralUrls(unittest.TestCase):
+    """Agents may not write shell loops, so page.py reads several URLs in one call."""
+
+    def run_page(self, *argv, budget=None):
+        import contextlib
+        import io
+        from unittest import mock
+        import page
+
+        def fake_fetch(url):
+            if "down" in url:
+                raise page.FetchError("connection refused")
+            name = url.split("//")[1].split(".")[0]
+            return url, f"<html><head><title>{name}</title></head><body><p>{name} " .encode() + b"x" * 5000 + b"</p></body></html>", "text/html"
+
+        out = io.StringIO()
+        with mock.patch.object(page, "fetch", fake_fetch), mock.patch.object(sys, "argv", ["page.py", *argv]), \
+                mock.patch.object(page, "MULTI_BUDGET", page.MULTI_BUDGET if budget is None else budget), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = page.main()
+        return code, out.getvalue()
+
+    def test_several_urls_in_one_call(self):
+        code, out = self.run_page("https://alpha.example", "https://down.example", "beta.example")
+        self.assertEqual(code, 0, "one page failing must not fail the whole call")
+        self.assertIn("=== https://alpha.example", out)
+        self.assertIn("=== https://down.example\nFETCH FAILED: connection refused", out)
+        self.assertIn("=== https://beta.example", out)
+        self.assertIn("Title: beta", out)
+        self.assertIn("[truncated:", out, "several pages are cut to 2,500 characters each")
+        part = out.split("=== https://alpha.example")[1].split("=== ")[0]
+        self.assertLess(len(part), 3000)
+
+    def test_one_url_works_as_before(self):
+        code, out = self.run_page("https://alpha.example")
+        self.assertEqual(code, 0)
+        self.assertNotIn("===", out)
+        self.assertGreater(len(out), 5000)
+        self.assertEqual(self.run_page("https://down.example")[0], 3)
+
+    def test_limits(self):
+        self.assertEqual(self.run_page("https://down.example", "https://down2.example")[0], 3)
+        with self.assertRaises(SystemExit):
+            self.run_page(*[f"https://s{i}.example" for i in range(6)])
+        code, out = self.run_page("https://alpha.example", "https://beta.example", budget=-1)
+        self.assertEqual(code, 0)
+        self.assertIn("Title: alpha", out)
+        self.assertIn("=== https://beta.example\nNOT READ (time limit)", out)
 
 
 class TestHarvestHelpers(unittest.TestCase):
@@ -448,6 +506,24 @@ class TestCommandSandbox(unittest.TestCase):
         runs = " ".join(step.get("run", "") for step in wf["jobs"]["agents"]["steps"])
         self.assertRegex(runs, r"apt-get install[^\n]*\bbubblewrap\b")
         self.assertRegex(runs, r"apt-get install[^\n]*\bsocat\b")
+
+    def test_late_scheduled_run_does_not_run_twice(self):
+        import yaml
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "internerasmus-bot.yml").read_text())
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["agents"]["needs"], "guard")
+        self.assertIn("needs.guard.outputs.skip != 'true'", jobs["agents"]["if"])
+        self.assertIn("needs.agents.result != 'skipped'", jobs["publish"]["if"])
+        guard = jobs["guard"]["steps"][0]["run"]
+        self.assertIn('[ "$EVENT" = "schedule" ]', guard)
+        self.assertIn("|| others=0", guard, "a failed check must not stop the weekly run")
+        self.assertIn("deneme", wf["run-name"], "test runs must be recognisable in the run list")
+
+    def test_agents_may_call_helper_scripts_by_absolute_path(self):
+        script = (ROOT / "bot" / "run_agents.sh").read_text()
+        self.assertIn('"Bash(python3 bot/scripts/$script.py *)" "Bash(python3 $PWD/bot/scripts/$script.py *)"', script)
+        for name in ("page", "harvest", "sources", "backlog", "stats", "validate", "upkeep"):
+            self.assertTrue((ROOT / "bot" / "scripts" / f"{name}.py").exists(), name)
 
     def test_run_agents_stops_on_ci_without_sandbox(self):
         import shutil
