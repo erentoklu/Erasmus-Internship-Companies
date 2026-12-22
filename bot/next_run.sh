@@ -37,8 +37,9 @@ if [ "${LIMITED:-false}" = "true" ]; then
   for i in $(seq 1 "$checks"); do
     echo "The Claude usage limit stopped the agents. Check $i of $checks after a wait..."
     sleep "${WAIT_SECONDS:-3300}"
-    out=$(timeout 180 claude -p "Reply with the single word OK." --max-turns 1 --output-format json 2>/tmp/probe-err.log) || true
-    if printf '%s' "$out" | python3 -c 'import json, sys; d = json.loads(sys.stdin.read()); sys.exit(1 if d.get("is_error") else 0)' 2>/dev/null; then
+    probe=0
+    out=$(timeout 180 claude -p "Reply with the single word OK." --max-turns 1 --output-format json 2>/tmp/probe-err.log) || probe=$?
+    if [ "$probe" -eq 0 ] && printf '%s' "$out" | python3 -c 'import json, sys; d = json.loads(sys.stdin.read()); sys.exit(1 if d.get("is_error") else 0)' 2>/dev/null; then
       reset=true
       break
     fi

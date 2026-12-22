@@ -96,7 +96,7 @@ echo "Agents finished at $(date -u +%H:%M) UTC with exit code $status"
 
 # Short log for the Actions page (result, cost, minutes, refused tool calls) and
 # bot/work/agents_meta.json for the run report.
-python3 bot/scripts/agent_log.py "$started" "$finished"
+python3 bot/scripts/agent_log.py "$started" "$finished" "$status"
 
 if [ "$status" -ne 0 ]; then
   tail -n 20 bot/work/claude-stderr.log || true
