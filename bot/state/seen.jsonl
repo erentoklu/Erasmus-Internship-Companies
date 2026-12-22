@@ -236,3 +236,36 @@
 {"company": "Oomnitza", "link": "https://www.oomnitza.com", "status": "rejected", "reason": "skipped by agent: No Irish office confirmed on the official site: it names San Francisco as headquarters and describes itself as remote-first. A 2021 IDA Ireland release mentions a Galway development ", "run_id": "51029193758", "date": "2026-12-22"}
 {"company": "Glofox", "link": "https://www.glofox.com", "status": "rejected", "reason": "skipped by agent: Now ABC Glofox, part of ABC Fitness. The official site describes a totally remote workplace and shows only an Irish phone number, no Irish office address.", "run_id": "51029193758", "date": "2026-12-22"}
 {"company": "Accenture Outsourcing Services, S.A.", "link": "", "status": "rejected", "reason": "skipped by agent: Accenture is already in the bot review list.", "run_id": "51029193758", "date": "2026-12-22"}
+{"company": "Liberty IT", "link": "https://www.liberty-it.co.uk", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Arnano", "link": "https://arnano.fr", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Asteelflash", "link": "https://asteelflash.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "ASYGN", "link": "https://asygn.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Atom XR", "link": "https://atomxr.fr", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Atraltech", "link": "https://atralgroup.com/en/", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Ausmosys", "link": "https://ausmosys.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Automatika Robotics", "link": "https://automatikarobotics.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Auvalie Innovation", "link": "https://auvalie.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Awabot", "link": "https://awabot.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Axandus", "link": "https://www.axandus.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "AXL technologies", "link": "https://www.sisyfbots.co", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Banyan.eco", "link": "https://www.banyan.eco", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "BeFC", "link": "https://www.befc.fr", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Benkei", "link": "https://www.benkei.eu", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Bloomd", "link": "https://bloomd.ai", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Bluecime", "link": "https://www.bluecime.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Calopsys", "link": "https://www.calopsys.fr", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "CARL Berger-Levrault", "link": "https://www.carl-software.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "BH Consulting", "link": "https://bhconsulting.ie", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "calQrisk", "link": "https://www.calqrisk.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "CommSec", "link": "https://commsec.ie", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Corrata", "link": "https://corrata.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Cytidel", "link": "https://www.cytidel.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Paradyn", "link": "https://paradyn.ie", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Siprotect", "link": "https://siprotect.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Threatscape", "link": "https://www.threatscape.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "CyberSentriq", "link": "https://www.cybersentriq.com", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Blue Dot Production", "link": "https://www.bluedotproduction.fr", "status": "review", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "AGAPA – Agencia para la gestión agraria y pesquera de Andalucía", "link": "", "status": "rejected", "reason": "skipped by agent: Public agency of the Andalusian government, not a company; the directory website does not belong to it.", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "AGENCIA DIGITAL HOMIA, S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Duplicate: now trades as Grupo Verko (grupoverko.com), which is already in the bot review collection.", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Acrómata, taller de impresión", "link": "", "status": "rejected", "reason": "skipped by agent: Website only shows an under-construction page; already rejected earlier.", "run_id": "51032072536", "date": "2026-12-22"}
+{"company": "Trout Software", "link": "https://trout.software", "status": "rejected", "reason": "skipped by agent: Website returned HTTP 429 on every attempt, so it could not be checked. Cyber Ireland lists it at UCD, Belfield, Dublin; worth a manual check.", "run_id": "51032072536", "date": "2026-12-22"}
