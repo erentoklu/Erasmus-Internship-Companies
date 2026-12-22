@@ -30,10 +30,17 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
 - Netlify publishes every push to main; on the free credit plan each production deploy costs 15 of 300
   monthly credits, so avoid needless pushes to main. Bot bookkeeping commits use `[skip netlify]`.
 - `bot/scripts/upkeep.py` fixes rows already on the site (directory-page links, empty contacts) before the
-  agents run; leftovers go to the `fixer` agent and every fix passes `upkeep.py gate`. The Apps Script
-  (`update_live`) writes compare-and-set only: a link only while the cell still holds the old link,
-  contacts only into an empty cell, each change logged with its old value in "Bot Güncellemeler". Keep
-  that rule; never overwrite a value the owner typed. `bot/tests/test_apps_script.py` runs the .gs in Node.
+  agents run; leftovers go to the `fixer` agent and every fix passes `upkeep.py gate`. The fixes are written
+  compare-and-set only: a link only while the cell still holds the old link, contacts only into an empty
+  cell, each change logged with its old value in "Bot Güncellemeler". Two writers follow that rule:
+  `bot/scripts/sheets_api.py` (Google service account, secrets `GOOGLE_SERVICE_ACCOUNT_JSON` and
+  `SHEET_SPREADSHEET_URL`; it reads the cells again right before writing) and the Apps Script `update_live`.
+  Keep the rule in both; never overwrite a value the owner typed. `bot/tests/test_apps_script.py` runs the
+  .gs in Node; `bot/tests/test_sheets_api.py` runs sheets_api.py against a fake sheet.
+- New companies go to the collection ("Bot İnceleme") first; with `publish_mode: live`, `publish.py append`
+  then ticks `onay` for its own high/medium rows (service account) and the Apps Script `publish_approved`
+  moves them to the site. Without the service account it uses `append_live` for those rows instead.
+  Collection runs (`rounds` above 0, `BOT_COLLECT_ONLY=1`) never put anything on the site.
 - Run workflow with `rounds` above 1 starts a collection: `bot/next_run.sh` (the `next` job) dispatches the next
   run, after the Claude usage limit resets if it stopped the agents (`agent_log.py` notes `limited`). Every run
   prints the companies the bot found as `excel-row` JSON lines (`bot/scripts/export_rows.py`) in the publish log.

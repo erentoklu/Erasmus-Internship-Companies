@@ -57,8 +57,9 @@ class Env:
             "  sector: Technology\n  status: todo\n", encoding="utf-8")
         self.env = dict(os.environ, BOT_WORK_DIR=str(self.work), BOT_STATE_DIR=str(self.state),
                         BOT_RUNS_DIR=str(self.runs), BOT_RUN_ID="test-run", PYTHONPATH=str(SCRIPTS))
-        self.env.pop("SHEET_BOT_TOKEN", None)
-        self.env.pop("BOT_MAX_NEW", None)
+        for key in ("SHEET_BOT_TOKEN", "BOT_MAX_NEW", "GOOGLE_SERVICE_ACCOUNT_JSON", "SHEET_SPREADSHEET_URL",
+                    "BOT_COLLECT_ONLY"):
+            self.env.pop(key, None)
 
     def run(self, script, *args, check=True):
         res = subprocess.run([sys.executable, str(SCRIPTS / script), *args], env=self.env, cwd=ROOT,
@@ -154,9 +155,10 @@ class TestValidate(unittest.TestCase):
         r = self.check(dict(GOOD, category="SPACE PIRACY"))
         self.assertTrue(any("category" in e for e in r.errors))
 
-    def test_low_confidence_only_in_review_mode(self):
+    def test_low_confidence_goes_to_the_collection_in_both_modes(self):
+        # publish.py moves only high and medium rows from the collection to the site
         self.assertEqual(self.check(dict(GOOD, confidence="low"), mode="review").errors, [])
-        self.assertTrue(self.check(dict(GOOD, confidence="low"), mode="live").errors)
+        self.assertEqual(self.check(dict(GOOD, confidence="low"), mode="live").errors, [])
 
     def test_skip_row(self):
         r = self.check({"company": "Gone GmbH", "skip": True, "notes": "Website down"})
@@ -629,6 +631,33 @@ class TestCollection(unittest.TestCase):
         export = [s for s in jobs["publish"]["steps"] if s.get("run") == "python3 bot/scripts/export_rows.py"]
         self.assertEqual(len(export), 1)
         self.assertIn('BOT_UPKEEP:-1}" = "0"', (ROOT / "bot" / "run_agents.sh").read_text())
+        # a collection run only collects: nothing new goes to the site
+        append = next(s for s in jobs["publish"]["steps"] if s.get("run") == "python3 bot/scripts/publish.py append")
+        self.assertEqual(append["env"]["BOT_COLLECT_ONLY"], "${{ inputs.rounds > 0 && '1' || '0' }}")
+        # collection runs do not stop the weekly run
+        self.assertIn("deneme|toplama", jobs["guard"]["steps"][0]["run"])
+
+    def test_service_account_key_only_reaches_the_publish_steps(self):
+        import yaml
+        text = (ROOT / ".github" / "workflows" / "internerasmus-bot.yml").read_text()
+        wf = yaml.safe_load(text)
+        holders = []
+        for name, job in wf["jobs"].items():
+            for step in job.get("steps", []):
+                if "GOOGLE_SERVICE_ACCOUNT_JSON" in json.dumps(step):
+                    holders.append((name, step.get("run")))
+        self.assertEqual(holders, [("publish", "python3 bot/scripts/publish.py append"),
+                                   ("publish", "python3 bot/scripts/publish.py update")])
+        self.assertNotIn("GOOGLE_SERVICE_ACCOUNT_JSON", json.dumps(wf["jobs"]["agents"]))
+
+    def test_pages_are_not_rebuilt_after_a_collection_run(self):
+        import yaml
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "internerasmus-pages.yml").read_text())
+        self.assertIn("(toplama", wf["jobs"]["pages"]["if"])
+        group = wf["concurrency"]["group"]
+        self.assertIn("(toplama", group)
+        self.assertIn("'internerasmus-bot'", group, "other runs still wait for the bot")
+        self.assertIn("github.run_id", group, "an idle run must not cancel the collection's next run")
 
 
 class TestCommandSandbox(unittest.TestCase):

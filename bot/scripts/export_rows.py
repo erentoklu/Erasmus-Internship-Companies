@@ -4,7 +4,8 @@
   export_rows.py
 
 Every line starts with "excel-row " and holds one company:
-  kind "new":  written in this run (to the review sheet, or to the site in live mode)
+  kind "new":  written to the collection ("Bot İnceleme") in this run; mode "live" if it also
+               went to the site, "review" if it waits in the collection
   kind "site": put on the site by an earlier run (status live in bot/state/seen.jsonl),
                with its current values from the live list (bot/work/live.json)
 The lines only go to the Actions log; nothing is written. A dry run prints nothing.
@@ -34,9 +35,12 @@ def rows() -> list[dict]:
         return []
     out = []
     added = {name_key(n) for n in publish.get("added", [])} if publish.get("ok") else set()
+    on_site = {name_key(n) for n in publish.get("published") or []}
     for v in read_jsonl(WORK / "validated.jsonl"):
-        if name_key(v.get("company", "")) in added:
-            out.append({"kind": "new", "mode": publish.get("mode", ""), "run_id": run_id(), "date": today(),
+        key = name_key(v.get("company", ""))
+        if key in added:
+            mode = ("live" if key in on_site else "review") if "published" in publish else publish.get("mode", "")
+            out.append({"kind": "new", "mode": mode, "run_id": run_id(), "date": today(),
                         **{k: str(v.get(k, "") or "") for k in FIELDS}})
     earlier = {}
     for s in read_jsonl(STATE / "seen.jsonl"):

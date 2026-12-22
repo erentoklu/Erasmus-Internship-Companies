@@ -199,8 +199,7 @@ def check_row(raw: dict, tax: dict, cfg: dict, blocked: set[str]) -> Row:
     if conf not in ("high", "medium", "low"):
         conf = "low"
     row.out["confidence"] = conf
-    if cfg.get("publish_mode") == "live" and conf == "low":
-        row.errors.append("confidence low: not allowed in live mode")
+    # Low confidence is fine for the collection; publish.py only moves high and medium rows to the site.
     row.out["notes"] = text(r["notes"])[:300]
     return row
 
