@@ -30,6 +30,9 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   `find_countries()` (the code between `// filter-logic:start` and `// filter-logic:end`; `test_pages.py`
   runs it in Node and compares it with Python). After changing fields or countries run
   `python3 bot/scripts/build_pages.py --filters-only`.
+- The dates on the "Recently Added" cards: `build_pages.py` keeps the first day it saw each company in
+  `bot/pages/added.jsonl` and copies the days between the `internerasmus-dates` markers in index.html.
+  Companies 1 to 1783 were on the site before that and their day is not known: never make one up.
 - `google96b74d28b3bbc6f6.html` in the root verifies the site in Google Search Console, which checks it
   again from time to time: never delete, rename or edit it (`test_site.py` checks it).
 - Netlify publishes every push to main and the number of deploys is limited, so avoid needless pushes to

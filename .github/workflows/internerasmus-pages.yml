@@ -1,6 +1,6 @@
 # internErasmus pages: builds the country and field pages (internships/), sitemap.xml, robots.txt and
-# the "Browse" links on the main page from the live company list, and commits them. Netlify then
-# publishes the commit. Runs after every "internErasmus bot" run except collection runs; you can also start it by hand
+# the "Browse" links and "Recently Added" dates on the main page from the live company list, and commits
+# them. Netlify then publishes the commit. Runs after every "internErasmus bot" run except collection runs; you can also start it by hand
 # (Actions → internErasmus pages → Run workflow), for example after editing the sheet.
 # A run that finds no change commits nothing, so Netlify does not publish (and spends no credits).
 # Settings: bot/pages.yaml
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "internerasmus-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A internships sitemap.xml robots.txt index.html
+          git add -A internships sitemap.xml robots.txt index.html bot/pages
           if git diff --cached --quiet; then
             echo "Sayfalarda değişiklik yok, commit atılmadı."
             exit 0

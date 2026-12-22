@@ -5,6 +5,7 @@ Run from the repository root:  python3 -m unittest discover -s bot/tests -v
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -112,9 +113,8 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(out["link"], list(self.LINKS.values()) + [""])
 
 
-@unittest.skipUnless(shutil.which("node"), "node is not installed")
-class TestCompanyCount(unittest.TestCase):
-    """The number in the header is the number of companies in the list, whatever else is in the sheet."""
+class _Visit(unittest.TestCase):
+    """One visit to the main page: script.js runs in Node (site_harness.js) on a made-up sheet."""
 
     @staticmethod
     def sheet(companies: int, tab: str = "cold") -> list[dict]:
@@ -126,14 +126,20 @@ class TestCompanyCount(unittest.TestCase):
         rows += [{"id": companies + 3 + i, "company": "", "location": "", "tab": ""} for i in range(10)]
         return rows
 
-    def visit(self, rows: list[dict], cache: list[dict] | None = None) -> dict:
+    def visit(self, rows: list[dict], cache: list[dict] | None = None, dates: dict | None = None,
+              timezone: str = "UTC") -> dict:
         result = subprocess.run(["node", str(Path(__file__).with_name("site_harness.js"))],
-                                input=json.dumps({"rows": rows, "cache": cache}), capture_output=True,
-                                text=True, timeout=60)
+                                input=json.dumps({"rows": rows, "cache": cache, "dates": dates}),
+                                capture_output=True, text=True, timeout=60, env={**os.environ, "TZ": timezone})
         self.assertEqual(result.returncode, 0, result.stderr)
         out = json.loads(result.stdout)
         self.assertEqual(out["errors"], [])
         return out
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestCompanyCount(_Visit):
+    """The number in the header is the number of companies in the list, whatever else is in the sheet."""
 
     def test_unfinished_rows_are_not_counted(self):
         out = self.visit(self.sheet(1003))
@@ -155,6 +161,28 @@ class TestCompanyCount(unittest.TestCase):
         out = self.visit(rows, cache=self.sheet(60))
         self.assertEqual(out["cached"], {"header": "(60)", "list": "60 companies"})
         self.assertEqual((out["header"], out["list"]), ("(61)", "61 companies"))
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestAddedDate(_Visit):
+    """The "Recently Added" cards show the day a company was added, when that day is known."""
+
+    DATES = {"2026-12-21": [58, 59], "2026-12-22": [60]}
+
+    def test_date_on_the_recent_cards_only(self):
+        for timezone in ("America/Los_Angeles", "Europe/Istanbul", "Pacific/Auckland"):
+            with self.subTest(timezone=timezone):
+                out = self.visit(self.sheet(60), dates=self.DATES, timezone=timezone)
+                self.assertEqual(out["recentDays"][:4], [
+                    'Added <time datetime="2026-12-22">22 Dec 2026</time>',
+                    'Added <time datetime="2026-12-21">21 Dec 2026</time>',
+                    'Added <time datetime="2026-12-21">21 Dec 2026</time>',
+                    ""])
+                self.assertEqual(set(out["recentDays"][3:]), {""}, "no date for a company without a known day")
+                self.assertEqual(set(out["listDays"]), {""}, "only the Recently Added tab shows dates")
+
+    def test_page_without_dates(self):
+        self.assertEqual(set(self.visit(self.sheet(60))["recentDays"]), {""})
 
 
 class TestSearchConsole(unittest.TestCase):
