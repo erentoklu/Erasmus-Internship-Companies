@@ -25,6 +25,9 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   from the live sheet. `.github/workflows/internerasmus-pages.yml` runs it after each
   bot run and commits the result. Never edit those generated files by hand; change the script or the
   settings.
+- `share/` holds the pictures WhatsApp, LinkedIn and others show for a shared site link (`og:image`), one per
+  round number of companies. `build_pages.py` uses the largest number that is still true, on the main page and
+  every generated page. WhatsApp cuts a square from the middle, so keep the text inside the middle 630 pixels.
 - `.github/images/` holds the README screenshot (`website.png`) and the picture GitHub shows for shared
   repository links (`social-preview.png`; GitHub uses it only after an upload in the repository settings).
 - The same script writes the field and country settings of the main page's search filters (JSON between

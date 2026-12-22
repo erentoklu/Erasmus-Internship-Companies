@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import unittest
 from html.parser import HTMLParser
@@ -40,6 +41,29 @@ class TestExternalScripts(unittest.TestCase):
                 self.assertRegex(attrs["src"], r"@\d+\.\d+\.\d+/", "pin an exact version in the URL")
                 self.assertRegex(attrs.get("integrity") or "", r"^sha(256|384|512)-[A-Za-z0-9+/]+={0,2}$")
                 self.assertEqual(attrs.get("crossorigin"), "anonymous")
+
+
+class TestShareImages(unittest.TestCase):
+    """The pictures for link previews. WhatsApp ignores a picture above 600 KB."""
+
+    def test_pictures_match_the_tags(self):
+        pictures = sorted((ROOT / "share").glob("*.png"))
+        self.assertTrue(pictures)
+        for path in pictures:
+            with self.subTest(path=path.name):
+                data = path.read_bytes()
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
+                self.assertLess(len(data), 300_000)
+
+    def test_every_page_has_a_picture_that_exists(self):
+        site = "https://internerasmus.com/"
+        for path in (INDEX_HTML, *(ROOT / "internships").rglob("index.html")):
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                urls = re.findall(r'<meta property="og:image" content="([^"]*)">', path.read_text(encoding="utf-8"))
+                self.assertEqual(len(urls), 1)
+                self.assertTrue(urls[0].startswith(site), urls[0])
+                self.assertTrue((ROOT / urls[0][len(site):]).is_file(), urls[0])
 
 
 class TestTemplates(unittest.TestCase):

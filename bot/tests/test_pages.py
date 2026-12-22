@@ -273,6 +273,8 @@ class TestBuild(unittest.TestCase):
             self.assertIn("    <!-- internerasmus-meta:start: generated description -->\r\n"
                           f'    <meta name="description" content="{bp.e(text)}">\r\n'
                           f'    <meta property="og:description" content="{bp.e(text)}">\r\n'
+                          '    <meta property="og:image" content="https://internerasmus.com/logo.png">\r\n'
+                          '    <meta name="twitter:card" content="summary">\r\n'
                           "    <!-- internerasmus-meta:end -->\r\n</head>", index)
             self.assertTrue(result.description_updated)
 
@@ -444,6 +446,37 @@ class TestBuild(unittest.TestCase):
             self.assertFalse((root / "internships").exists())
             self.assertFalse((root / "sitemap.xml").exists())
             self.assertEqual((root / "index.html").read_bytes().decode("utf-8"), INDEX_HTML)
+
+
+class TestShareImage(unittest.TestCase):
+    """The picture that WhatsApp, LinkedIn and others show next to a shared link: share/<number>.png."""
+
+    def test_largest_number_that_is_still_true(self):
+        with site() as root:
+            self.assertEqual(bp.share_number(root, 1813), 0, "no pictures: the logo")
+            (root / "share").mkdir()
+            for name in ("1500.png", "1800.png", "2000.png", "draft.png", "3000.txt"):
+                (root / "share" / name).write_bytes(b"")
+            for companies, number in ((1499, 0), (1500, 1500), (1813, 1800), (1999, 1800), (2000, 2000),
+                                      (9000, 2000)):
+                with self.subTest(companies=companies):
+                    self.assertEqual(bp.share_number(root, companies), number)
+
+    def test_every_page_names_the_picture(self):
+        with site() as root:
+            (root / "share").mkdir()
+            (root / "share/20.png").write_bytes(b"")
+            plan, _ = build(root, sample_rows())
+            self.assertEqual(len(plan.companies), 22)
+            pages = [root / "index.html", *(root / "internships").rglob("index.html")]
+            self.assertEqual(len(pages), len(plan.pages()) + 1)
+            for path in pages:
+                with self.subTest(path=str(path.relative_to(root))):
+                    page = path.read_text(encoding="utf-8")
+                    self.assertEqual(page.count('property="og:image"'), 1)
+                    self.assertIn('<meta property="og:image" content="https://internerasmus.com/share/20.png">', page)
+                    self.assertIn("internErasmus: 20+ European companies", page)
+                    self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
 
 
 class TestReadme(unittest.TestCase):
