@@ -140,3 +140,65 @@
 {"company": "ABB", "link": "", "status": "rejected", "reason": "skipped by agent: ABB websites (abb.com and new.abb.com) timed out on every attempt, so the Spanish office could not be checked. A large company with a Paterna site that the owner may add by hand.", "run_id": "51023124387", "date": "2026-12-22"}
 {"company": "acaé", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: www.acae.fr does not resolve and acae.fr has an invalid certificate. Minalogic lists a small EU project consultancy in Strasbourg founded in 2025.", "run_id": "51023124387", "date": "2026-12-22"}
 {"company": "SEKUENS", "link": "https://www.idepa.es", "status": "rejected", "reason": "skipped by agent: Duplicate of Agencia Sekuens in the same run: sekuens.es redirects to idepa.es, the same public agency of Asturias.", "run_id": "51023124387", "date": "2026-12-22"}
+{"company": "Agencia Andaluza de Instituciones Culturales", "link": "https://www.aaiicc.es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AICA", "link": "https://www.aica.gob.es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AMAYA", "link": "https://www.agenciamedioambienteyagua.es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABC de Sevilla", "link": "https://www.abc.es/sevilla/", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aberekin", "link": "https://www.aberekin.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Abervian", "link": "https://abervian.es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Abiopep", "link": "https://www.abiopep.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Accountali", "link": "https://accountali.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Achucarro Basque Center for Neuroscience", "link": "https://www.achucarro.org", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Leitat", "link": "https://leitat.org", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Active Business & Technology", "link": "https://grupoactive.es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Activation", "link": "https://www.activation.fr", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acute Design", "link": "https://www.acute-design.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Adentis", "link": "https://www.adentis.fr", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ADMIR", "link": "https://www.admir-analysis.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Adobis Group", "link": "https://adobisgroup.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AEDVICES", "link": "https://aedvices.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aequil Science", "link": "https://www.aequilscience.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AGIGA", "link": "https://www.agiga.net", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aginov", "link": "https://aginov.fr", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AIoTrust", "link": "https://aiotrust.io", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "3DFils", "link": "https://3dfils.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aertec", "link": "https://aertecsolutions.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Accenture", "link": "https://www.accenture.com/es-es", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Sonaca Spain", "link": "https://www.sonaca.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Bohemia Interactive", "link": "https://www.bohemia.net", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Warhorse Studios", "link": "https://warhorsestudios.cz", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "SCS Software", "link": "https://www.scssoft.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "MADFINGER Games", "link": "https://www.madfingergames.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Keen Software House", "link": "https://www.keenswh.com", "status": "review", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABB Asea Brown Boveri S.A.", "link": "http://www.abb.com", "status": "rejected", "reason": "skipped by agent: ABB websites timed out again, so the Spanish office could not be checked. Already rejected for this in run 51023124387; the owner may add it by hand.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABIEGA EN RIBERA, S. L. (NOMBRE COMERCIAL. ALBAENRIBERA, S. L.)", "link": "http://www.albaenribera.com", "status": "rejected", "reason": "skipped by agent: Very small family winery (Alba en Ribera) with vineyard in Burgos and office in Gijon; no sign of a team or internships.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABLANAL S.A.", "link": "https://www.serigrafiarte.com", "status": "rejected", "reason": "skipped by agent: Serigrafiarte, an online shop for printed clothing and merchandising in Ourense; shops are skipped.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABUS", "link": "https://www.abus.com", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403), so the Spanish office and its work could not be checked.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ABYNTEK BIOPHARMA, S.L.", "link": "http://www.abyntek.com", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403). Third-party pages describe a bioreagent supplier in Derio; worth a manual check.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ACCENTURE ANALYTICS, S. L.", "link": "", "status": "rejected", "reason": "skipped by agent: Old Neo Metrics company now under the Accenture name; the listed website neo-metrics.com no longer resolves.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Accepta Servicios Integrales", "link": "http://acceptasi.es", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403); third-party sources describe telephone insurance sales for the Santalucia group.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acción Internacional de Ayuda Academia", "link": "https://www.todalaley.com", "status": "rejected", "reason": "skipped by agent: Website todalaley.com is an outdated legal gazette search page with no company details or contacts; appears dormant.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acción Viajes", "link": "", "status": "rejected", "reason": "skipped by agent: The listed website quehoteles.com is run by Veturis Travel S.A. in La Orotava and does not name Acción Viajes, which APTE places in Málaga; ownership not confirmed.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Ace Oleanatur", "link": "", "status": "rejected", "reason": "skipped by agent: Small olive grove and oil producer in Mont-ras; no careers page, team information or shared mailbox, and the website is marked as a provisional prototype.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acrómata", "link": "", "status": "rejected", "reason": "skipped by agent: Website only shows an under-construction page; a web search found no other official site.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "ACT INGENIERIA Y CONSTRUCCIÓN, SOCIEDAD LIMITADA", "link": "", "status": "rejected", "reason": "skipped by agent: No working website: actingenieria.es does not resolve and a search found no other site.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Activa Temp ETT S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Temporary staffing agency (ETT).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "3Digital Manufacturing Lab", "link": "", "status": "rejected", "reason": "skipped by agent: Not a company: a joint laboratory of Eurecat and the University of Girona without its own website.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AERNNOVA AIRCRAFT SERVICES, S.A.U.", "link": "", "status": "rejected", "reason": "skipped by agent: Subsidiary of Aernnova, already on the site (id 1810).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AERNNOVA ENGINEERING DIVISION S.A.U.", "link": "", "status": "rejected", "reason": "skipped by agent: Division of Aernnova, already on the site (id 1810).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aeroblade Structures, S.A.", "link": "", "status": "rejected", "reason": "skipped by agent: Aeroblade is already on the site (id 1811).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Aertec, Ingeniería y Desarrollos, S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Duplicate of the Aertec row in this batch.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Agapea Factory, S.A.", "link": "", "status": "rejected", "reason": "skipped by agent: Online bookshop with pickup stores (agapea.com); shops are not listed. The directory domain agapea.es does not resolve.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Agapea Library, S.L.", "link": "", "status": "rejected", "reason": "skipped by agent: Same online bookshop business as Agapea Factory (same directory address and website); shops are not listed.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Agencia de Servicios Sociales y dependencia de Andalucía – ASSDA", "link": "", "status": "rejected", "reason": "skipped by agent: Public social services administration; its official site marks the agency as Integrado (merged into another body).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AGP RENTAL", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; the directory lists only a personal e-mail.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AGP SOLAR 1 SOCIEDAD LIMITADA.", "link": "", "status": "rejected", "reason": "skipped by agent: Appears to be a project company with no website of its own; the directory lists the site of another group (atlanticayield.com).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "AGP SOLAR 2 SOCIEDAD LIMITADA", "link": "", "status": "rejected", "reason": "skipped by agent: Appears to be a project company like AGP Solar 1; no website of its own found.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Abidiam South", "link": "", "status": "rejected", "reason": "skipped by agent: No company website found; listed by the directory only as a business centre.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Accra West", "link": "", "status": "rejected", "reason": "skipped by agent: No website in the park directory and none found by search.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acolab 1992-95 Asesores Empresa", "link": "", "status": "rejected", "reason": "skipped by agent: Website www.acolabasesoresempresa.es does not load (connection timeout).", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Acqua Rosae Fashion", "link": "", "status": "rejected", "reason": "skipped by agent: No website in the park directory and none found by search.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Hexage", "link": "", "status": "rejected", "reason": "skipped by agent: Official site gives no city or address, no shared mailbox, and shows no update since 2019; possibly dormant.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Polyperfect", "link": "", "status": "rejected", "reason": "skipped by agent: Official site gives no city or address. A Czech news article places the studio in Zlin; contact@polyperfect.com is on the site if the owner wants to add it by hand.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Rake in Grass", "link": "", "status": "rejected", "reason": "skipped by agent: Three-person team in Prague that says it works from home without an office.", "run_id": "51026472306", "date": "2026-12-22"}
+{"company": "Quiet Dimensions", "link": "", "status": "rejected", "reason": "skipped by agent: Very small founder team; official site gives no city and only a personal e-mail.", "run_id": "51026472306", "date": "2026-12-22"}
