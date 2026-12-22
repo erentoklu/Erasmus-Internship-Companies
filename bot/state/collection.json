@@ -1,30 +1,31 @@
 {
   "date": "2026-12-22",
-  "waiting": 350,
+  "waiting": 470,
   "countries": {
     "Czechia": 12,
-    "France": 158,
+    "Denmark": 1,
+    "France": 197,
     "Germany": 2,
-    "Ireland": 94,
-    "Italy": 1,
-    "Spain": 80,
-    "United Kingdom": 3
+    "Ireland": 134,
+    "Italy": 28,
+    "Spain": 92,
+    "United Kingdom": 4
   },
   "categories": {
-    "ARCHITECTURE": 1,
-    "BIOTECH": 10,
-    "BUSINESS": 25,
-    "CREATIVE": 16,
-    "DESIGN": 7,
+    "ARCHITECTURE": 11,
+    "BIOTECH": 14,
+    "BUSINESS": 28,
+    "CREATIVE": 40,
+    "DESIGN": 12,
     "EDUCATION": 4,
-    "ENGINEERING": 161,
+    "ENGINEERING": 220,
     "FINANCE": 3,
-    "HEALTHCARE": 7,
-    "LAW": 4,
-    "LOGISTICS": 2,
-    "MARKETING": 12,
-    "MEDIA": 12,
-    "RESEARCH": 19,
-    "SOFTWARE": 176
+    "HEALTHCARE": 12,
+    "LAW": 5,
+    "LOGISTICS": 3,
+    "MARKETING": 13,
+    "MEDIA": 20,
+    "RESEARCH": 20,
+    "SOFTWARE": 220
   }
 }

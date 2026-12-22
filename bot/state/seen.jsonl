@@ -691,3 +691,36 @@
 {"company": "Aloha Cloud Consulting", "link": "http://www.alohaclouds.com", "status": "rejected", "reason": "skipped by agent: Website only shows a request verification screen, so the company could not be checked.", "run_id": "51154842786", "date": "2026-12-22"}
 {"company": "ALSA", "link": "https://www.alsa.com", "status": "rejected", "reason": "skipped by agent: Official pages return no readable text, so no fact could be checked on an opened page.", "run_id": "51154842786", "date": "2026-12-22"}
 {"company": "Altris", "link": "https://www.altris.ai", "status": "rejected", "reason": "skipped by agent: No office in Spain confirmed: the official site shows only a Chicago address; only the APTE directory lists Malaga TechPark.", "run_id": "51154842786", "date": "2026-12-22"}
+{"company": "34BigThings", "link": "https://34bigthings.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "AnotheReality", "link": "https://www.anothereality.io", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Caracal Games", "link": "https://www.caracalgames.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Digital Lighthouse", "link": "https://digitallighthouse.it", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Digitalmoka", "link": "https://www.digitalmoka.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "dpstudios", "link": "https://www.dpstudios.it", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Evonove", "link": "https://evonove.it", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Exeed", "link": "https://exeed.gg", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Futurats", "link": "https://futurats.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Idra Interactive Studios", "link": "https://idrainteractivestudios.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Invader Studios", "link": "https://invaderstudiosofficial.com/site/", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Italian Games Factory", "link": "https://www.italiangamesfactory.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Little Sewing Machine", "link": "https://www.littlesewingmachine.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Maga Animation Studio", "link": "https://www.maga-animation.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Melazeta", "link": "https://www.melazeta.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Milestone", "link": "https://milestone.it", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Nacon Studio Milan", "link": "https://www.naconstudiomilan.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Open Lab", "link": "https://open-lab.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Opera Ludica", "link": "https://operaludica.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Santa Ragione", "link": "https://www.santaragione.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Stormind Games", "link": "https://stormindgames.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Studio Evil", "link": "https://www.studioevil.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Tiny Bull Studios", "link": "https://tinybullstudios.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Untold Games", "link": "https://untoldgames.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "We Are Muesli", "link": "https://wearemuesli.it", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Rortos", "link": "https://www.rortos.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Ubisoft Milan", "link": "https://www.ubisoft.com/en-us/company/careers/locations/milan/ubisoft-milan", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Element Pictures", "link": "https://elementpictures.ie", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Lighthouse Studios", "link": "https://lighthousestudios.ie", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Paper Owl Films", "link": "https://paperowlfilms.com", "status": "review", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Broken Arms Games", "link": "", "status": "rejected", "reason": "skipped by agent: Website is in maintenance mode with no company information", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "One-O-One Games", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (SSL certificate error).", "run_id": "51157947319", "date": "2026-12-22"}
+{"company": "Trinity Team", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection failed).", "run_id": "51157947319", "date": "2026-12-22"}

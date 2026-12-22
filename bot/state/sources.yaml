@@ -152,3 +152,35 @@ sources:
   harvested: 92
   notes: All 5 pages of 93 members read, state bodies, universities, institutes and pure builders left out. Woods Ps Engineering
     skipped, no working website found
+- url: https://madridfilmoffice.com/directorio-empresas
+  name: Madrid Film Office Company Directory
+  country: Spain
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 400
+  harvested: 0
+  notes: Static HTML. Index links to category pages /business_category/slug/, each entry has web, email and phone inline.
+    Start with productoras-de-animacion, productoras-de-cine, productoras-de-television, productoras-de-publicidad, estudios-de-postproduccion,
+    diseno-interactivos-multimedia, diseno-y-produccion-grafica. Skip catering, rental, schools, associations.
+- url: https://www.screenproducersireland.com/directory
+  name: Screen Producers Ireland Production Company Directory
+  country: Ireland
+  sector: MEDIA, CREATIVE
+  status: partial
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 200
+  harvested: 25
+  notes: About 286 links on one page, 25 producers added, the rest left for a later run
+- url: https://iideassociation.com/associazione/soci
+  name: IIDEA Italian Video Game Association Members
+  country: Italy
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 90
+  harvested: 30
+  notes: IIDEA members, 30 Italian studios added by hand, global publishers and other members skipped, names derived from
+    domains
