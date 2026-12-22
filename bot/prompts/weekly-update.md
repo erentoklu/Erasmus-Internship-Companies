@@ -14,8 +14,10 @@ Nobody will answer questions during the run. Make reasonable decisions and keep 
 - Companies per enricher batch: {{BATCH_SIZE}}; at most {{PARALLEL}} enrichers at the same time
 - Harvest at most {{MAX_SOURCES}} sources; keep at least {{MIN_SOURCES}} unharvested sources in the queue
 - Focus countries for this run: {{FOCUS}}
+- Country with few companies in this run's focus: {{LOW_FOCUS}}
 - Owner's priority countries: {{PRIORITY}}
 - Focus fields: {{FIELDS}}
+- Focus field this run makes sure has sources: {{FOCUS_FIELD}}
 - Fields the site already has plenty of: {{FEWER_FIELDS}}
 - Excluded countries: {{EXCLUDED}}
 
@@ -41,20 +43,25 @@ Run each as one plain command on one line: pipes, redirects, chained commands, `
    `python3 bot/scripts/stats.py categories`, `python3 bot/scripts/sources.py list`,
    `python3 bot/scripts/backlog.py count` and `python3 bot/scripts/upkeep.py status`. The focus
    countries for this run are {{FOCUS}}: the owner's priority countries with the fewest companies
-   on the site and in the collection, plus a country that has few. If none are set,
+   on the site and in the collection, plus a country that has few ({{LOW_FOCUS}}). If none are set,
    choose countries in the site filter with few companies, favouring countries with many
    Erasmus internships (for example Spain, Italy, France, Ireland, Czechia, Sweden, Denmark,
    Austria, Belgium, Portugal, Finland) over tiny ones.
-2. **Sources.** If fewer than {{MIN_SOURCES}} sources in the focus countries and the focus fields
-   have status `todo` or `partial`, call `scout` once and ask for {{MIN_SOURCES}} new sources in
-   the focus countries (spread over them), most of them in the focus fields ({{FIELDS}}): for
-   example member directories of architects' chambers and associations, design studio and design
-   association lists, film, TV, animation and VFX producers' associations or a film commission's
-   production guide, photography, gallery and game developer associations. Tell it to skip sources
-   that list mainly {{FEWER_FIELDS}} companies.
+2. **Sources.** Call `scout` once if one of these holds, and ask in that one call for all that is
+   missing. Tell it to skip sources that list mainly {{FEWER_FIELDS}} companies.
+   - Fewer than {{MIN_SOURCES}} sources in the focus countries and the focus fields have status
+     `todo` or `partial`: ask for {{MIN_SOURCES}} new sources in the focus countries (spread over
+     them), most of them in the focus fields ({{FIELDS}}): for example member directories of
+     architects' chambers and associations, design studio and design association lists, film, TV,
+     animation and VFX producers' associations or a film commission's production guide,
+     photography, gallery and game developer associations.
+   - {{LOW_FOCUS}} has no `todo` or `partial` source: ask for 2 sources there, in any field.
+   - No `todo` or `partial` source is in the {{FOCUS_FIELD}} field: ask for 2 sources in that field
+     in the focus countries.
 3. **Backlog.** If the backlog has fewer than {{MAX_NEW}} companies, call `harvester` for
-   up to {{MAX_SOURCES}} `todo` or `partial` sources: sources in the focus fields and the focus
-   countries first, sources that list mainly {{FEWER_FIELDS}} companies only when nothing else is
+   up to {{MAX_SOURCES}} `todo` or `partial` sources: a source in {{LOW_FOCUS}} or one in the
+   {{FOCUS_FIELD}} field first when there is one, then sources in the focus fields and the focus
+   countries, sources that list mainly {{FEWER_FIELDS}} companies only when nothing else is
    left. You may run two harvesters at the same time. Then check `backlog.py count` again.
 4. **Queue.** Run `python3 bot/scripts/backlog.py take {{MAX_NEW}}`. It writes
    `bot/work/queue-1.jsonl`, `queue-2.jsonl`, ... and tells you the output file for each. It

@@ -92,10 +92,11 @@ class Env:
         (self.work / "live.json").write_text(json.dumps(live), encoding="utf-8")
         (self.state / "sources.yaml").write_text("sources: []\n", encoding="utf-8")
         self.saved = {k: os.environ.get(k) for k in ("BOT_WORK_DIR", "BOT_STATE_DIR", "BOT_RUNS_DIR",
-                                                     "BOT_RUN_ID", "SHEET_BOT_TOKEN")}
+                                                     "BOT_RUN_ID", "SHEET_BOT_TOKEN", "GITHUB_RUN_NUMBER")}
         os.environ.update(BOT_WORK_DIR=str(self.work), BOT_STATE_DIR=str(self.state), BOT_RUNS_DIR=str(self.runs),
                           BOT_RUN_ID="test-run")
         os.environ.pop("SHEET_BOT_TOKEN", None)
+        os.environ.pop("GITHUB_RUN_NUMBER", None)
         self.m = {}
         for name in ("common", "page", "validate", "stats", "upkeep", "publish", "finalize"):
             self.m[name] = importlib.reload(importlib.import_module(name))
@@ -512,6 +513,24 @@ class TestCountries(UpkeepCase):
         # a broken file counts as an empty collection
         (self.e.state / "collection.json").write_text("not json")
         self.assertEqual(stats.focus_countries(cfg, tax), ["Spain", "Netherlands", "Czechia"])
+
+    def test_low_coverage_countries_and_focus_fields_take_turns(self):
+        stats = self.e.m["stats"]
+        tax = self.e.m["common"].load_taxonomy()
+        (self.e.state / "collection.json").write_text(json.dumps({"countries": {"Czechia": 3}}))
+        cfg = {"target_countries_priority": ["Germany"], "focus_countries_per_run": 1,
+               "low_coverage_countries": ["Czechia", "Sweden", "Italy", "Malta", "Cyprus", "Latvia"],
+               "target_fields_priority": ["ARCHITECTURE", "DESIGN", "MEDIA"]}
+        picks, fields = [], []
+        for number in range(1, 6):
+            os.environ["GITHUB_RUN_NUMBER"] = str(number)
+            picks.append(stats.focus_countries(cfg, tax))
+            fields.append(stats.focus_field(cfg))
+        # the four with the fewest companies take turns: Czechia has three waiting, Latvia is fifth
+        self.assertEqual([p[-1] for p in picks], ["Italy", "Malta", "Cyprus", "Sweden", "Italy"])
+        self.assertEqual({p[0] for p in picks}, {"Germany"})
+        self.assertEqual(fields, ["DESIGN", "MEDIA", "ARCHITECTURE", "DESIGN", "MEDIA"])
+        self.assertEqual(stats.focus_field({}), "")
 
     def test_country_spellings(self):
         stats = self.e.m["stats"]
