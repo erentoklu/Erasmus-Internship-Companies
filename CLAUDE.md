@@ -44,5 +44,7 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
 - Run workflow with `rounds` above 1 starts a collection: `bot/next_run.sh` (the `next` job) dispatches the next
   run, after the Claude usage limit resets if it stopped the agents (`agent_log.py` notes `limited`). Every run
   prints the companies the bot found as `excel-row` JSON lines (`bot/scripts/export_rows.py`) in the publish log.
+  GitHub masks every line of the multi-line `GOOGLE_SERVICE_ACCOUNT_JSON` secret in that job, `{` and `}` included,
+  so the lines read `excel-row ***"kind": ...***`: put the braces back before parsing them.
 - Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
 - The owner reads Turkish; write user-facing text (reports, docs) in Turkish, data rows in English.

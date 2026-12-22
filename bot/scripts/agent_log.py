@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Summarise one agents run from its Claude Code transcript (bot/work/transcript.jsonl).
 
-  agent_log.py STARTED FINISHED     (Unix times in seconds, taken by run_agents.sh)
-  agent_log.py --outputs            "limited=..." and "weekly=..." lines for $GITHUB_OUTPUT
+  agent_log.py STARTED FINISHED [EXIT]   (Unix times in seconds and Claude Code's exit code,
+                                         taken by run_agents.sh)
+  agent_log.py --outputs                 "limited=..." and "weekly=..." lines for $GITHUB_OUTPUT
 
 Prints a short summary for the Actions log and writes bot/work/agents_meta.json for the
 run report: result, turns, cost, minutes on the clock and the tool calls that were refused.
@@ -19,9 +20,12 @@ import sys
 from common import WORK
 
 REFUSAL_WORDS = ("permission", "denied", "not allowed", "haven't granted", "requires approval")
-# Messages of a run stopped by the plan's usage limit (or an API too busy to answer). Only
-# looked at when the run did not end normally: a summary may well mention a "per-run limit".
-LIMIT_RE = re.compile(r"limit reached|hit your (usage |session |weekly )?limit|usage limit|rate.?limit|overloaded", re.I)
+# Messages of a run stopped by the plan's usage limit (or an API too busy to answer), such as
+# "You've hit your 5-hour limit · resets 2:20pm (UTC)", "Weekly limit reached ∙ resets Dec 28"
+# or "Claude AI usage limit reached|1766400000". Only looked at when the run did not end
+# normally: a summary may well mention a "per-run limit".
+LIMIT_RE = re.compile(r"limit reached|hit your\b[^\n.]{0,40}?\blimit|usage limit|limit\W{1,4}resets|rate.?limit|overloaded",
+                      re.I)
 MAX_LISTED = 20
 
 
@@ -80,9 +84,9 @@ def read_transcript(path):
     return result, refused
 
 
-def usage_limit(result: dict, stderr: str) -> tuple[bool, bool]:
+def usage_limit(result: dict, stderr: str, exit_code: int = 0) -> tuple[bool, bool]:
     """(limited, weekly): whether the usage limit stopped the run, and whether it was the weekly one."""
-    if result.get("subtype") == "success" and not result.get("is_error"):
+    if exit_code == 0 and result.get("subtype") == "success" and not result.get("is_error"):
         return False, False
     text = " ".join([str(result.get("result") or ""), str(result.get("error") or ""), stderr[-4000:]])
     if not LIMIT_RE.search(text):
@@ -110,6 +114,7 @@ def main():
         return outputs()
     try:
         started, finished = float(sys.argv[1]), float(sys.argv[2])
+        exit_code = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     except (IndexError, ValueError):
         print(__doc__)
         return 2
@@ -119,7 +124,7 @@ def main():
         stderr = (WORK / "claude-stderr.log").read_text(encoding="utf-8", errors="replace")
     except OSError:
         stderr = ""
-    limited, weekly = usage_limit(result, stderr)
+    limited, weekly = usage_limit(result, stderr, exit_code)
     meta = {
         "status": result.get("subtype"),
         "is_error": result.get("is_error"),

@@ -502,12 +502,12 @@ class TestAgentLog(unittest.TestCase):
 class TestCollection(unittest.TestCase):
     """Runs in a row until the Claude usage limit (Run workflow with "rounds" above 1)."""
 
-    def meta_for(self, result, stderr=""):
+    def meta_for(self, result, stderr="", exit_code=None):
         e = Env()
         try:
             (e.work / "transcript.jsonl").write_text(json.dumps(dict(type="result", **result)) + "\n")
             (e.work / "claude-stderr.log").write_text(stderr)
-            e.run("agent_log.py", "1000", "1100")
+            e.run("agent_log.py", "1000", "1100", *([] if exit_code is None else [str(exit_code)]))
             meta = json.loads((e.work / "agents_meta.json").read_text())
             outputs = e.run("agent_log.py", "--outputs").stdout
             return meta, outputs
@@ -524,6 +524,23 @@ class TestCollection(unittest.TestCase):
         self.assertEqual((meta["limited"], meta["weekly_limit"]), (True, True))
         self.assertEqual(outputs.split(), ["limited=true", "weekly=true"])
 
+    def test_current_limit_messages_are_recognised(self):
+        # what Claude Code said when the 5-hour limit stopped a run on 2026-12-22
+        five_hours = "You've hit your 5-hour limit · resets 2:20pm (UTC)"
+        meta, outputs = self.meta_for({"subtype": "success", "is_error": True, "result": five_hours}, exit_code=1)
+        self.assertEqual((meta["limited"], meta["weekly_limit"]), (True, False))
+        self.assertEqual(outputs.split(), ["limited=true", "weekly=false"])
+        meta, _ = self.meta_for({"subtype": "success", "is_error": True,
+                                 "result": "You've hit your weekly limit · resets Dec 29, 9am (UTC)"}, exit_code=1)
+        self.assertEqual((meta["limited"], meta["weekly_limit"]), (True, True))
+        meta, _ = self.meta_for({"subtype": "success", "is_error": True, "result": "5-hour limit reached ∙ resets 2pm"})
+        self.assertTrue(meta["limited"])
+        # Claude Code exited with an error although the result event does not say so
+        meta, _ = self.meta_for({"subtype": "success", "is_error": False, "result": five_hours}, exit_code=1)
+        self.assertTrue(meta["limited"], "a non-zero exit code means the run did not end normally")
+        meta, _ = self.meta_for({"subtype": "success", "is_error": False, "result": five_hours}, exit_code=0)
+        self.assertFalse(meta["limited"], "a run that ended normally is never limited")
+
     def test_normal_run_is_not_limited(self):
         meta, outputs = self.meta_for({"subtype": "success", "is_error": False,
                                        "result": "2 rows were over the per-run limit; usage limit not reached"})
@@ -531,6 +548,9 @@ class TestCollection(unittest.TestCase):
         self.assertEqual(outputs.split(), ["limited=false", "weekly=false"])
         meta, _ = self.meta_for({"subtype": "error_max_turns", "is_error": True, "result": "max turns"})
         self.assertFalse(meta["limited"], "another failure is not a usage limit")
+        meta, _ = self.meta_for({"subtype": "success", "is_error": False,
+                                 "result": "Stopped when the queue hit your per-run limit of 30 companies"}, exit_code=0)
+        self.assertFalse(meta["limited"])
 
     def test_outputs_without_a_run(self):
         e = Env()
@@ -568,7 +588,7 @@ class TestCollection(unittest.TestCase):
         (bin_dir / "gh").write_text('#!/bin/sh\necho "$@" >> "$FAKE_DIR/gh.log"\n'
                                     'case "$*" in *contents/*) [ -n "$MAIN_HAS_ROUNDS" ] && echo "      rounds:" ;; esac\n'
                                     'exit 0\n')
-        (bin_dir / "claude").write_text('#!/bin/sh\ncat "$FAKE_DIR/probe.json"\n')
+        (bin_dir / "claude").write_text('#!/bin/sh\ncat "$FAKE_DIR/probe.json"\nexit "${PROBE_EXIT:-0}"\n')
         for f in bin_dir.iterdir():
             f.chmod(0o755)
         (Path(tmp) / "gh.log").write_text("")
@@ -612,6 +632,13 @@ class TestCollection(unittest.TestCase):
             gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true")
             self.assertEqual(gh, "")
             self.assertIn("weekly", out)
+            # the check's reply looks normal but Claude Code exited with an error: not reset yet
+            probe.write_text('{"type": "result", "is_error": false, "result": "You\'ve hit your 5-hour limit"}')
+            gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true", PROBE_EXIT="1")
+            self.assertEqual(gh, "", "an error exit is not a reset")
+            probe.write_text('{"type": "result", "is_error": false, "result": "OK"}')
+            gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true", PROBE_EXIT="0")
+            self.assertIn("inputs[rounds]=2", gh)
 
     def test_workflow_runs_a_collection(self):
         import yaml
