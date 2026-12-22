@@ -305,3 +305,29 @@
 {"company": "L2 Cyber Security Solutions", "link": "https://www.l2cybersecurity.com", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person training and consulting practice; no careers page.", "run_id": "51033863914", "date": "2026-12-22"}
 {"company": "Netlumi", "link": "https://netlumi.com", "status": "rejected", "reason": "skipped by agent: Very early founder-only startup in Cork; no team or careers page.", "run_id": "51033863914", "date": "2026-12-22"}
 {"company": "CS Technologies", "link": "https://www.cstechnologies.fr", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person engineering consultancy: the site presents a single engineer with a personal mobile and e-mail, and no team or careers page.", "run_id": "51033863914", "date": "2026-12-22"}
+{"company": "DiamFab", "link": "https://diamfab.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Diamsens", "link": "https://www.diamsens.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Digigram", "link": "https://www.digigram.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Djefi", "link": "https://djefi.ai", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Blockdaemon", "link": "https://www.blockdaemon.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Clearbookings", "link": "https://www.clearbookings.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "ClimateTrade", "link": "https://www.climatetrade.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Datavant", "link": "https://www.datavant.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Leadfeeder", "link": "https://www.leadfeeder.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "LiveScore", "link": "https://www.livescore.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "MarketXLS", "link": "https://marketxls.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Progress", "link": "https://www.progress.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Segotia", "link": "https://segotia.xyz", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Kappture", "link": "https://www.kappture.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Watt Footprint", "link": "https://wattfootprint.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Simpl", "link": "https://simpl.ie", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "eg technology", "link": "https://www.egtechnology.co.uk", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "A-LIGN", "link": "https://www.a-lign.com", "status": "review", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "DilBloom", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: dilbloom.ai could not be reached.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "CloudPeople", "link": "https://cloudpeople.framer.ai", "status": "rejected", "reason": "skipped by agent: Only a one-page Framer landing site; no office address, contacts or team to verify.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Consensys", "link": "https://consensys.com", "status": "rejected", "reason": "skipped by agent: Official careers page says fully remote; no current office in Ireland or another target country could be confirmed.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Interpretation.ai", "link": "https://interpretation.ai", "status": "rejected", "reason": "skipped by agent: Official site gives only a Tallahassee, US address (copyright 2019); no office in a target country.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Skedda", "link": "https://www.skedda.com", "status": "rejected", "reason": "skipped by agent: No office in Ireland or another target country confirmed on the official site; directory listings place the headquarters in Boston, USA.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "StoreAutomator", "link": "https://www.storeautomator.com", "status": "rejected", "reason": "skipped by agent: No European office found; business directories place the company in Nutley, New Jersey, USA.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Aciturri", "link": "", "status": "rejected", "reason": "skipped by agent: Split: Aerostructures is now Sonaca Spain and Aeroengines has its own site; both are already in bot review.", "run_id": "51036534220", "date": "2026-12-22"}
+{"company": "Luna Connect", "link": "https://lunaconnect.io", "status": "rejected", "reason": "skipped by agent: Cannot verify current activity: official site returns no readable text and the description rests on a 2022 article. Not proven closed.", "run_id": "51036534220", "date": "2026-12-22"}

@@ -104,13 +104,13 @@ sources:
   name: Sevilla TechPark Installed Companies
   country: Spain
   sector: Technology, Engineering, Software
-  status: todo
+  status: failed
   added: '2026-12-21'
+  updated: '2026-12-22'
   estimated_companies: 600
   harvested: 0
-  notes: Static HTML table (sector, company, address, Web link 'Visitar sitio'). About 600 companies on one page, long text
-    so read with --offset. Skip restaurants, finance and services rows; keep Telecomunicaciones e Informatica, Ingenieria,
-    Electronica, Imagen y Comunicacion.
+  notes: Site did not answer from the runner, connect timeout on both hosts and WebFetch gave no data. Nothing read, retry
+    in a later run
 - url: https://cyberireland.ie/membership-2/members
   name: Cyber Ireland Current Members
   country: Ireland
@@ -126,9 +126,9 @@ sources:
   name: PorterShed Members Galway
   country: Ireland
   sector: Technology, Software
-  status: partial
+  status: done
   added: '2026-12-22'
   updated: '2026-12-22'
   estimated_companies: 70
-  harvested: 14
-  notes: added 14 software companies with websites, a few more tech members left for a later run
+  harvested: 48
+  notes: added 20 more tech members. Skipped non tech members and a few with dead or unreadable sites
