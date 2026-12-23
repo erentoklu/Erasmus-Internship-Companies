@@ -1607,3 +1607,37 @@
 {"company": "Kouzi Productions", "link": "https://kouziproductions.com", "status": "rejected", "reason": "skipped by agent: One-person practice of producer Dimitra Kouzi; the website is a personal blog.", "run_id": "51285756878", "date": "2026-12-23"}
 {"company": "Piece of Cake", "link": "http://www.pieceofcake.gr", "status": "rejected", "reason": "skipped by agent: Website down: the hosting account is suspended.", "run_id": "51285756878", "date": "2026-12-23"}
 {"company": "FilmingGreece", "link": "http://www.filminggreece.com", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve) and no other official site found.", "run_id": "51285756878", "date": "2026-12-23"}
+{"company": "IRIDRA", "link": "https://www.iridra.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "LAND", "link": "https://www.landsrl.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Macro Design Studio", "link": "https://www.macrodesignstudio.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Mauroparravicini Architects", "link": "https://www.mauroparravicini.eu", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "OASI Architects", "link": "https://www.oasiarchitects.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Ragazzi and Partners", "link": "https://www.ragazziandpartners.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Studio Elementare", "link": "https://www.studioelementare.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Studio Latis Architetti", "link": "https://www.studiolatis.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Vulcanica Architettura", "link": "https://www.vulcanicaarchitettura.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Zeno Pucci+Architects", "link": "https://zenopucciarchitects.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "OFL Architecture", "link": "https://www.oflarchitecture.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "SdARCH Trivelli e Associati", "link": "https://www.sdarch.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Valentiny hvp Architects", "link": "https://valentinyarchitects.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Witry and Witry", "link": "https://www.witry-witry.lu", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "WW+", "link": "https://wwplus.eu", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Protopixel", "link": "https://protopixel.hr", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Fearem", "link": "https://fearem.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Under the Stairs", "link": "https://underthestairs.studio", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Exordium Games", "link": "https://exordiumgames.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Misfit Village", "link": "https://www.misfitvillage.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "ATOMAA", "link": "https://atomaa.eu", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "DBmLab Architects", "link": "https://www.dbmlab.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "DBA General Planning", "link": "https://www.generalplanning.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "GTP", "link": "https://www.gtp.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "ADEPT", "link": "https://www.adept.dk", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "AART Architects", "link": "https://aart.dk", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Alex Poulsen Architects", "link": "https://www.alexpoulsenarchitects.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "AI", "link": "https://ai.dk", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "C+S Architects", "link": "https://www.cipiuesse.it", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Lion Game Lion", "link": "https://www.liongamelion.com", "status": "review", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Tstudio Guendalina Salimei", "link": "https://www.tstudio.net", "status": "rejected", "reason": "skipped by agent: Official site returns no readable content, so office and contacts could not be checked. Third-party listings place the studio in Rome; worth a manual check.", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Tinerasoft", "link": "https://tinerasoft.net", "status": "rejected", "reason": "skipped by agent: One-person studio according to its About page, which also says messages may not get a reply; not suited to hosting an intern.", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Gamechuck", "link": "https://game-chuck.com", "status": "rejected", "reason": "skipped by agent: Website shows only a maintenance notice on 2026-12-23; the company appears to be a Zagreb game studio, so it may be worth checking again later.", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Binx Games", "link": "https://www.binx.games", "status": "rejected", "reason": "skipped by agent: Looks inactive: the Fina and FinInfo registry pages list Binx Interactive d.o.o. (Zagreb) as deleted, and the website footer is dated 2022.", "run_id": "51287609777", "date": "2026-12-23"}

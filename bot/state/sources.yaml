@@ -506,3 +506,23 @@ sources:
   harvested: 0
   notes: Static single page, each entry shows name, description, website domain, city and category (page.py, use --offset
     2400 for the rest). Skip individuals, portfolios, blogs and stock sites; check that sites still work.
+- url: https://www.danskeark.dk/find-arkitekt
+  name: Danish Association of Architectural Firms Find Architect Directory
+  country: Denmark
+  sector: ARCHITECTURE
+  status: partial
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 600
+  harvested: 14
+  notes: Read pages 0 and 1 only. Continue at page=2 through page=8. Small practices and one-person firms skipped.
+- url: https://www.dexigner.com/directory/loc/Denmark/Studios
+  name: Dexigner Design Directory Denmark
+  country: Denmark
+  sector: DESIGN, ARCHITECTURE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 75
+  harvested: 0
+  notes: Static. Website domain shown per entry. Also read /directory/loc/Denmark/Studios/2 and /directory/loc/Denmark/Firms.
+    Older listing, check that sites still work; skip individuals, portfolios and museums.
