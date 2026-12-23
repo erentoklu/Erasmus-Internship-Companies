@@ -1039,3 +1039,70 @@
 {"company": "Jams Foley", "link": "https://jamsfoley.com", "status": "rejected", "reason": "skipped by agent: Personal page of a single freelance foley artist", "run_id": "51183441791", "date": "2026-12-22"}
 {"company": "Agency Icon", "link": "https://agencyicon.com", "status": "rejected", "reason": "skipped by agent: Model and casting agency, treated like a recruitment agency.", "run_id": "51183441791", "date": "2026-12-22"}
 {"company": "Galleria Valeria Bella", "link": "https://www.valeriabella.com/it", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so location and activity could not be checked on the official site.", "run_id": "51183441791", "date": "2026-12-22"}
+{"company": "Galleria Federica Ghizzoni", "link": "https://www.federicaghizzoni.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Galleria Umberto Benappi", "link": "https://www.umbertobenappi.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Lab 1930", "link": "https://www.lab1930.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "MADE4ART", "link": "https://www.made4art.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "MC2 Gallery", "link": "https://mc2.gallery", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Paci Contemporary", "link": "https://www.pacicontemporary.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Paola Sosio Contemporary Art", "link": "https://www.paolasosioartgallery.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "STILL Fotografia", "link": "https://www.stillfotografia.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Viasaterna", "link": "https://viasaterna.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Fondazione Sella", "link": "https://www.fondazionesella.org", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "2A+P/A", "link": "https://www.2ap.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "8&partners", "link": "https://www.8partners.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "AMDL Circle", "link": "https://amdlcircle.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "ABDR", "link": "https://www.abdr.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Atelier(s) Alfonso Femia", "link": "https://www.atelierfemia.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "B1P Group", "link": "https://www.b1pgroup.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Barreca & La Varra", "link": "https://barrecaelavarra.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Carrabetta & Di Palma Architetti", "link": "https://www.carrabettadipalma.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Cecchini Chiantelli & Partners", "link": "https://www.cecchinichiantelli.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "DOIT Architetti Associati", "link": "https://www.doitarchitetti.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Edoardo Milesi & Archos", "link": "https://www.archos.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Frigerio Design Group", "link": "https://www.frigeriodesign.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Fuksas", "link": "https://fuksas.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Labics", "link": "https://www.labics.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "MdAA Architetti Associati", "link": "https://www.mdaa.it", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Metrogramma", "link": "https://www.metrogramma.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Deloitte Malta", "link": "https://www.deloitte.com/mt/en.html", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "ESS", "link": "https://www.ess.com.mt", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Farsons Group", "link": "https://www.farsons.com", "status": "review", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "0-co2 architettura sostenibile", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (connection reset).", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "AARCH - Alfieri Architettura", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load (connection refused).", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Alvisi Kirimoto", "link": "https://www.alvisikirimoto.it", "status": "rejected", "reason": "skipped by agent: Official site returned no description, address or e-mail to the page tools, so location and field could not be checked there. Third-party listings place the studio in Rome; worth a m", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Gap Architetti Associati", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: gap-architettura.it does not resolve, with or without www.", "run_id": "51186369411", "date": "2026-12-22"}
+{"company": "Migliore + Servetto Architects", "link": "https://architettimiglioreservetto.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "One Works", "link": "https://www.one-works.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Openfabric", "link": "https://www.openfabric.eu", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Park Associati", "link": "https://parkassociati.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Peia Associati", "link": "https://www.peiaassociati.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Pica Ciamarra Associati", "link": "https://www.pcaint.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Piuarch", "link": "https://piuarch.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Politecnica", "link": "https://www.politecnica.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Schiattarella Associati", "link": "https://www.schiattarella.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Settanta7", "link": "https://settanta7.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "stARTT", "link": "https://www.startt.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Stefano Boeri Architetti", "link": "https://www.stefanoboeriarchitetti.net", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Tectoo", "link": "https://tectoo.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "WiP Architetti", "link": "https://www.wiparchitetti.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Zamboni Associati Architettura", "link": "https://www.zamboniassociati.it", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Silmviburlane", "link": "http://silmviburlane.ee", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "AVP Stuudio", "link": "https://avpstuudio.ee", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "AJ Electric", "link": "https://ajelectric.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Alberta Group", "link": "https://alberta.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Alter Domus", "link": "https://alterdomus.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Bortex", "link": "https://bortexgroupholdings.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "E.J. Busuttil", "link": "https://www.ejbusuttil.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Fino", "link": "https://fino.com.mt", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Forestals", "link": "https://forestals.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "PISEO", "link": "https://piseo.fr", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Piwio", "link": "https://www.piwio.fr", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Pixfield", "link": "https://www.pixfield.com", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Lexip", "link": "https://www.lexip.co", "status": "review", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Avenue 77", "link": "https://avenue77.com.mt", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so nothing could be checked.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Bank of Valletta", "link": "https://www.bov.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so nothing could be checked. Large Maltese bank, may be worth adding by hand.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "BT Commercial", "link": "https://btmalta.com", "status": "rejected", "reason": "skipped by agent: Official website returns HTTP 403, so details could not be checked. Appears to be an air conditioning company; worth a manual look.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Busy Bee", "link": "https://busybee.com.mt/", "status": "rejected", "reason": "skipped by agent: Food business centred on coffee shops, catering and a cake shop.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "PwC Malta", "link": "https://www.pwc.com/mt", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Large firm in Qormi with student programmes according to search results; worth adding by hand.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Misco", "link": "https://miscomalta.com", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Search results describe a Maltese research and consulting firm; worth checking by hand.", "run_id": "51188273804", "date": "2026-12-22"}

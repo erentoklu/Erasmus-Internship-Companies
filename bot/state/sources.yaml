@@ -256,3 +256,67 @@ sources:
   harvested: 0
   notes: Static single page, profile pages /members/slug show an e-mail whose domain usually gives the website. Many are sole
     freelancers, prefer commercial studios
+- url: https://it.architectsdeclare.com
+  name: Italian Architects Declare Signatories
+  country: Italy
+  sector: ARCHITECTURE
+  status: partial
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 320
+  harvested: 35
+  notes: 35 larger studios added from the single page of 308 links. More studios remain, skip sole architects and broken links
+- url: https://ie.architectsdeclare.com
+  name: Irish Architects Declare Signatories
+  country: Ireland
+  sector: ARCHITECTURE
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 200
+  harvested: 0
+  notes: Single static page, practice names link straight to websites. Some links point to the RIAI register, skip those and
+    non-practice bodies.
+- url: https://financemalta.org/business-directory
+  name: FinanceMalta Membership Directory
+  country: Malta
+  sector: BUSINESS, FINANCE
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 350
+  harvested: 0
+  notes: Static, 24 per page, next pages ?ded8d98a_page=N. Profiles /business-directory/slug show phone, protected e-mail
+    and LinkedIn but not always a website, so domains need checking. Mostly finance, legal and corporate services.
+- url: https://cbdmalta.org/members
+  name: Central Business District Malta Members
+  country: Malta
+  sector: BUSINESS, ENGINEERING
+  status: done
+  added: '2026-12-22'
+  updated: '2026-12-22'
+  estimated_companies: 28
+  harvested: 19
+  notes: Single page read. 19 companies with website links added, The Quad skipped as name already known. Public bodies and
+    members without a website link left out
+- url: https://www.adcv.com/miembros
+  name: ADCV Valencian Designers Association Members
+  country: Spain
+  sector: DESIGN
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 180
+  harvested: 0
+  notes: 'Static single page, member names link straight to their websites (page.py --links). Many are individuals: skip LinkedIn,
+    Behance, Instagram and Drive links and students, prefer studios with their own domain. Sponsor logos at the end are mostly
+    manufacturers and schools'
+- url: https://www.100archive.com/community
+  name: 100 Archive Design Workplaces
+  country: Ireland
+  sector: DESIGN
+  status: todo
+  added: '2026-12-22'
+  estimated_companies: 250
+  harvested: 0
+  notes: 'Static. Workplaces list is in the second half of the page text (page.py --offset 11000). Profiles /workplaces/slug
+    (e.g. /workplaces/detail-design-studio) link the website and often an e-mail. page.py --links stops at 400 links by default,
+    use --match /workplaces/ to get the profiles. Mostly Irish studios, but some are abroad, closed, in-house teams or individuals:
+    check location'
