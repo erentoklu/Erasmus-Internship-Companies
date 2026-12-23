@@ -361,3 +361,23 @@ sources:
   harvested: 0
   notes: Static single page with about 49 logo links straight to company websites (page.py --links, no names). Skip associations,
     research bodies, Cyta and KPMG.
+- url: https://rgda.ro/our-members
+  name: Romanian Game Developers Association Members
+  country: Romania
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 48
+  harvested: 43
+  notes: both pages read, 43 members, 42 added, 8 without website
+- url: https://curatorial.ro/en/art/rad-art-fair-2026-more-than-30-galleries-in-april-at-caro-bucharest
+  name: RAD Art Fair 2026 Participating Galleries
+  country: Romania
+  sector: ART GALLERY
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 25
+  harvested: 27
+  notes: Romanian galleries only, added by name without websites
