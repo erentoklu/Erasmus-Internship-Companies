@@ -566,3 +566,24 @@ sources:
   harvested: 0
   notes: Static single page, 97 members with street address and city. Profile pages filmtvp.se/slug give the company website
     (page.py --links). Use the company site for contacts, not info@filmtvp.se.
+- url: https://www.baca.bg/member-cat/full
+  name: Bulgarian Association of Communication Agencies (BACA) Full Members
+  country: Bulgaria
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 38
+  harvested: 0
+  notes: 'Static single page, about 37 links straight to agency websites without names (page.py --links). A few more at /member-cat/associated/.
+    Some links are global network sites (Dentsu, Publicis, Wavemaker, EssenceMediacom): use the Bulgarian office only if it
+    can be confirmed.'
+- url: https://bapra.bg/%d1%87%d0%bb%d0%b5%d0%bd%d0%be%d0%b2%d0%b5
+  name: Bulgarian Association of PR Agencies (BAPRA) Members
+  country: Bulgaria
+  sector: MEDIA, BUSINESS
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 23
+  harvested: 0
+  notes: Static single page, logo links without names straight to agency websites (page.py --links). Overlaps a little with
+    BACA (All Channels, Distinkt, Publicis). Check that older http sites still work.

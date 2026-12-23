@@ -1815,3 +1815,30 @@
 {"company": "INSmedia", "link": "https://insmedia.eu", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
 {"company": "Luna TBWA", "link": "https://www.lunatbwa.si", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
 {"company": "Markacija", "link": "https://www.markacija.si", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "SummumStudio", "link": "https://www.summumstudio.es", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "McCann Ljubljana", "link": "https://mccann.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Mediapool", "link": "https://mediapool.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "DROM agency", "link": "https://drom.agency", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Mediana", "link": "https://www.mediana.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Paideia Events", "link": "https://www.paideia-events.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "PM", "link": "https://www.p-m.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Point Out", "link": "https://pointout.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Povem", "link": "https://www.povem.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Pristop", "link": "https://pristop.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Pristop Media", "link": "https://pristopmedia.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "PrviPrvi", "link": "https://prviprvi.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Real Grupa", "link": "https://www.realgrupa.com", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Renderspace", "link": "https://renderspace.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Rubikon Gral", "link": "https://www.rubikongral.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Shift Agency", "link": "https://shiftagency.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Sidera", "link": "https://www.sidera.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Smart Ad", "link": "https://smart-ad.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Sonce.net", "link": "https://www.sonce.net/en/", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "The Other", "link": "https://theother.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Valicon", "link": "https://www.valicon.net", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "W3b", "link": "https://www.w3b.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Yootree", "link": "https://yootree.net", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Publicis", "link": "https://publicis.si", "status": "review", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Pepe Gimeno", "link": "https://www.pepegimeno.com/es", "status": "rejected", "reason": "skipped by agent: Personal website of an individual designer and artist showing a biography and artworks; no studio team or general mailbox found.", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "SUC Estudio", "link": "http://www.sucestudio.com", "status": "rejected", "reason": "skipped by agent: Office city could not be confirmed on the official site, which shows only a temporary landing page.", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "Media Publikum", "link": "https://www.media-publikum.si", "status": "rejected", "reason": "skipped by agent: Website shows no readable content (title and description only), so the office location and contacts could not be checked on the official site.", "run_id": "51299985292", "date": "2026-12-23"}
