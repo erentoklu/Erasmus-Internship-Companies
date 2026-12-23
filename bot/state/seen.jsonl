@@ -1143,3 +1143,41 @@
 {"company": "Chark", "link": "https://chark.io", "status": "rejected", "reason": "skipped by agent: Office city not shown on the official site and not found by search.", "run_id": "51227984888", "date": "2026-12-23"}
 {"company": "Estoty", "link": "https://estoty.com", "status": "rejected", "reason": "skipped by agent: No official page confirms an office: only a registered address in Riga in the privacy policy, nothing for Vilnius.", "run_id": "51227984888", "date": "2026-12-23"}
 {"company": "Game Foundry", "link": "https://gamefoundry.io", "status": "rejected", "reason": "skipped by agent: Website is only a placeholder and the studio could not be verified as active.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Babyjane Productions", "link": "https://www.babyjaneproductions.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Blue Hare Films", "link": "https://blueharefilms.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Castlecove Pictures", "link": "https://castlecovepictures.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Charmer Pictures", "link": "https://charmerpictures.ie", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Collective Films", "link": "https://cltv.film/", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Cowtown Pictures", "link": "https://www.cowtownpictures.ie/", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Even Sky Films", "link": "https://evenskyfilms.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Flawless Films", "link": "https://www.flawlessfilms.ie", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Aniar", "link": "https://aniartv.ie", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Bo Media", "link": "https://www.bomedia.tv", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Indiepics", "link": "https://indiepics.ie", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Jumper Productions", "link": "https://jumperproductions.ie", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Kite Entertainment", "link": "https://kiteentertainment.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Seahorse Films", "link": "https://www.seahorsefilms.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "AMP Filmworks", "link": "https://www.filmworks.com.cy", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Bark Like a Cat Films", "link": "https://www.barklikeacat.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Black Lemon Projects", "link": "https://www.blacklemonprojects.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Blunatic Pictures", "link": "https://www.blunaticpictures.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Caretta Films", "link": "https://www.carettafilms.com.cy", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Crewhouse Media", "link": "https://crewhouse.tv", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Dias Productions", "link": "https://www.diasmedia.com/dias-productions", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Filmblades", "link": "http://www.filmblades.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Full Moon Productions", "link": "https://fullmoon-pro.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Image Post", "link": "https://www.imagepostproductions.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Leka Productions", "link": "https://www.lekaproductions.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Media Studios", "link": "https://mediastudios.com.cy", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Meraki Films", "link": "https://www.meraki-films.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "MS Viewpoint", "link": "https://www.msviewpoint.com", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Black Dog Creative Agency", "link": "https://theblackdog.agency", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Firebrand Productions", "link": "http://firebrand.ie/", "status": "review", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Black Gate Productions", "link": "", "status": "rejected", "reason": "skipped by agent: Appears dormant: the production page dates from about 2020 and describes premises the venue says it was forced to leave in 2021.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Born Optimistic", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not resolve and a search found no other official site.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Cable Rock Pictures", "link": "", "status": "rejected", "reason": "skipped by agent: Website shows only the company name, so location and contacts cannot be checked. The company looks active and may be worth a later check.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Campground Productions", "link": "", "status": "rejected", "reason": "skipped by agent: One-person production company of an independent filmmaker; the website shows a US phone number and no Irish office.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Feline Films", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: felinefilms.ie returns HTTP 404 and the www address has a certificate mismatch; no other official site found.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Hail Mary Pictures", "link": "https://hailmarypictures.com", "status": "rejected", "reason": "skipped by agent: Website down: page.py is refused by robots.txt and WebFetch returns HTTP 404; no other official website found.", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "DREAMSTUDIO LTD", "link": "https://dreamstudio.com.cy", "status": "rejected", "reason": "skipped by agent: Website does not load (certificate mismatch on https, HTTP 403 on http).", "run_id": "51229866540", "date": "2026-12-23"}
+{"company": "Indominus Films", "link": "http://www.indominus-films.com", "status": "rejected", "reason": "skipped by agent: Website does not load (HTTP 403, and the TLS connection fails).", "run_id": "51229866540", "date": "2026-12-23"}

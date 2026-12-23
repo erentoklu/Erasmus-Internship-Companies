@@ -169,11 +169,11 @@ sources:
   sector: MEDIA, CREATIVE
   status: partial
   added: '2026-12-22'
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 200
-  harvested: 207
-  notes: 23 more producers added, mostly from M to Z. Some entries across the single page are still new, several of them show
-    only an email address as website.
+  harvested: 434
+  notes: 20 more producers added from A to F and I to K. A few entries still new, mostly G to Z and ones with only an email
+    address as website.
 - url: https://iideassociation.com/associazione/soci
   name: IIDEA Italian Video Game Association Members
   country: Italy
@@ -341,3 +341,23 @@ sources:
   notes: Static, 7 pages /nariai/page/N/ (English /en/members/page/2/ returns 404). Some website links on the list, otherwise
     profiles /en/members/slug/ or the Lithuanian equivalent give description only. Profile contacts shown are LINPRA's own,
     do not use them. Skip schools and associations.
+- url: https://film.investcyprus.org.cy/film-cyprus/find-a-professional
+  name: Film in Cyprus Professionals Directory
+  country: Cyprus
+  sector: MEDIA, CREATIVE, PHOTOGRAPHY ORGANIZATION
+  status: partial
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 70
+  harvested: 20
+  notes: Companies picked from pages 1 to 3 of the list, individuals left out; page 4 onwards not read yet
+- url: https://carie.eu/our-members
+  name: CARIE Cyprus Research and Innovation Enterprises Members
+  country: Cyprus
+  sector: ENGINEERING, TECHNOLOGY
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 40
+  harvested: 0
+  notes: Static single page with about 49 logo links straight to company websites (page.py --links, no names). Skip associations,
+    research bodies, Cyta and KPMG.
