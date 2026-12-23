@@ -546,3 +546,23 @@ sources:
   harvested: 0
   notes: Static, 32 profile pages (redirects to culture.gov.si); each profile links the studio website (page.py --links).
     Check that sites still work, skip associations. Design studios are a further list of 40 at /en/Category:Design_studios.
+- url: https://se.architectsdeclare.com
+  name: Swedish Architects Declare Signatories
+  country: Sweden
+  sector: ARCHITECTURE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 300
+  harvested: 0
+  notes: Static single page, about 310 names linking straight to company websites (page.py --links). Skip individuals, associations
+    and broken or placeholder links. Some links point to a different firm than the name, so check each site.
+- url: https://filmtvp.se/medlemmar
+  name: Film and TV Producers Sweden Member Companies
+  country: Sweden
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 97
+  harvested: 0
+  notes: Static single page, 97 members with street address and city. Profile pages filmtvp.se/slug give the company website
+    (page.py --links). Use the company site for contacts, not info@filmtvp.se.

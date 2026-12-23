@@ -1715,3 +1715,53 @@
 {"company": "Proptly", "link": "", "status": "rejected", "reason": "skipped by agent: Renamed to Installer.com (proptly.no redirects there), which is already in the bot review collection.", "run_id": "51291952235", "date": "2026-12-23"}
 {"company": "Agentara", "link": "https://www.agentara.ai", "status": "rejected", "reason": "skipped by agent: City not stated on the official site (only Slovenia). A business directory (bizi.si) lists Ogrinova ulica 17, Lavrica, 1291 Skofljica; add by hand if accepted. Site has a careers pag", "run_id": "51291952235", "date": "2026-12-23"}
 {"company": "Get Interactive", "link": "https://interactive.ag", "status": "rejected", "reason": "skipped by agent: No office address or city on the official site (interactive.ag, GetIn d.o.o.); only outside directories place it in Ljubljana.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Ana García Segura Studio", "link": "https://anagarciasegura.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Superbrand", "link": "https://www.superbrand.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Baralluga", "link": "https://baralluga.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Brantz", "link": "https://brantz.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Claudia & Harry Washington", "link": "https://chwashington.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Carne", "link": "https://www.somoscarne.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Locandia", "link": "https://locandia.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Clavé un clavito", "link": "https://claveunclavito.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Etform", "link": "https://etform.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Creatias Estudio", "link": "https://creatias.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Dailos Pérez Studio", "link": "https://dailosperez.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Digitus", "link": "https://digitus.tv", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Fran Gil Estudio", "link": "https://www.frangil.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Héctor Serrano", "link": "https://hectorserrano.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Ibán Ramón", "link": "https://www.ibanramon.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Idearideas", "link": "https://idearideas.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Innova Industrial Design", "link": "https://innovaid.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Estudi{H}ac", "link": "https://www.estudihac.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "joanrojeski estudi creatiu", "link": "https://joanrojeski.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Jorge Herrera Studio", "link": "https://www.jorgeherrera.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Filmac", "link": "https://www.filmac.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Lavernia&Cienfuegos", "link": "https://lavernia-cienfuegos.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Lecoc Arquitectura", "link": "https://lecoc.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Espacio Paco Bascuñán", "link": "https://www.espaciopacobascunan.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Que Maten al Diseñador", "link": "https://www.quematenaldisenador.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Clap Studio", "link": "https://weareclap.com", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Estudio Sidney", "link": "https://estudiosidney.es", "status": "review", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "äbranding", "link": "http://www.abranding.net", "status": "rejected", "reason": "skipped by agent: Website does not load (connection timeout).", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Acquaviva Giovanni – Armoder", "link": "https://armoder.com", "status": "rejected", "reason": "skipped by agent: Website does not load (connection timeout).", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Aliques Diseño", "link": "http://aliques.com/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access, so nothing could be checked on it.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Brandsummit", "link": "https://brandsummit.es", "status": "rejected", "reason": "skipped by agent: No office city on the official site; third-party profiles say Valencia. Worth a manual check.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Calma Creative", "link": "https://calmacreative.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so the studio and its work could not be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Cota Cero", "link": "http://www.cotacero.com", "status": "rejected", "reason": "skipped by agent: robots.txt blocks the page script and the site gives no description of its services; only name and an Alicante address could be seen.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Curial", "link": "https://curial.pro", "status": "rejected", "reason": "skipped by agent: Website did not load from the bot (network unreachable and timeout).", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Estudio Fernando Cervera", "link": "http://www.fernandocervera.com/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403, verification page), could not be checked. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Estudio Ramón Esteve", "link": "https://www.ramonesteve.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403, verification page). Architecture studio in Valencia according to third-party listings; worth adding by hand.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Fauve Estudio Creativo", "link": "https://fauve.es", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, activity and location could not be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Fluye", "link": "http://somosfluye.es", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403, verification page), could not be checked. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Glowe", "link": "https://somosglowe.com", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, activity and location could not be checked on the official site.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Gonzalo Mora – Suite 347", "link": "http://www.suite347.com/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so nothing could be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Granissat Estudi Creatiu", "link": "http://www.granissat.com/", "status": "rejected", "reason": "skipped by agent: Website down: connection times out on http and https, and a search found no other official site.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Gustavo Ten Cortés", "link": "https://lagaleriaestudio.com/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so nothing could be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "José Luis Esparza", "link": "http://www.esparzaestudio.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Juanjo Conca", "link": "https://concastudio.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Kinovo", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection timeout, three attempts).", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "La Mina Estudio", "link": "", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so activity and location could not be checked.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "lles", "link": "", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location could not be checked on the official site.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Dídac Ballester", "link": "https://www.didacballester.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked on it. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Estiu", "link": "https://estiu.es", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked on it. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "Eduardo del Fraile", "link": "https://eduardodelfraile.com", "status": "rejected", "reason": "skipped by agent: No office city on the official site, only the regions Murcia and Valencia. Worth a manual check.", "run_id": "51294291257", "date": "2026-12-23"}
