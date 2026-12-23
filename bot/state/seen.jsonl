@@ -1872,3 +1872,33 @@
 {"company": "Roisin Dearg Productions", "link": "", "status": "rejected", "reason": "skipped by agent: Website is an empty placeholder; the directory profile suggests a one-person producing, lighting and equipment rental service.", "run_id": "51301789336", "date": "2026-12-23"}
 {"company": "Straywave Media", "link": "https://www.straywave.com", "status": "rejected", "reason": "skipped by agent: Website does not load (domain does not resolve) and a search found no other official site.", "run_id": "51301789336", "date": "2026-12-23"}
 {"company": "Akka Creative", "link": "https://www.akkacreative.fi", "status": "rejected", "reason": "skipped by agent: One-person producer and consultancy business; website still has placeholder text and no shared mailbox.", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Galleria de' Foscherari", "link": "https://www.defoscherari.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Enrico Astuni", "link": "https://www.galleriaastuni.net", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Fumagalli", "link": "https://galleriafumagalli.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Russo", "link": "https://galleriarusso.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Marignana Arte", "link": "https://www.marignanaarte.it", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Boesso Art Gallery", "link": "https://www.boessoartgallery.it", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Alessandro Casciaro", "link": "https://www.alessandrocasciaro.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Primo Marella Gallery", "link": "https://www.primomarellagallery.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Osart Gallery", "link": "https://www.osartgallery.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Lorenzelli Arte", "link": "https://lorenzelliarte.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria d'Arte Niccoli", "link": "https://www.niccoliarte.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "FerrarinArte", "link": "https://www.ferrarinarte.it", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Forni", "link": "https://www.galleriaforni.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Open Art", "link": "https://www.openart.it", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Artista Filmi", "link": "http://artistafilmi.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Avanton Productions", "link": "http://www.avanton.fi/en/", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Banijay Finland", "link": "https://banijay.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Boogy Productions", "link": "https://www.boogy.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Cinerain", "link": "https://cinerain.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Fire Monkey", "link": "https://www.firemonkey.tv", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Fireframe", "link": "https://fireframe.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Studio d'Arte Raffaelli", "link": "https://www.studioraffaelli.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Bufo", "link": "https://bufo.fi", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Anna Marra", "link": "https://www.galleriaannamarra.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Biasutti & Biasutti", "link": "https://www.biasuttiebiasutti.com", "status": "review", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Monica De Cardenas", "link": "", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403 and verification page), so nothing could be checked on it.", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Galleria Michela Rizzo", "link": "", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403 and verification page), so nothing could be checked on it.", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Punto sull'Arte", "link": "https://www.puntosullarte.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and contacts could not be checked on the official site. Search results suggest an active gallery in Varese; worth a manual che", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Zadrga", "link": "https://www.zadrga.com", "status": "rejected", "reason": "skipped by agent: Communications agency, but the official site shows no office address, e-mail or phone, so the city could not be confirmed.", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Bardy Studios", "link": "https://bardystudios.fi", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person producer and writer company; the site shows no office city, address or shared mailbox.", "run_id": "51336678572", "date": "2026-12-23"}
