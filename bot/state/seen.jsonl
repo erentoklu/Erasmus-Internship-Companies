@@ -1106,3 +1106,40 @@
 {"company": "Busy Bee", "link": "https://busybee.com.mt/", "status": "rejected", "reason": "skipped by agent: Food business centred on coffee shops, catering and a cake shop.", "run_id": "51188273804", "date": "2026-12-22"}
 {"company": "PwC Malta", "link": "https://www.pwc.com/mt", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Large firm in Qormi with student programmes according to search results; worth adding by hand.", "run_id": "51188273804", "date": "2026-12-22"}
 {"company": "Misco", "link": "https://miscomalta.com", "status": "rejected", "reason": "skipped by agent: Official website refuses automated requests (HTTP 403), so no page could be checked. Search results describe a Maltese research and consulting firm; worth checking by hand.", "run_id": "51188273804", "date": "2026-12-22"}
+{"company": "Binalogue", "link": "https://binalogue.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "297 Studio", "link": "https://297.studio", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Aptent", "link": "https://aptent.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Bendito Sonido", "link": "https://www.benditosonido.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Catapulta", "link": "https://catapulta.com.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Drax Audio", "link": "https://draxaudio.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Entropy Studio", "link": "https://www.entropystudio.net", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Mubox Studio", "link": "https://www.mubox.studio", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "The Cutting Room", "link": "https://thecuttingroom.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Picnic Post", "link": "https://picnicpost.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Yellow Road", "link": "https://yellowroad.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Roots Studios", "link": "https://www.roots-studios.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Nordcurrent", "link": "https://nordcurrent.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "TutoTOONS", "link": "https://tutotoons.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "SneakyBox", "link": "https://sneakybox.biz", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Niekoplay", "link": "https://niekoplay.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "No Brakes Games", "link": "https://nobrakesgames.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Pepi Play", "link": "https://www.pepiplay.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Tag of Joy", "link": "https://www.tagofjoy.lt", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Lazy Bear Games", "link": "http://lazybeargames.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Flazm", "link": "https://flazm.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Gluk Media", "link": "https://glukmedia.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "EFD Studios", "link": "https://efd-studios.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "More than colour", "link": "https://www.morethancolour.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Mapping On", "link": "https://www.mappingon.es", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "La Lata", "link": "https://lalata.com", "status": "review", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Eureka Virtual Reality", "link": "", "status": "rejected", "reason": "skipped by agent: Website redirects to an unrelated personal toy business page (brunoboski.com); no other official site found.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Envidia Studio", "link": "", "status": "rejected", "reason": "skipped by agent: Website shows only the company name; activity and location could not be checked.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Lunatic Visual Studio", "link": "", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person freelance practice in Huelva; only a personal e-mail is published.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "The Lobby", "link": "", "status": "rejected", "reason": "skipped by agent: Website shows only the company name; activity and location could not be checked.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "All Parts Connected", "link": "https://www.allpartsconnected.com", "status": "rejected", "reason": "skipped by agent: Office city not found on the website or in searches; press kit gives only Lithuania.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Uraga", "link": "https://www.uraga.lt", "status": "rejected", "reason": "skipped by agent: Office city not shown on the official site; third-party listings suggest Vilnius, unverified.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Memelgames", "link": "http://memelgames.com/", "status": "rejected", "reason": "skipped by agent: Domain redirects to a single game page (Worldwide Rush); no office city found and the studio appears very small.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Kadabra", "link": "https://kadabra.eu/", "status": "rejected", "reason": "skipped by agent: Website down (HTTP 502 and timeouts).", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Chark", "link": "https://chark.io", "status": "rejected", "reason": "skipped by agent: Office city not shown on the official site and not found by search.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Estoty", "link": "https://estoty.com", "status": "rejected", "reason": "skipped by agent: No official page confirms an office: only a registered address in Riga in the privacy policy, nothing for Vilnius.", "run_id": "51227984888", "date": "2026-12-23"}
+{"company": "Game Foundry", "link": "https://gamefoundry.io", "status": "rejected", "reason": "skipped by agent: Website is only a placeholder and the studio could not be verified as active.", "run_id": "51227984888", "date": "2026-12-23"}

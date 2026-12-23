@@ -158,11 +158,11 @@ sources:
   sector: MEDIA, CREATIVE
   status: partial
   added: '2026-12-22'
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 400
-  harvested: 60
-  notes: animation and diseno y produccion grafica done, category pages list websites inline. continue with diseno interactivos
-    multimedia and estudios de postproduccion
+  harvested: 140
+  notes: animation, diseno grafico and interactivos multimedia done. estudios de postproduccion partly added, remaining entries
+    and other categories left. page.py with --match on root URLs lists the company sites
 - url: https://www.screenproducersireland.com/directory
   name: Screen Producers Ireland Production Company Directory
   country: Ireland
@@ -320,3 +320,24 @@ sources:
     (e.g. /workplaces/detail-design-studio) link the website and often an e-mail. page.py --links stops at 400 links by default,
     use --match /workplaces/ to get the profiles. Mostly Irish studios, but some are abroad, closed, in-house teams or individuals:
     check location'
+- url: https://www.lzka.lt/nariai
+  name: Lithuanian Game Developers Association Members
+  country: Lithuania
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 40
+  harvested: 36
+  notes: logo links, names derived from domains, skipped social, universities, wargaming, unity, triniti law firm
+- url: https://linpra.lt/nariai
+  name: LINPRA Lithuanian Engineering and Technology Industry Association Members
+  country: Lithuania
+  sector: ENGINEERING, TECHNOLOGY
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 160
+  harvested: 0
+  notes: Static, 7 pages /nariai/page/N/ (English /en/members/page/2/ returns 404). Some website links on the list, otherwise
+    profiles /en/members/slug/ or the Lithuanian equivalent give description only. Profile contacts shown are LINPRA's own,
+    do not use them. Skip schools and associations.
