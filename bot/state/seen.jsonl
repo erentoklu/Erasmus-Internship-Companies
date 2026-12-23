@@ -1902,3 +1902,42 @@
 {"company": "Punto sull'Arte", "link": "https://www.puntosullarte.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and contacts could not be checked on the official site. Search results suggest an active gallery in Varese; worth a manual che", "run_id": "51336678572", "date": "2026-12-23"}
 {"company": "Zadrga", "link": "https://www.zadrga.com", "status": "rejected", "reason": "skipped by agent: Communications agency, but the official site shows no office address, e-mail or phone, so the city could not be confirmed.", "run_id": "51336678572", "date": "2026-12-23"}
 {"company": "Bardy Studios", "link": "https://bardystudios.fi", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person producer and writer company; the site shows no office city, address or shared mailbox.", "run_id": "51336678572", "date": "2026-12-23"}
+{"company": "Gigglebug Entertainment", "link": "https://gigglebugentertainment.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Rabbit Films", "link": "https://www.rabbitfilms.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Solar Films", "link": "https://solarfilms.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Troll VFX", "link": "https://www.trollvfx.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Yellow Film & TV", "link": "https://www.yellowfilm.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Aller Studios", "link": "https://aller.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Cessibon Studios", "link": "https://cessibonstudios.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Character House", "link": "https://www.characterhouse.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Crystal Eye", "link": "https://crystaleye.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Danish Bear Productions", "link": "https://www.danishbear.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Dionysos Films", "link": "https://dionysosfilms.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Don Films", "link": "https://www.donfilms.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Made", "link": "https://www.made.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Femkanten Media", "link": "https://femkanten.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Fiilin Good Films", "link": "https://www.fiilingoodfilms.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Filmloop", "link": "https://filmloop.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Fragile Ego Films", "link": "https://www.fragileegofilms.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Fremantle Finland", "link": "https://fremantle.fi", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Shift Materials", "link": "https://www.shiftmaterials.no", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Waterise", "link": "https://www.waterise.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "SomebodyMakeIt", "link": "https://www.somebodymakeit.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Brand New Ideas", "link": "https://www.brandnew.bg", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Guts and Brains DDB", "link": "https://gutsandbrainsddb.bg", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "DNA", "link": "https://dna.bg", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "APRA Agency", "link": "https://apraagency.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Argent", "link": "https://argentgroup.bg", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Piero 97", "link": "https://www.piero97.com/", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Distinkt", "link": "https://distinkt.bg/", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Interpartners", "link": "https://interpartners.bg/", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Filmgate Finland", "link": "https://www.filmgate-films.com", "status": "review", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Helsinki-filmi", "link": "https://helsinkifilmi.fi", "status": "rejected", "reason": "skipped by agent: Film production company, but its website is JavaScript-only, so the office location and contacts could not be checked on the official site.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "ByIT Consulting", "link": "https://byit.fi", "status": "rejected", "reason": "skipped by agent: Appears to be a one-person video production business: only a named contact, no sign of a team or recent activity.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Delta Stories", "link": "https://deltastories.com", "status": "rejected", "reason": "skipped by agent: Website does not load (expired SSL certificate).", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Elokuvayhtiö Aamu", "link": "https://aamufilmcompany.fi", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and details could not be checked on the official site. Known feature film producer; worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Filemo", "link": "https://filemofilms.com", "status": "rejected", "reason": "skipped by agent: Two-director art film company; the official site gives no office city or address.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Franck Dokumentit", "link": "https://www.franckdoc.fi", "status": "rejected", "reason": "skipped by agent: One documentary maker's company; the site gives no office city, only a personal e-mail, and is dated 2018.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Graffiti BBDO", "link": "https://graffiti-bbdo.bg", "status": "rejected", "reason": "skipped by agent: Office address could not be checked on the official site (robots.txt blocks the helper and the home page shows no address). Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Funfar Studios", "link": "https://funfarstudios.fi", "status": "rejected", "reason": "skipped by agent: The site shows only a title and meta description: no productions, address or contacts to confirm it is active. Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "Dentsu Bulgaria", "link": "https://www.dentsu.com/see/en", "status": "rejected", "reason": "skipped by agent: robots.txt blocks the helper, so the Sofia office could not be checked in an allowed way. Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
