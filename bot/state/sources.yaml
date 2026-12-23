@@ -312,13 +312,13 @@ sources:
   name: 100 Archive Design Workplaces
   country: Ireland
   sector: DESIGN
-  status: partial
+  status: done
   added: '2026-12-22'
   updated: '2026-12-23'
   estimated_companies: 250
-  harvested: 20
-  notes: 20 Irish studios added from A to C. About 82 of the first 300 profiles resolved, continue from Design Bank onwards.
-    List has 358 links and the harvest file is capped at 300. Some sites blocked or dead in the A to C range were left out
+  harvested: 314
+  notes: Design Bank onwards all added to backlog, 116 with websites not checked for being live, 158 without website. Unresolved
+    profiles are in bot/work/harvest/100archive-d.jsonl
 - url: https://www.lzka.lt/nariai
   name: Lithuanian Game Developers Association Members
   country: Lithuania
@@ -395,13 +395,12 @@ sources:
   name: Latvian Film Producers Association Members
   country: Latvia
   sector: MEDIA, CREATIVE
-  status: todo
+  status: done
   added: '2026-12-23'
+  updated: '2026-12-23'
   estimated_companies: 40
-  harvested: 0
-  notes: Static HTML, 46 members listed by producer with studio name and a www link (page.py --links). Also try /lv/biedri/all
-    and genre pages such as /lv/biedri/filmu-serviss/ and /lv/biedri/animacijas-filmas/. Some links are Facebook pages or
-    broken. E-mails are masked. The site carries unrelated injected spam links, ignore them
+  harvested: 18
+  notes: all members list read, 18 unique studios added, 4 without own website
 - url: https://ddgk.hu/en/members-new-2
   name: Southwest Hungarian Engineering Cluster Members
   country: Hungary

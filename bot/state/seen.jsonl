@@ -2143,3 +2143,35 @@
 {"company": "All3Media", "link": "", "status": "rejected", "reason": "skipped by agent: Merged into Banijay in 2026; all3media.com redirects to banijay.com and no Belgian office was found.", "run_id": "51351966196", "date": "2026-12-23"}
 {"company": "Flanders Doc", "link": "", "status": "rejected", "reason": "skipped by agent: Sector association for documentary, not a company; the listed website belongs to Filmpact and no own working website or office address was found.", "run_id": "51351966196", "date": "2026-12-23"}
 {"company": "Broadwing", "link": "https://broadwing.jobs", "status": "rejected", "reason": "skipped by agent: Recruitment and HR agency", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "White Picture", "link": "https://white-picture.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Mima Films", "link": "https://mimafilms.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Air Productions", "link": "https://www.airproductions.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Red Dot Media", "link": "https://reddotmedia.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Marana Productions", "link": "https://marana.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Mistrus Media", "link": "https://mistrusmedia.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Sunday Rebel Films", "link": "https://www.sundayrebelfilms.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Trickster Pictures", "link": "https://trickster.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Baltic Pine Films", "link": "https://www.balticfilms.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "VFS Films", "link": "https://www.vfs.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Atom Art", "link": "https://atomart.lv", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Dalton Maag", "link": "https://www.daltonmaag.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Danielle Townsend Design", "link": "http://www.danielletownsend.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Dave Fitz Design", "link": "https://davefitzdesign.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Deloitte Digital", "link": "https://www.deloittedigital.com/ie/en.html", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Design Bank", "link": "https://designbankmbd.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Design Partners", "link": "https://www.designpartners.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Design Studio Maurice Redmond", "link": "https://dsmr.berlin", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Designedly", "link": "https://designedly.ie", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Detail. Design Studio", "link": "https://detail.ie", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Distinctive Repetition", "link": "https://distinctiverepetition.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "DNCO", "link": "https://dnco.com", "status": "review", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Tasse Film", "link": "http://www.tasse.lv", "status": "rejected", "reason": "skipped by agent: Official site could not be checked: robots.txt disallows it and HTTPS refused the connection", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "On The Road", "link": "https://ontheroad.lv", "status": "rejected", "reason": "skipped by agent: Website shows only a hosting default page", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Studio SB", "link": "https://sibirijasberni.lv/studio-sb/", "status": "rejected", "reason": "skipped by agent: Film studio of a small memorial foundation; no films listed after 2023", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "ddfh&b", "link": "http://ddfhb.ie", "status": "rejected", "reason": "skipped by agent: Own website gone: the domain redirects to a VML page that refuses access; trade press says the agency merged into JWT Folk in 2017.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Design Bird", "link": "http://www.designbird.ie", "status": "rejected", "reason": "skipped by agent: Website down (domain does not resolve) and no other official site found.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Design Factory", "link": "http://www.designfactory.ie", "status": "rejected", "reason": "skipped by agent: Website shows only a hosting holding page.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "designworks", "link": "https://www.designworks.ie", "status": "rejected", "reason": "skipped by agent: Website does not load: SSL certificate error.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Disco Milk", "link": "https://www.discomilk.ie", "status": "rejected", "reason": "skipped by agent: Website is only a coming soon placeholder.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Distillers Press, NCAD", "link": "http://distillerspress.com", "status": "rejected", "reason": "skipped by agent: Website down; it is a college letterpress workshop at NCAD, not a company.", "run_id": "51354205339", "date": "2026-12-23"}
+{"company": "Doyley Designs", "link": "http://doyleydesigns.com", "status": "rejected", "reason": "skipped by agent: Website down: domain does not resolve.", "run_id": "51354205339", "date": "2026-12-23"}
