@@ -1366,3 +1366,45 @@
 {"company": "Nordson", "link": "", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403), so the Hungarian office address and contacts could not be checked. Worth a manual check: https://www.nordson.com/en/Contact-Us/Co", "run_id": "51237919535", "date": "2026-12-23"}
 {"company": "Graphisoft", "link": "", "status": "rejected", "reason": "skipped by agent: Already on the site (id 48, domain graphisoft.com).", "run_id": "51237919535", "date": "2026-12-23"}
 {"company": "CAD Project", "link": "http://www.cadproject.hu/", "status": "rejected", "reason": "skipped by agent: Website has no content, only the title CAD PROJEKT. Search results say Nordic BIM Group acquired CAD Projekt Kft.", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "About Design Studio", "link": "https://aboutdesign.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "APU'A", "link": "https://estudioapua.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Arc Estudi", "link": "https://www.arcestudi.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Bambú Studio", "link": "https://www.bambudesignstudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Made Studio", "link": "https://www.made-studio.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Caleta Studio", "link": "https://caletastudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Churina Design", "link": "https://churina.design", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Clausell Studio", "link": "https://clausellstudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Cosín Estudio", "link": "https://cosinestudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Democràcia", "link": "https://democracia.studio", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Dos Punts Estudi", "link": "https://dospuntsestudi.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estudio E", "link": "https://estudioe.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estándar Estudio", "link": "https://estandarestudio.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estudi Rogle", "link": "https://estudirogle.es", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estudio Menta", "link": "https://estudiomenta.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Fase", "link": "https://fase-studio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Gallega Design Studio", "link": "https://gallegadesign.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Goslo Studio", "link": "https://goslostudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Gusta", "link": "https://gusta.studio", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "4Boars", "link": "https://www.4boars.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "60fps", "link": "https://60fps.sk", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Atomic Realm", "link": "https://www.atomicrealm.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Bartoš Studio", "link": "https://bartos-studio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Bitmap Galaxy", "link": "https://bitmapgalaxy.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Black Deer Games", "link": "https://blackdeergames.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Blue Faces", "link": "https://blue-faces.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Cassa Game Industry", "link": "https://cassagi.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Cypronia", "link": "https://cypronia.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Doublequote Studio", "link": "https://www.doublequotestudio.com", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "AdSpawn", "link": "https://adspawn.io", "status": "review", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estercruzdesign", "link": "https://estercruzdesign.com", "status": "rejected", "reason": "skipped by agent: Personal portfolio page, not a company", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Ana SG", "link": "https://anasgdesign.com", "status": "rejected", "reason": "skipped by agent: Website is only an under construction page", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Blavet Studio", "link": "", "status": "rejected", "reason": "skipped by agent: No own website: blavetstudio.com only redirects to a Behance page that could not be loaded", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Cristina Domínguez", "link": "https://www.cristinadisseny.com", "status": "rejected", "reason": "skipped by agent: Personal page of a single graphic designer; robots.txt blocks reading and no location or activity could be checked.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Estudio Lina Vila", "link": "https://www.estudiolinavila.com", "status": "rejected", "reason": "skipped by agent: One-person design and illustration practice; the official site shows no address, city or contact details.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "ALIEN studio", "link": "https://alien.sk", "status": "rejected", "reason": "skipped by agent: No written address or city on the official site (home, contact, careers, studio, team pages).", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Atomontage", "link": "https://www.atomontage.com", "status": "rejected", "reason": "skipped by agent: No office address on the official site; it only says one co-founder is based in Bratislava and another in Stockholm.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Baki Studio", "link": "https://bakistudio.com", "status": "rejected", "reason": "skipped by agent: One-person indie developer site; no office location on the home, contact or privacy pages.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Bored Monkey", "link": "https://www.garbagegobblers.com", "status": "rejected", "reason": "skipped by agent: Website is a single game page from 2018 with no office location or contacts; tiny studio that looks dormant.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Capturing Reality", "link": "https://www.realityscan.com", "status": "rejected", "reason": "skipped by agent: Acquired by Epic Games; the old site now redirects to realityscan.com, which shows only a US address and no Slovak office.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Digifox", "link": "", "status": "rejected", "reason": "skipped by agent: No office city or country found on the official site.", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "ALIEN studio", "link": "https://alien.sk", "status": "rejected", "reason": "skipped by agent: No written address or city on the official site (home, contact, careers, studio, team pages).", "run_id": "51239685071", "date": "2026-12-23"}

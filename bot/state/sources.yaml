@@ -301,13 +301,12 @@ sources:
   name: ADCV Valencian Designers Association Members
   country: Spain
   sector: DESIGN
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 180
-  harvested: 0
-  notes: 'Static single page, member names link straight to their websites (page.py --links). Many are individuals: skip LinkedIn,
-    Behance, Instagram and Drive links and students, prefer studios with their own domain. Sponsor logos at the end are mostly
-    manufacturers and schools'
+  harvested: 24
+  notes: Member links are in the page HTML. Took 24 studios of about 50 matching links. Rest left for a later run.
 - url: https://www.100archive.com/community
   name: 100 Archive Design Workplaces
   country: Ireland
@@ -424,3 +423,26 @@ sources:
   estimated_companies: 50
   harvested: 20
   notes: engineering design energy and research tenants added, schools shops and pure software skipped
+- url: https://sgda.sk/outsourcing-a-sluzby
+  name: Slovak Game Developers Association Outsourcing and Services Directory
+  country: Slovakia
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 50
+  harvested: 47
+  notes: single static page read, 47 companies added, individuals and game store links skipped, Linnet Solutions added with
+    its own domain
+- url: https://www.filmcommission.sk/220-en/production-companies
+  name: Slovak Film Commission Directory - Production Companies
+  country: Slovakia
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 100
+  harvested: 0
+  notes: Static. 5 pages, ?page=1 to ?page=4 after the first (page.py --links --internal). Profiles /ID-en/slug/ give address,
+    phone and often a personal e-mail, but those checked had no website link, so domains must be found and verified. E-mail
+    domain can be a hint. office@filmcommission.sk is not the company's. Facilities and services at /223-en/facilities-and-services/
+    is a further list
