@@ -1,0 +1,9 @@
+# The bot's Python packages. requirements.txt is made from this list, with exact versions and hashes:
+#   uv pip compile bot/requirements.in -o bot/requirements.txt --generate-hashes --python-version 3.12 \
+#     --python-platform x86_64-unknown-linux-gnu
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+lxml>=5.2
+PyYAML>=6.0,<7
+# Google service account for writing to the sheet (publish job only)
+google-auth>=2.30,<3

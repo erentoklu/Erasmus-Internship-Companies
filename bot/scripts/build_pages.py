@@ -10,7 +10,8 @@ engine sees an almost empty page. This script writes the same companies into sta
   internships/<field>/index.html             one field in every country
   sitemap.xml, robots.txt                    for search engines
   index.html                                 the browse links between the internerasmus-pages markers,
-                                             the description between the internerasmus-meta markers,
+                                             the description and the picture for link previews
+                                             between the internerasmus-meta markers,
                                              the field and country settings of the search filters
                                              between the internerasmus-filters markers,
                                              the dates of the "Recently Added" cards between the
@@ -52,6 +53,8 @@ CONFIG_PATH = BOT / "pages.yaml"
 CSS_SOURCE = BOT / "pages" / "pages.css"
 ADDED_PATH = BOT / "pages" / "added.jsonl"  # {"id": 1784, "company": "...", "link": "...", "date": "2026-12-21"}
 REPO_URL = "https://github.com/erentoklu/Erasmus-Internship-Companies"
+SHARE_DIR = "share"  # the pictures for link previews: share/2000.png says "2,000+ European companies"
+SHARE_WIDTH, SHARE_HEIGHT = 1200, 630
 
 BLOCK_START = "<!-- internerasmus-pages:start"
 BLOCK_END = "<!-- internerasmus-pages:end -->"
@@ -179,6 +182,12 @@ def at_least(n: int) -> str:
     """A round number that stays true while the list grows: 1773 -> "1,700+", 22 -> "20+"."""
     step = 100 if n >= 200 else 10 if n >= 20 else 1
     return fmt(n // step * step) + ("+" if step > 1 else "")
+
+
+def share_number(root: Path, companies: int) -> int:
+    """The number on the picture for link previews: the largest one that is still true, 0 when none is."""
+    numbers = [int(p.stem) for p in (root / SHARE_DIR).glob("*.png") if p.stem.isdigit()]
+    return max((n for n in numbers if n <= companies), default=0)
 
 
 def human_date(day: dt.date) -> str:
@@ -473,6 +482,7 @@ class Plan:
     country_counts: collections.Counter = field(default_factory=collections.Counter)
     field_counts: collections.Counter = field(default_factory=collections.Counter)
     pair_counts: collections.Counter = field(default_factory=collections.Counter)
+    share: int = 0  # the number on the picture for link previews (share/<number>.png), 0: the logo
 
     def pages(self) -> list[Page]:
         return [self.hub, *self.countries.values(), *self.fields.values(), *self.pairs.values()]
@@ -590,6 +600,20 @@ def page_title(text: str) -> str:
     return full if len(full) <= 70 else text
 
 
+def share_tags(plan: Plan) -> list[str]:
+    """The picture that WhatsApp, LinkedIn, X and others show next to a shared link."""
+    s = plan.settings
+    if not plan.share:
+        return [f'<meta property="og:image" content="{e(s.url("logo.png"))}">',
+                '<meta name="twitter:card" content="summary">']
+    alt = f"internErasmus: {fmt(plan.share)}+ European companies for your Erasmus+ internship"
+    return [f'<meta property="og:image" content="{e(s.url(f"{SHARE_DIR}/{plan.share}.png"))}">',
+            f'<meta property="og:image:width" content="{SHARE_WIDTH}">',
+            f'<meta property="og:image:height" content="{SHARE_HEIGHT}">',
+            f'<meta property="og:image:alt" content="{e(alt)}">',
+            '<meta name="twitter:card" content="summary_large_image">']
+
+
 def layout(plan: Plan, page: Page, *, title: str, description: str, h1: str,
            crumbs: list[tuple[str, str]], body: str) -> str:
     """A whole page. crumbs: (name, path) pairs from the main page to this page."""
@@ -625,8 +649,7 @@ def layout(plan: Plan, page: Page, *, title: str, description: str, h1: str,
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{e(s.url('logo.png'))}">
-<meta name="twitter:card" content="summary">
+{chr(10).join(share_tags(plan))}
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -891,10 +914,11 @@ def home_page_description(plan: Plan) -> str:
     return plan.settings.home_description.replace("{companies}", at_least(len(plan.companies)))
 
 
-def meta_block(description: str) -> list[str]:
+def meta_block(plan: Plan, description: str) -> list[str]:
     """Lines for the head of the main page, between the internerasmus-meta markers."""
     return [f'<meta name="description" content="{e(description)}">',
-            f'<meta property="og:description" content="{e(description)}">']
+            f'<meta property="og:description" content="{e(description)}">',
+            *share_tags(plan)]
 
 
 def filters_block(settings: Settings) -> list[str]:
@@ -1005,6 +1029,7 @@ def build(plan: Plan, root: Path, today: dt.date, *, write: bool, allow_shrink: 
           added: dict[int, dict] | None = None) -> Result:
     s = plan.settings
     out_dir = root / s.output_dir
+    plan.share = share_number(root, len(plan.companies))
     result = Result()
     existing = generated_pages(out_dir)
     pages = plan.pages()
@@ -1058,7 +1083,7 @@ def build(plan: Plan, root: Path, today: dt.date, *, write: bool, allow_shrink: 
             new = browse
         if s.home_description:
             result.description = home_page_description(plan)
-            meta = replace_block(new, meta_block(result.description), META_START, META_END)
+            meta = replace_block(new, meta_block(plan, result.description), META_START, META_END)
             if meta is None:
                 result.meta_missing_markers = True
             else:

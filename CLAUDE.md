@@ -16,7 +16,7 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   filters and Analytics all use `listedCompanies()` in script.js, and `parse_company()` in build_pages.py
   follows the same rule. Never count with `jobsData.length`: it includes the sheet's blank and unfinished rows.
 - index.html loads chart.js from jsDelivr at a pinned version with an SRI `integrity` hash; when
-  updating, change the version and the hash together.
+  updating, change the version, the hash and the address in `netlify.toml` together.
 - The site files (index.html, script.js, style.css) use CRLF line endings; keep them.
 - `bot/scripts/build_pages.py` (settings `bot/pages.yaml`) writes the static SEO pages in `internships/`,
   `sitemap.xml`, `robots.txt`, the links between the `internerasmus-pages` markers in index.html and the
@@ -25,6 +25,9 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   from the live sheet. `.github/workflows/internerasmus-pages.yml` runs it after each
   bot run and commits the result. Never edit those generated files by hand; change the script or the
   settings.
+- `share/` holds the pictures WhatsApp, LinkedIn and others show for a shared site link (`og:image`), one per
+  round number of companies. `build_pages.py` uses the largest number that is still true, on the main page and
+  every generated page. WhatsApp cuts a square from the middle, so keep the text inside the middle 630 pixels.
 - `.github/images/` holds the README screenshot (`website.png`) and the picture GitHub shows for shared
   repository links (`social-preview.png`; GitHub uses it only after an upload in the repository settings).
 - The same script writes the field and country settings of the main page's search filters (JSON between
@@ -38,8 +41,14 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   Companies 1 to 1783 were on the site before that and their day is not known: never make one up.
 - `google96b74d28b3bbc6f6.html` in the root verifies the site in Google Search Console, which checks it
   again from time to time: never delete, rename or edit it (`test_site.py` checks it).
-- Netlify publishes every push to main and the number of deploys is limited, so avoid needless pushes to
-  main. Bot bookkeeping commits use `[skip netlify]`.
+- Netlify publishes `_site/`, which `bot/scripts/build_site.py` makes on every deploy (`netlify.toml`): the web
+  files in the root and the folders in `SITE_FOLDERS`, nothing else. A new folder for the site goes into that
+  list. Links to scripts, styles and pictures get a version from the file's content there; write them without one.
+- `netlify.toml` also sends the security headers. A new outside service (script, font, data address) or a
+  changed inline script needs a change in its `Content-Security-Policy`, or browsers refuse it. Event handlers
+  go through `addEventListener`, never through `onclick=` attributes.
+- The number of deploys is limited, so avoid needless pushes to main. Netlify skips a push that changes only
+  `bot/`, `.github/`, `.claude/` or `*.md` files. Bot bookkeeping commits use `[skip netlify]`.
 - `bot/scripts/upkeep.py` fixes rows already on the site (directory-page links, empty contacts) before the
   agents run; leftovers go to the `fixer` agent and every fix passes `upkeep.py gate`. The fixes are written
   compare-and-set only: a link only while the cell still holds the old link, contacts only into an empty
@@ -57,6 +66,9 @@ The company data is not in the repo: script.js fetches it from a Google Apps Scr
   prints the companies the bot found as `excel-row` JSON lines (`bot/scripts/export_rows.py`) in the publish log.
   GitHub masks every line of the multi-line `GOOGLE_SERVICE_ACCOUNT_JSON` secret in that job, `{` and `}` included,
   so the lines read `excel-row ***"kind": ...***`: put the braces back before parsing them.
-- Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py`).
+- `bot/requirements.txt` holds exact versions with hashes. Change `bot/requirements.in` and make it again with
+  the command written there.
+- Tests: `python3 -m unittest discover -s bot/tests` (bot logic, plus site checks in `test_site.py` and
+  `test_netlify.py`).
 - The owner reads Turkish: write run reports and messages to the owner in Turkish. README files and data rows
   are in English.

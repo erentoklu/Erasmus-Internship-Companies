@@ -3,3 +3,6 @@ bot/work/
 bot/runs/
 __pycache__/
 *.pyc
+
+# The website as Netlify publishes it (bot/scripts/build_site.py)
+_site/

@@ -1405,7 +1405,7 @@ async function fetchJobs() {
         if (jobsData.length === 0) {
             jobContainer.innerHTML = `
                 <div class="empty-state">
-                    <p style="color: #ef4444;">FAILED TO LOAD DATA.<br>MAKE SURE GOOGLE APPS SCRIPT IS DEPLOYED AS "ANYONE".</p>
+                    <p style="color: #ef4444;">THE COMPANY LIST COULD NOT BE LOADED.<br>CHECK YOUR CONNECTION AND REFRESH THE PAGE.</p>
                 </div>
             `;
         }
@@ -1440,7 +1440,7 @@ function renderJobs(resetPage = true) {
                         By filtering companies based on your criteria and using this website as an interactive, searchable spreadsheet, you can save a significant amount of time and find opportunities much more easily. You can also use it to search for full-time job opportunities, not just Erasmus internships.<br><br>
                         If you find this website useful, please consider sharing it so it can reach more people. I'd also love to hear your feedback to help improve it.<br><br>
                         This project is also open source. If you'd like to support it, please consider giving the GitHub repository a ⭐. It really helps the project gain visibility, motivates me to keep improving it, and makes it easier for others to discover.<br><br>
-                        GitHub Repository: <a href="https://github.com/erentoklu/Erasmus-Internship-Companies" target="_blank" style="color: var(--accent-text); text-decoration: underline;">https://github.com/erentoklu/Erasmus-Internship-Companies</a><br><br>
+                        GitHub Repository: <a href="https://github.com/erentoklu/Erasmus-Internship-Companies" target="_blank" rel="noopener noreferrer" style="color: var(--accent-text); text-decoration: underline;">https://github.com/erentoklu/Erasmus-Internship-Companies</a><br><br>
                         Best of luck with your search!
                     </p>
 
@@ -1456,7 +1456,7 @@ function renderJobs(resetPage = true) {
                     <div style="background-color: var(--surface-color); padding: 2.5rem; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
                         <h2 style="color: var(--text-main); margin-bottom: 1rem; font-size: 1.8rem; text-align: center;">WE VALUE YOUR FEEDBACK</h2>
                         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; text-align: center;">Do you want to suggest a new company, report a broken link, or share ideas to improve this platform? Send a message directly to the developer.</p>
-                        <form id="recommendation-form" onsubmit="submitFeedback(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <form id="recommendation-form" style="display: flex; flex-direction: column; gap: 1rem;">
                             <input type="hidden" name="form-name" value="feedback-form" />
                             <select id="topic-select" name="topic" class="filter-input custom-select" required style="width: 100%;">
                                 <option value="" disabled selected>SELECT A TOPIC...</option>
@@ -1471,6 +1471,8 @@ function renderJobs(resetPage = true) {
                     </div>
                 </div>
             `;
+
+            document.getElementById('recommendation-form').addEventListener('submit', submitFeedback);
 
             const topicSelect = document.getElementById('topic-select');
             if (topicSelect) {
@@ -1723,7 +1725,7 @@ jobContainer.addEventListener('click', (e) => {
     }
 });
 
-window.submitFeedback = function(event) {
+function submitFeedback(event) {
     event.preventDefault();
     const form = event.target;
     const formData = new FormData(form);
@@ -1737,7 +1739,8 @@ window.submitFeedback = function(event) {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(formData).toString()
     })
-    .then(() => {
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         form.innerHTML = `
             <div style='color: #10b981; font-weight: 600; text-align: center; padding: 2rem; border: 1px dashed #10b981; border-radius: 6px;'>
                 ✓ THANK YOU!
@@ -1751,7 +1754,7 @@ window.submitFeedback = function(event) {
         submitBtn.textContent = "ERROR. TRY AGAIN";
         submitBtn.disabled = false;
     });
-};
+}
 
 // Soğuk mail şablonları: konu satırı ve metin ayrı (metne "Subject:" satırı karışmaz). Şirket adı
 // tablodaki yazılışıyla, sondaki GmbH, B.V. gibi şirket türü olmadan gelir.
@@ -1857,13 +1860,13 @@ function openModal(jobId) {
 
     contentHTML += `
         <div class="modal-nav-hint">
-            <button class="modal-nav-btn" onclick="navigateModal(-1)" aria-label="Previous">
+            <button class="modal-nav-btn" data-step="-1" aria-label="Previous">
                 ${leftArrowSVG} <span class="nav-text"><kbd>A</kbd> / <kbd>←</kbd> PREV</span>
             </button>
             <button id="modal-report-btn" class="report-btn" data-company="${escapeHTML(job.company)}" data-id="${escapeHTML(job.id)}" aria-label="Report an issue">
                 ${flagSVG} REPORT
             </button>
-            <button class="modal-nav-btn" onclick="navigateModal(1)" aria-label="Next">
+            <button class="modal-nav-btn" data-step="1" aria-label="Next">
                 <span class="nav-text">NEXT <kbd>→</kbd> / <kbd>D</kbd></span> ${rightArrowSVG}
             </button>
         </div>
@@ -1939,6 +1942,10 @@ function closeModal() {
 
 closeModalBtn.addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', closeModal);
+modalBody.addEventListener('click', (e) => {
+    const navButton = e.target.closest('.modal-nav-btn');
+    if (navButton) navigateModal(Number(navButton.dataset.step));
+});
 
 tabButtons.forEach(button => {
     button.addEventListener('click', () => {

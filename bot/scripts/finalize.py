@@ -12,6 +12,7 @@ import json
 import os
 import sys
 
+from agent_log import log_safe
 from common import (RUNS, STATE, WORK, append_jsonl, blocked_domains, host_of, known_index, load_config,
                     load_live, name_key, now_iso, read_jsonl, registrable_domain, run_id, today, write_jsonl)
 from upkeep import contacts_of, link_problem
@@ -326,7 +327,7 @@ def main():
     if step_summary:
         with open(step_summary, "a", encoding="utf-8") as fh:
             fh.write(report)
-    print(report)
+    print(log_safe(report))
     print(json.dumps({"seen_added": len(seen_rows), "backlog": len(kept), "summary": summary}))
     return 0
 

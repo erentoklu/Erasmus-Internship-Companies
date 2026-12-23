@@ -286,6 +286,16 @@ class TestBacklogAndFinalize(unittest.TestCase):
         day = next(n for n in names if not n.endswith("-2.md"))[:-3]
         self.assertEqual(names, {f"{day}.md", f"{day}-2.md"})
 
+    def test_finalize_prints_agent_text_as_plain_text(self):
+        """A line starting with '::' in the Actions log would be read as a workflow command."""
+        e = self.e
+        note = "4 companies accepted\n::warning::text from the agent"
+        (e.work / "summary.md").write_text(note, encoding="utf-8")
+        out = e.run("finalize.py").stdout
+        self.assertIn("\n ::warning::text from the agent", out)
+        self.assertNotIn("\n::", out)
+        self.assertIn(note, list(e.runs.glob("*.md"))[0].read_text(encoding="utf-8"))
+
     def test_finalize_dry_run_marks_nothing(self):
         e = self.e
         (e.work / "validated.jsonl").write_text(json.dumps(dict(GOOD, location="Brno, Czechia")) + "\n")
