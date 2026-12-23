@@ -1,0 +1,21 @@
+# What Netlify publishes, and the security rules browsers get with every page.
+[build]
+  command = "python3 bot/scripts/build_site.py"
+  publish = "_site"
+
+[context.production]
+  # Exit code 0 skips the deploy: only when nothing changed that visitors can see.
+  ignore = '''[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . ':(exclude)bot' ':(exclude).github' ':(exclude).claude' ':(exclude)*.md' && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- bot/scripts/build_site.py'''
+
+# The sha256 value belongs to the small theme script in the <body> of every page. A new outside service
+# (script, font, data address) has to be added here first, or browsers refuse it.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-VW0kbRmK8xGuTBQtyYcvSIo4GJEOOHjTNF1Ptc5Bxrk=' https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cloudflare-CDN-Cache-Control = "public, max-age=600, stale-while-revalidate=3600, stale-if-error=86400"
