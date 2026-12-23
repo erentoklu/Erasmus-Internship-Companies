@@ -621,7 +621,11 @@ class TestCollection(unittest.TestCase):
         """Run bot/next_run.sh with fake gh and claude commands; return (dispatched inputs, output)."""
         bin_dir = Path(tmp) / "bin"
         bin_dir.mkdir(exist_ok=True)
-        (bin_dir / "gh").write_text('#!/bin/sh\necho "$@" >> "$FAKE_DIR/gh.log"\n'
+        (bin_dir / "gh").write_text('#!/bin/sh\n'
+                                    'case "$*" in *contents/bot/config.yaml*)\n'
+                                    '  if [ -n "$FAKE_CONFIG_FILE" ]; then cat "$FAKE_CONFIG_FILE"; else printf "%b" "$FAKE_CONFIG"; fi\n'
+                                    '  exit 0 ;;\nesac\n'
+                                    'echo "$@" >> "$FAKE_DIR/gh.log"\n'
                                     'case "$*" in *contents/*) [ -n "$MAIN_HAS_ROUNDS" ] && echo "      rounds:" ;; esac\n'
                                     'exit 0\n')
         (bin_dir / "claude").write_text('#!/bin/sh\ncat "$FAKE_DIR/probe.json"\nexit "${PROBE_EXIT:-0}"\n')
@@ -630,7 +634,7 @@ class TestCollection(unittest.TestCase):
         (Path(tmp) / "gh.log").write_text("")
         base = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "FAKE_DIR": tmp, "REPO": "owner/repo", "WAIT_SECONDS": "0",
                 "CHECKS": "2", "AGENTS_RESULT": "success", "PUBLISH_RESULT": "success", "LIMITED": "false",
-                "WEEKLY": "false", "MAX_NEW": ""}
+                "WEEKLY": "false", "MAX_NEW": "", "FAKE_CONFIG": "collection_stop_at_limit: false\n"}
         res = subprocess.run(["bash", str(ROOT / "bot" / "next_run.sh")], env=dict(base, **env),
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(res.returncode, 0, res.stderr)
@@ -675,6 +679,29 @@ class TestCollection(unittest.TestCase):
             probe.write_text('{"type": "result", "is_error": false, "result": "OK"}')
             gh, out = self.next_run(tmp, ROUNDS="3", LIMITED="true", PROBE_EXIT="0")
             self.assertIn("inputs[rounds]=2", gh)
+
+    def test_next_run_can_end_the_collection_at_the_first_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "probe.json").write_text('{"type": "result", "is_error": false, "result": "OK"}')
+            stop = "max_new_companies_per_run: 30\ncollection_stop_at_limit: true  # owner\n"
+            gh, out = self.next_run(tmp, ROUNDS="5", LIMITED="true", AGENTS_RESULT="failure", FAKE_CONFIG=stop)
+            self.assertEqual(gh, "", "the limit ends the collection, nothing waits for the reset")
+            self.assertIn("collection_stop_at_limit", out)
+            self.assertNotIn("Check 1 of", out)
+            # without a limit the collection goes on
+            gh, _ = self.next_run(tmp, ROUNDS="5", FAKE_CONFIG=stop)
+            self.assertIn("inputs[rounds]=4", gh)
+            # changed on main while a run waits for the reset: it ends after the wait, before the check
+            (Path(tmp) / "bin" / "sleep").write_text(
+                '#!/bin/sh\nprintf "collection_stop_at_limit: true\\n" > "$FAKE_DIR/config.yaml"\n')
+            (Path(tmp) / "bin" / "sleep").chmod(0o755)
+            (Path(tmp) / "config.yaml").write_text("collection_stop_at_limit: false\n")
+            gh, out = self.next_run(tmp, ROUNDS="5", LIMITED="true", FAKE_CONFIG_FILE=str(Path(tmp) / "config.yaml"))
+            self.assertEqual(gh, "")
+            self.assertIn("Check 1 of 2", out)
+            self.assertIn("collection_stop_at_limit", out)
+        # the owner's setting is in the config file
+        self.assertRegex((ROOT / "bot" / "config.yaml").read_text(), r"(?m)^collection_stop_at_limit: (true|false)$")
 
     def test_workflow_runs_a_collection(self):
         import yaml

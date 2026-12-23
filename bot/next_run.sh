@@ -5,7 +5,8 @@
 # - The agents finished normally: the next run starts at once.
 # - The Claude usage limit stopped them: wait, check about once an hour with one tiny request
 #   whether the limit has reset, then start the next run. When the limit message says "weekly",
-#   or the limit has not reset after about five and a half hours, the collection ends here.
+#   or the limit has not reset after about five and a half hours, the collection ends here. With
+#   collection_stop_at_limit: true in bot/config.yaml it ends at the first limit instead.
 # - Anything else went wrong: the collection ends, so a fault does not repeat all day.
 #
 # The next run goes to main once main has this feature (the pull request was merged), otherwise
@@ -15,6 +16,20 @@
 # PUBLISH_RESULT (job results), LIMITED and WEEKLY (true/false), GH_TOKEN, and
 # CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY for the check. WAIT_SECONDS and CHECKS are for tests.
 set -euo pipefail
+
+# The owner's setting, read from main each time (this checkout as a fallback), so changing it on
+# main also ends a collection that is waiting for the limit to reset.
+stop_at_limit() {
+  local cfg
+  cfg=$(gh api "repos/$REPO/contents/bot/config.yaml?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null) \
+    || cfg=$(cat bot/config.yaml 2>/dev/null) || cfg=""
+  printf '%s\n' "$cfg" | grep -Eq '^collection_stop_at_limit:[[:space:]]*true([[:space:]]|#|$)'
+}
+
+ends_at_limit() {
+  echo "::notice::The Claude usage limit stopped the agents and the settings end a collection at the limit (collection_stop_at_limit), so it ends here."
+  exit 0
+}
 
 left=$(( ${ROUNDS:-0} - 1 ))
 if [ "$left" -lt 1 ]; then
@@ -28,6 +43,9 @@ if [ "${WEEKLY:-false}" = "true" ]; then
 fi
 
 if [ "${LIMITED:-false}" = "true" ]; then
+  if stop_at_limit; then
+    ends_at_limit
+  fi
   if ! command -v claude >/dev/null 2>&1; then
     curl -fsSL https://claude.ai/install.sh | bash >/dev/null
     export PATH="$HOME/.local/bin:$PATH"
@@ -37,6 +55,9 @@ if [ "${LIMITED:-false}" = "true" ]; then
   for i in $(seq 1 "$checks"); do
     echo "The Claude usage limit stopped the agents. Check $i of $checks after a wait..."
     sleep "${WAIT_SECONDS:-3300}"
+    if stop_at_limit; then
+      ends_at_limit
+    fi
     probe=0
     out=$(timeout 180 claude -p "Reply with the single word OK." --max-turns 1 --output-format json 2>/tmp/probe-err.log) || probe=$?
     if [ "$probe" -eq 0 ] && printf '%s' "$out" | python3 -c 'import json, sys; d = json.loads(sys.stdin.read()); sys.exit(1 if d.get("is_error") else 0)' 2>/dev/null; then

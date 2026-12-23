@@ -12,6 +12,11 @@ publish_mode: live
 # Her haftalık çalışmada en fazla kaç yeni şirket eklensin.
 max_new_companies_per_run: 30
 
+# Toplama (Run workflow'da "Kaç çalışma" 1'den büyük) Claude kullanım sınırına takılınca ne olsun.
+# true: toplama orada biter, sınır yenilenince yeniden başlamaz. false: 5 saatlik sınırın
+# yenilenmesini bekleyip devam eder. Haftalık sınırda toplama her durumda biter.
+collection_stop_at_limit: true
+
 # Kaşif (scout) yeni kaynak listesi ararken kuyrukta en az kaç kaynak dursun.
 min_new_sources_in_queue: 3
 
