@@ -2110,3 +2110,36 @@
 {"company": "Zeppelin", "link": "https://zeppelin.no", "status": "rejected", "reason": "skipped by agent: Website down (the domain does not resolve) and searches found no official site for a company of this name at Oslo Science Park. One search result title (app.dealroom.co) contained an", "run_id": "51349734109", "date": "2026-12-23"}
 {"company": "A Private View", "link": "https://aprivateview.be", "status": "rejected", "reason": "skipped by agent: Website does not load (connection closed on repeated tries). Screen Flanders lists it as a Ghent film producer.", "run_id": "51349734109", "date": "2026-12-23"}
 {"company": "De Filistijnen", "link": "https://defilistijnen.be", "status": "rejected", "reason": "skipped by agent: Active TV producer, but the official site gives no city or office address.", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "A Team Productions", "link": "https://ateamproductions.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "De Mensen", "link": "https://demensen.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "De Wereldvrede", "link": "https://www.dewereldvrede.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Dedsit", "link": "https://www.dedsit.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Eyeworks Film & TV Drama", "link": "https://www.eyeworksfilm.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Fabric Magic", "link": "https://fabricmagic.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Fabrique Fantastique", "link": "https://fabriquefantastique.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Free Kings", "link": "https://www.freekings.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Fremantle Belgium", "link": "https://www.fremantle.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Geronimo", "link": "https://geronimo.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Happy Duck Films", "link": "https://happyduckfilms.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Hotel Bonka", "link": "https://hotelbonka.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Lecter Media", "link": "https://www.lectermedia.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Menuetto Film", "link": "https://menuettofilm.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Mirage", "link": "https://www.miragefilms.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Panenka", "link": "https://panenka.tv", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Polar Bear", "link": "https://www.polar-bear.tv", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Prime Time", "link": "https://www.prime-time.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Quilombo", "link": "https://quilomboproductions.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Studio 100", "link": "https://studio100.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "BNF Bank", "link": "https://www.bnf.bank", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "AE Business Advisors", "link": "https://ae.com.mt", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Borg Galea & Associates", "link": "https://borggalea.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Contact Advisory Services", "link": "https://contact.com.mt", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Dynamic Management Solutions", "link": "https://dynamic.com.mt", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "e-Management Group", "link": "https://emanagement-group.com", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Embark", "link": "https://www.embark.mt", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "FCM Bank", "link": "https://www.fcmbank.com.mt", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Lumiere", "link": "https://www.lumiere.be", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "EXANTE", "link": "https://exante.eu", "status": "review", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "All3Media", "link": "", "status": "rejected", "reason": "skipped by agent: Merged into Banijay in 2026; all3media.com redirects to banijay.com and no Belgian office was found.", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Flanders Doc", "link": "", "status": "rejected", "reason": "skipped by agent: Sector association for documentary, not a company; the listed website belongs to Filmpact and no own working website or office address was found.", "run_id": "51351966196", "date": "2026-12-23"}
+{"company": "Broadwing", "link": "https://broadwing.jobs", "status": "rejected", "reason": "skipped by agent: Recruitment and HR agency", "run_id": "51351966196", "date": "2026-12-23"}

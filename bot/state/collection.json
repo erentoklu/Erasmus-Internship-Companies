@@ -1,8 +1,8 @@
 {
   "date": "2026-12-23",
-  "waiting": 1481,
+  "waiting": 1511,
   "countries": {
-    "Belgium": 6,
+    "Belgium": 27,
     "Bulgaria": 41,
     "Croatia": 18,
     "Cyprus": 17,
@@ -19,7 +19,7 @@
     "Latvia": 9,
     "Lithuania": 17,
     "Luxembourg": 66,
-    "Malta": 17,
+    "Malta": 26,
     "Netherlands": 1,
     "Norway": 24,
     "Romania": 41,
@@ -34,20 +34,20 @@
     "ART GALLERY": 134,
     "ART PUBLISHING": 1,
     "BIOTECH": 19,
-    "BUSINESS": 43,
-    "CREATIVE": 322,
+    "BUSINESS": 49,
+    "CREATIVE": 331,
     "DESIGN": 141,
     "EDUCATION": 5,
     "ENGINEERING": 290,
-    "FINANCE": 8,
+    "FINANCE": 14,
     "HEALTHCARE": 15,
-    "LAW": 5,
+    "LAW": 6,
     "LOGISTICS": 5,
-    "MARKETING": 142,
-    "MEDIA": 309,
+    "MARKETING": 143,
+    "MEDIA": 330,
     "PHOTOGRAPHY GALLERY": 8,
     "PHOTOGRAPHY ORGANIZATION": 4,
     "RESEARCH": 32,
-    "SOFTWARE": 344
+    "SOFTWARE": 345
   }
 }
