@@ -1,8 +1,8 @@
 {
   "date": "2026-12-23",
-  "waiting": 1370,
+  "waiting": 1392,
   "countries": {
-    "Bulgaria": 19,
+    "Bulgaria": 41,
     "Croatia": 18,
     "Cyprus": 17,
     "Czechia": 14,
@@ -33,19 +33,19 @@
     "ART PUBLISHING": 1,
     "BIOTECH": 19,
     "BUSINESS": 43,
-    "CREATIVE": 305,
-    "DESIGN": 132,
+    "CREATIVE": 320,
+    "DESIGN": 133,
     "EDUCATION": 5,
     "ENGINEERING": 281,
     "FINANCE": 6,
     "HEALTHCARE": 15,
     "LAW": 5,
     "LOGISTICS": 5,
-    "MARKETING": 122,
-    "MEDIA": 299,
+    "MARKETING": 142,
+    "MEDIA": 303,
     "PHOTOGRAPHY GALLERY": 8,
     "PHOTOGRAPHY ORGANIZATION": 4,
     "RESEARCH": 31,
-    "SOFTWARE": 339
+    "SOFTWARE": 340
   }
 }

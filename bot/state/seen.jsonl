@@ -1977,3 +1977,33 @@
 {"company": "OM Group", "link": "https://omgroup.net", "status": "rejected", "reason": "skipped by agent: Official site shows only the group name and a one-line slogan: no Sofia office and no description of the work could be verified.", "run_id": "51340361406", "date": "2026-12-23"}
 {"company": "EssenceMediacom Sofia", "link": "https://www.essencemediacom.com", "status": "rejected", "reason": "skipped by agent: Official site lists one office in Bulgaria but shows no city or address, so a Sofia office could not be verified.", "run_id": "51340361406", "date": "2026-12-23"}
 {"company": "Media Direction", "link": "https://www.mediadirection.bg", "status": "rejected", "reason": "skipped by agent: Official site shows only the logo and a Sofia address: the company's work could not be verified from an official page.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Standpoint Media", "link": "https://standpoint.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Huts Group", "link": "https://www.hutsgroup.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Human Advertising", "link": "https://www.wearehuman.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "UM Sofia", "link": "https://um-see.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "A Team", "link": "http://ateam-bg.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Borba", "link": "https://www.borba.one", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Brandmark", "link": "https://www.brandmark.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Gobox", "link": "https://www.gobox.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Aleph", "link": "https://alephdigital.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Andplay", "link": "https://andplay.co", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Zenith Advertising and Communications", "link": "https://zac-bg.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Medium Station", "link": "https://mediumstation.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "MethodiaWeb", "link": "https://www.methodiaweb.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "New Campaign", "link": "https://www.newcampaign.eu", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "KIWI Advertising", "link": "https://kiwi97.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Social Freaks", "link": "https://socialfreaks.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Studio Kombina", "link": "https://kombina.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Hub Ahead", "link": "https://www.hubahead.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "B+RED", "link": "https://bplusred.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Silver Advertising", "link": "https://silveradv.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Lighthouse Advertising", "link": "https://lighthouseadv.bg", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Garlic Advertising", "link": "https://www.wearegarlic.com", "status": "review", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "GK Services", "link": "https://bg-gkservices.com", "status": "rejected", "reason": "skipped by agent: Small media agency; the official site shows no city or office address, so the location could not be checked.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Jobs.bg", "link": "https://jobs.bg", "status": "rejected", "reason": "skipped by agent: Job board (recruitment service); website also refused automated access (HTTP 403).", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "NRG Brands", "link": "https://nrgbrands.com", "status": "rejected", "reason": "skipped by agent: Website does not load (HTTP 403), so the office and contacts could not be checked.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Together Advertising", "link": "https://wearetogether.bg", "status": "rejected", "reason": "skipped by agent: Website is a single contact line with no information on its work or office location.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Drive Advertising", "link": "", "status": "rejected", "reason": "skipped by agent: No own website found; the BACA member list gives only a contact on the FCB Sofia domain, whose site fails with a certificate error.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Clockwork", "link": "", "status": "rejected", "reason": "skipped by agent: Website clockwork-bg.com shows only the company name, with no content or contacts.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "McCann Communication Sofia", "link": "", "status": "rejected", "reason": "skipped by agent: Website mccann.bg did not load (HTTP 503) on 2026-12-23; may be worth checking again by hand.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "Tchapp Media", "link": "", "status": "rejected", "reason": "skipped by agent: No working website: the e-mail domain tchappmedia.com does not resolve and search found no other site.", "run_id": "51342731455", "date": "2026-12-23"}

@@ -607,3 +607,23 @@ sources:
   harvested: 0
   notes: Static. About 50 profile pages /studios/slug (page.py --links); each profile links the studio website as the external
     link after Studio Profiles. Check that studios still operate.
+- url: https://www.voftp.be/leden
+  name: VOFTP Flemish Film and TV Producers Members
+  country: Belgium
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 41
+  harvested: 0
+  notes: Static single page. Profile pages /leden/slug (page.py --links --internal); each has a Bezoek website link and the
+    street address. Do not use info@voftp.be or an@voftp.be, they belong to VOFTP.
+- url: https://www.flega.be/members
+  name: FLEGA Flemish Games Association Members
+  country: Belgium
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 55
+  harvested: 0
+  notes: Static single page, about 60 members with city and type, logo links straight to company websites (page.py --links).
+    Skip schools, individuals, investors and the VGFB association. Some links are old or point to a product site.
