@@ -210,10 +210,11 @@ sources:
   sector: ART GALLERY
   status: partial
   added: '2026-12-22'
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 191
-  harvested: 20
-  notes: 20 of 191 member galleries added from larger cities, no website links on the list, rest left for a later run
+  harvested: 60
+  notes: 40 of 191 galleries added. Each profile page shows an e-mail whose domain usually is the website, check with page.py.
+    Kaufmann Repetto, Il Ponte, Doris Ghetta and Poggiali not added as sites did not load
 - url: https://gamedevestonia.ee/database
   name: GameDev Estonia Studio Database
   country: Estonia
@@ -595,8 +596,8 @@ sources:
   added: '2026-12-23'
   updated: '2026-12-23'
   estimated_companies: 130
-  harvested: 20
-  notes: added 20 of about 110 members, rest left for a later run, link text has a Katso lisaa suffix
+  harvested: 60
+  notes: About 40 of 113 member links taken so far, A to Funfar plus some later ones. Continue with the rest.
 - url: https://playfinland.fi/studios
   name: PlayFinland Finnish Game Studio Profiles
   country: Finland
