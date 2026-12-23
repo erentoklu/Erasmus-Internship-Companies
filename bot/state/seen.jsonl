@@ -1478,3 +1478,33 @@
 {"company": "Pharmakon", "link": "", "status": "rejected", "reason": "skipped by agent: No own website found for Pharmakon Gallery in Bucharest, only exhibition listings; pharmakon.ro is an unrelated medical portal.", "run_id": "51242778956", "date": "2026-12-23"}
 {"company": "S.L.S.R.L.", "link": "", "status": "rejected", "reason": "skipped by agent: No own website found for this new Bucharest gallery.", "run_id": "51242778956", "date": "2026-12-23"}
 {"company": "Alien Pixel Studios", "link": "", "status": "rejected", "reason": "skipped by agent: No usable company website: alienpixelstudios.com now carries online casino articles and no contacts.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Freelens", "link": "https://www.freelenstv.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Concept Factory", "link": "https://www.conceptfactory.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Piranha et Petits Poissons Rouges", "link": "https://www.piranha.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Comed", "link": "https://www.comed.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "AIxH", "link": "https://www.aixh.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Lola", "link": "https://www.lola.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Creative Corner", "link": "https://creativecorner.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "MOAST Creative Studio", "link": "https://moast.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Quattro Creative", "link": "https://wearequattro.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Art & Wise Creative Studio", "link": "https://artandwise.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Ghanimé Events", "link": "https://ghanime.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Bunker Palace", "link": "https://bunkerpalace.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "FrameArt Media", "link": "https://www.frameart.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Shine", "link": "https://shine.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Have Films", "link": "https://have-films.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Nvision", "link": "https://www.nvision.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Fame Studio", "link": "https://www.famestudio.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "MUM digital agency", "link": "https://www.mum.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "H2A", "link": "https://www.h2a.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Folie Royale", "link": "https://www.folieroyale.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Emotion", "link": "https://emotion.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "IERACE DECHMANN + PARTNERS", "link": "https://www.idp.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Knewledge", "link": "https://www.knewledge.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Mediation", "link": "https://mediation-sa.lu", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Neon Internet", "link": "https://www.neoninternet.com", "status": "review", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "GOOD VIBES events & communications", "link": "https://vibes.lu", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so it could not be checked on the official site. Worth a manual look.", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Wait", "link": "https://www.wait.agency", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so it could not be checked on the official site. Worth a manual look.", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Takaneo", "link": "https://www.takaneo.lu", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403 and a verification screen), so details could not be checked.", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "The Funky Monkey", "link": "https://thefunkymonkey.agency", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so nothing could be checked on the official site.", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Accent Aigu", "link": "https://accentaigu.lu", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked. Worth a manual look.", "run_id": "51281008417", "date": "2026-12-23"}

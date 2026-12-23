@@ -466,3 +466,24 @@ sources:
   estimated_companies: 43
   harvested: 42
   notes: 43 member agencies on one page, websites resolved from profiles, 1 duplicate
+- url: https://filmcommission.gr/production-company
+  name: Hellenic Film Commission Production Companies
+  country: Greece
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 160
+  harvested: 0
+  notes: Static HTML, pages /production-company/page/N/ up to 11. Profiles /production-company/slug/ show the company website
+    and e-mail (page.py --links). A few entries are individuals, skip them. More service companies (post-production, VFX,
+    animation) by category from /industry-directory/.
+- url: https://art-athina.gr
+  name: Art Athina 2026 Participating Galleries
+  country: Greece
+  sector: ART GALLERY
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 40
+  harvested: 0
+  notes: Static list of names on the front page, no website links, so find and verify each domain. Skip foreign galleries,
+    non-gallery exhibitors and sponsors.
