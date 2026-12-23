@@ -2040,3 +2040,35 @@
 {"company": "NAUTA architecture & research", "link": "https://www.nauta17.com", "status": "rejected", "reason": "skipped by agent: Looks dormant: latest news on the site is from April 2022. Listed office is in Rotterdam, not Italy.", "run_id": "51344448933", "date": "2026-12-23"}
 {"company": "studio ACME", "link": "", "status": "rejected", "reason": "skipped by agent: Website is only an image landing page; no contacts, and current activity could not be checked.", "run_id": "51344448933", "date": "2026-12-23"}
 {"company": "Studio Aerrekappa", "link": "", "status": "rejected", "reason": "skipped by agent: Website is only a landing page; no contacts, services or address on the official site.", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "02LANDSKAP", "link": "https://www.02landskap.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Ahlqvist & Almqvist Arkitekter", "link": "https://www.ahlqvist-almqvist.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "AIX Arkitekter", "link": "https://www.aix.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Archus", "link": "https://www.archus.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Krook & Tjäder", "link": "https://www.krooktjader.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "ÅWL Arkitekter", "link": "https://www.awlark.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Belatchew Arkitekter", "link": "https://belatchew.com/", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Blank Arkitekter", "link": "https://blankark.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Brunnberg & Forshed", "link": "https://www.brunnbergoforshed.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "BSK Arkitekter", "link": "https://www.bsk.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Cedervall Arkitekter", "link": "https://cedervallarkitekter.se/", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "ElinderSten", "link": "https://www.elindersten.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "ETTELVA Arkitekter", "link": "https://www.ettelva.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "FOJAB", "link": "https://fojab.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Funkia", "link": "https://funkia.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "In Praise of Shadows", "link": "https://www.inpraiseofshadows.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Kanozi Arkitekter", "link": "https://www.kanozi.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Karavan Landskapsarkitekter", "link": "https://karavanlandskap.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Kjellander Sjöberg", "link": "https://kjellandersjoberg.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Kod Arkitekter", "link": "https://kodarkitekter.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Landskapslaget", "link": "https://landskapslaget.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Liljewall", "link": "https://www.liljewall.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Malmström Edström", "link": "https://malmstromedstrom.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Mandaworks", "link": "https://www.mandaworks.com", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Marge Arkitekter", "link": "https://www.marge.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Murman Arkitekter", "link": "https://www.murman.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Colombo's Gallery", "link": "https://colomboarte.com", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Cortesi Gallery", "link": "https://cortesigallery.com", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Galleria d'Arte Contini", "link": "https://www.continiarte.com", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "ALMA arkitekter", "link": "https://www.almaarkitekter.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Studio AERREKAPPA SRL Società di Ingegneria", "link": "https://www.studioaerrekappa.com", "status": "rejected", "reason": "skipped by agent: Website is only a landing page with no services or contacts; already rejected in an earlier run.", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Alessandro Ripellino Arkitekter", "link": "https://a-ripellino.se", "status": "rejected", "reason": "skipped by agent: Part of Reflex Arkitekter since 2020; Reflex Arkitekter is already in the backlog.", "run_id": "51347207442", "date": "2026-12-23"}

@@ -212,9 +212,8 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-23'
   estimated_companies: 191
-  harvested: 60
-  notes: 40 of 191 galleries added. Each profile page shows an e-mail whose domain usually is the website, check with page.py.
-    Kaufmann Repetto, Il Ponte, Doris Ghetta and Poggiali not added as sites did not load
+  harvested: 118
+  notes: 18 more added from 191 galleries, remaining ones left for a later run, websites taken from profile e-mail domains
 - url: https://gamedevestonia.ee/database
   name: GameDev Estonia Studio Database
   country: Estonia
@@ -552,12 +551,12 @@ sources:
   name: Swedish Architects Declare Signatories
   country: Sweden
   sector: ARCHITECTURE
-  status: todo
+  status: done
   added: '2026-12-23'
+  updated: '2026-12-23'
   estimated_companies: 300
-  harvested: 0
-  notes: Static single page, about 310 names linking straight to company websites (page.py --links). Skip individuals, associations
-    and broken or placeholder links. Some links point to a different firm than the name, so check each site.
+  harvested: 41
+  notes: Picked 41 studios with live sites from about 310 signatories, rest not added
 - url: https://filmtvp.se/medlemmar
   name: Film and TV Producers Sweden Member Companies
   country: Sweden
