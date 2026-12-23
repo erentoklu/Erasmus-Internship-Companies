@@ -2072,3 +2072,41 @@
 {"company": "ALMA arkitekter", "link": "https://www.almaarkitekter.se", "status": "review", "run_id": "51347207442", "date": "2026-12-23"}
 {"company": "Studio AERREKAPPA SRL Società di Ingegneria", "link": "https://www.studioaerrekappa.com", "status": "rejected", "reason": "skipped by agent: Website is only a landing page with no services or contacts; already rejected in an earlier run.", "run_id": "51347207442", "date": "2026-12-23"}
 {"company": "Alessandro Ripellino Arkitekter", "link": "https://a-ripellino.se", "status": "rejected", "reason": "skipped by agent: Part of Reflex Arkitekter since 2020; Reflex Arkitekter is already in the backlog.", "run_id": "51347207442", "date": "2026-12-23"}
+{"company": "Atipografia", "link": "https://www.atipografia.it", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Caterina Tognon Arte Contemporanea", "link": "https://www.caterinatognon.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Colossi Arte Contemporanea", "link": "https://www.colossiarte.it", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Il Ponte", "link": "https://www.galleriailponte.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Poggiali", "link": "https://galleriapoggiali.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Gio Marconi", "link": "https://giomarconi.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Tucci Russo Studio per l'Arte Contemporanea", "link": "https://tuccirusso.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Vistamare", "link": "https://vistamare.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Richter", "link": "https://www.galleriarichter.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Umberto Di Marino", "link": "https://www.galleriaumbertodimarino.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Giovanni Bonelli", "link": "https://www.galleriagiovannibonelli.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "LABS Gallery", "link": "https://www.labsgallery.it", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Nyréns Arkitektkontor", "link": "https://www.nyrens.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Okidoki Arkitekter", "link": "https://www.okidokiarkitekter.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Reflex Arkitekter", "link": "https://reflexark.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Semrén & Månsson", "link": "https://semren-mansson.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Spacescape", "link": "https://www.spacescape.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Strategisk Arkitektur", "link": "https://strategiskarkitektur.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Tengbom", "link": "https://tengbom.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Vardag", "link": "https://www.vardag.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Zoom Arkitekter", "link": "https://zoomarkitekter.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Olsson Lyckefors", "link": "https://olssonlyckefors.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Kaminsky Arkitektur", "link": "https://www.kaminsky.se", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "All3Media Belgium", "link": "https://all3media.be", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Animal Tank", "link": "https://www.animaltank.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Banijay Belgium", "link": "https://banijaybelgium.com", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Borgerhoff & Lamberigts TV", "link": "https://www.borgerhoff-lamberigts.tv", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Bulletproof Cupid", "link": "https://www.bulletproofcupid.be", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "De Chinezen", "link": "https://www.dechinezen.be", "status": "review", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "kaufmann repetto", "link": "https://kaufmannrepetto.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and contacts could not be checked on the official site. Third-party sources show an active gallery in Milan and New York; can ", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "M77 Gallery", "link": "https://www.m77gallery.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and contacts could not be checked on the official site. Third-party sources show an active gallery on Via Mecenate in Milan; c", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Galleria Tiziana Di Caro", "link": "", "status": "rejected", "reason": "skipped by agent: Website returns an empty page, so the gallery could not be checked on its official site.", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Httpool Bulgaria", "link": "", "status": "rejected", "reason": "skipped by agent: httpool.bg now redirects to Aleph (alephdigital.com), which is already in bot review.", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Wingårdhs", "link": "https://www.wingardhs.se", "status": "rejected", "reason": "skipped by agent: Website could not be loaded (HTTP 403 for the bot, no response to a second fetch tool), so office and contacts could not be checked on the official site. Large Swedish architecture o", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Mareld Arkitektur", "link": "https://www.mareldarkitektur.se", "status": "rejected", "reason": "skipped by agent: Website did not load (HTTP 403, then connection timeout), so nothing could be checked on the official site.", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "Zeppelin", "link": "https://zeppelin.no", "status": "rejected", "reason": "skipped by agent: Website down (the domain does not resolve) and searches found no official site for a company of this name at Oslo Science Park. One search result title (app.dealroom.co) contained an", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "A Private View", "link": "https://aprivateview.be", "status": "rejected", "reason": "skipped by agent: Website does not load (connection closed on repeated tries). Screen Flanders lists it as a Ghent film producer.", "run_id": "51349734109", "date": "2026-12-23"}
+{"company": "De Filistijnen", "link": "https://defilistijnen.be", "status": "rejected", "reason": "skipped by agent: Active TV producer, but the official site gives no city or office address.", "run_id": "51349734109", "date": "2026-12-23"}

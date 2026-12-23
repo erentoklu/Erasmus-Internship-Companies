@@ -611,19 +611,20 @@ sources:
   name: VOFTP Flemish Film and TV Producers Members
   country: Belgium
   sector: MEDIA, CREATIVE
-  status: todo
+  status: partial
   added: '2026-12-23'
+  updated: '2026-12-23'
   estimated_companies: 41
-  harvested: 0
-  notes: Static single page. Profile pages /leden/slug (page.py --links --internal); each has a Bezoek website link and the
-    street address. Do not use info@voftp.be or an@voftp.be, they belong to VOFTP.
+  harvested: 30
+  notes: first 32 of 40 members read and 30 added, Baldrick and Skyline Entertainment have no website, last 8 members left
+    for a later run
 - url: https://www.flega.be/members
   name: FLEGA Flemish Games Association Members
   country: Belgium
   sector: MEDIA, CREATIVE
-  status: todo
+  status: failed
   added: '2026-12-23'
+  updated: '2026-12-23'
   estimated_companies: 55
   harvested: 0
-  notes: Static single page, about 60 members with city and type, logo links straight to company websites (page.py --links).
-    Skip schools, individuals, investors and the VGFB association. Some links are old or point to a product site.
+  notes: site closes the connection for all requests, list could not be read; retry later
