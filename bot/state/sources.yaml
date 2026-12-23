@@ -250,12 +250,12 @@ sources:
   name: Irish Professional Photographers and Videographers Association Members
   country: Ireland
   sector: PHOTOGRAPHY ORGANIZATION
-  status: todo
+  status: done
   added: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 150
-  harvested: 0
-  notes: Static single page, profile pages /members/slug show an e-mail whose domain usually gives the website. Many are sole
-    freelancers, prefer commercial studios
+  harvested: 27
+  notes: picked commercial studios with own domain from member profiles, sole freelancers mostly skipped
 - url: https://it.architectsdeclare.com
   name: Italian Architects Declare Signatories
   country: Italy
@@ -381,3 +381,25 @@ sources:
   estimated_companies: 25
   harvested: 27
   notes: Romanian galleries only, added by name without websites
+- url: https://www.gamedev.lv/developers
+  name: GameDev.lv Latvian Game Developers
+  country: Latvia
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 75
+  harvested: 49
+  notes: all 5 pages, 73 profiles, board game shop and individuals skipped, no closed studios marked, many profiles have no
+    website
+- url: https://filmproducers.lv/lv/biedri
+  name: Latvian Film Producers Association Members
+  country: Latvia
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 40
+  harvested: 0
+  notes: Static HTML, 46 members listed by producer with studio name and a www link (page.py --links). Also try /lv/biedri/all
+    and genre pages such as /lv/biedri/filmu-serviss/ and /lv/biedri/animacijas-filmas/. Some links are Facebook pages or
+    broken. E-mails are masked. The site carries unrelated injected spam links, ignore them
