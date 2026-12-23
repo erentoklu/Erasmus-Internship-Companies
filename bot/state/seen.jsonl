@@ -1408,3 +1408,33 @@
 {"company": "Capturing Reality", "link": "https://www.realityscan.com", "status": "rejected", "reason": "skipped by agent: Acquired by Epic Games; the old site now redirects to realityscan.com, which shows only a US address and no Slovak office.", "run_id": "51239685071", "date": "2026-12-23"}
 {"company": "Digifox", "link": "", "status": "rejected", "reason": "skipped by agent: No office city or country found on the official site.", "run_id": "51239685071", "date": "2026-12-23"}
 {"company": "ALIEN studio", "link": "https://alien.sk", "status": "rejected", "reason": "skipped by agent: No written address or city on the official site (home, contact, careers, studio, team pages).", "run_id": "51239685071", "date": "2026-12-23"}
+{"company": "Silicon Labs", "link": "https://www.silabs.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Servier Research Institute", "link": "https://www.servier.hu/kutatas-fejlesztes/gyogyszerkutatas-srimc/", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "DesignSolar", "link": "https://www.designsolar.hu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "DS Smith", "link": "https://www.dssmith.com/hu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Europa Media Group", "link": "https://emg.group", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Geonardo", "link": "https://geonardo.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Haworth", "link": "https://www.haworth.com/eu/en.html", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Hilti Hungary", "link": "https://www.hilti.hu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Menton Energy Group", "link": "https://menton.hu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Pharmahungary", "link": "https://www.pharmahungary.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Yuxta Energy", "link": "https://yuxta.hu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "X-Chem", "link": "https://www.x-chemrx.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "InnoStudio", "link": "https://innostudio.org", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Charged Monkey", "link": "https://chargedmonkey.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Collision Games", "link": "https://collision.games", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "EastWorks", "link": "https://eastworks.eu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Fono Labs", "link": "https://www.fono-labs.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Games Farm", "link": "https://www.games-farm.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "GIM studio", "link": "https://gim.studio", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Grindstone", "link": "https://www.grindstone.sk", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Impact Games", "link": "https://www.impactgames.eu", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Leveland Studios", "link": "https://www.levelandstudios.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Mad Cookies Studio", "link": "https://madcookies.games", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Nanopike", "link": "https://nanopike.com", "status": "review", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "HORGAN CARROLL ARCHITECTS", "link": "", "status": "rejected", "reason": "skipped by agent: Now part of Ailtiri Architects (alliance with Kenneth Hennessy), which is already in the bot review list.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Meitheal Design Partners Architects", "link": "", "status": "rejected", "reason": "skipped by agent: Now called Meitheal Architects, which is already in the bot review list.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "AtomTeam", "link": "", "status": "rejected", "reason": "skipped by agent: atomteam.org does not resolve. The studio is now Atent Games (atentgames.com), which is already in the bot review list.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Donaldson", "link": "", "status": "rejected", "reason": "skipped by agent: donaldson.hu does not resolve and no official page confirming a Hungarian office was found.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Dreamrise Studios", "link": "https://dreamrise.ai", "status": "rejected", "reason": "skipped by agent: Website shows only the company name; activity and office location could not be checked.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Gentlemen’s", "link": "https://lancaric.me", "status": "rejected", "reason": "skipped by agent: Website is the personal page of an independent user acquisition consultant, not a company.", "run_id": "51241747527", "date": "2026-12-23"}
