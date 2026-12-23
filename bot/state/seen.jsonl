@@ -1676,3 +1676,42 @@
 {"company": "Disruptive Engineering", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: dengineering.no does not resolve.", "run_id": "51290418505", "date": "2026-12-23"}
 {"company": "Nordiq Products", "link": "https://www.nordiqproducts.com", "status": "rejected", "reason": "skipped by agent: Website does not load (HTTP 429 on repeated attempts), so nothing could be checked.", "run_id": "51290418505", "date": "2026-12-23"}
 {"company": "Waveray", "link": "https://www.waveray.no", "status": "rejected", "reason": "skipped by agent: One-page site with a single sentence about grid condition monitoring; no office location and no shared mailbox.", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "The-Mark Entertainment", "link": "https://the-mark.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Gungrounds", "link": "https://gungrounds.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Horsefly Films", "link": "https://horsefly.gr", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "1:1 Landskab", "link": "https://1til1landskab.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "2R Arkitekter", "link": "https://www.2r-arkitekter.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "3XN", "link": "https://3xn.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "ACT Architects", "link": "https://actarchitects.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "AG5", "link": "https://ag5.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Albjerg Arkitekter", "link": "https://www.aarkitekter.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Anders Jørgensen Arkitekter", "link": "https://www.ajas.eu", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Andersen & Sigurdsson Architects", "link": "http://www.a-s.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "ARCnordic", "link": "https://arcnordic.dk", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Electronic Arts Romania", "link": "https://www.ea.com/ea-studios/ea-romania", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Holotech", "link": "https://www.animaze.us", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Neonhex", "link": "https://www.neonhex.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Ovilex Software", "link": "https://www.ovilex.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Sand Sailor Studio", "link": "https://www.sandsailorstudio.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Tycho Space", "link": "https://www.tychospace.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Space Lab", "link": "https://spacelab.tech", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Agencija 101", "link": "https://agencija101.si", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Aragon", "link": "https://www.aragon.si", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Aritmija", "link": "https://aritmija.si", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Direct Media", "link": "https://directmedia.biz", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "AV Studio", "link": "https://www.av-studio.si", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Bold Group", "link": "https://boldgroup.agency", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "TransformX", "link": "https://transformx.si", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Funkit Marketing", "link": "https://funkitmarketing.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Futura DDB", "link": "https://www.futuraddb.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "AFRY Architects", "link": "https://afry.com/en/afryarchitects", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "ArnoldVuga", "link": "https://www.arnoldvuga.com", "status": "review", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Ajvar Studio", "link": "", "status": "rejected", "reason": "skipped by agent: Very small game studio (about two core people per store listing) and no city or office address on its own website.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Sabot Gallery", "link": "", "status": "rejected", "reason": "skipped by agent: Already known in bot review collection.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Edgeflow", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: edgeflow.io timed out and no other working company site was found.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Intentio Education", "link": "", "status": "rejected", "reason": "skipped by agent: No official website found; only a game database profile listing one title from 2021.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Kolka Games", "link": "", "status": "rejected", "reason": "skipped by agent: No working official website found; kolkagames.com fails with a certificate mismatch. News reports name it as a Riga studio behind the game Wizario.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Not a Cult Oy", "link": "", "status": "rejected", "reason": "skipped by agent: No official website or office found by search.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Proptly", "link": "", "status": "rejected", "reason": "skipped by agent: Renamed to Installer.com (proptly.no redirects there), which is already in the bot review collection.", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Agentara", "link": "https://www.agentara.ai", "status": "rejected", "reason": "skipped by agent: City not stated on the official site (only Slovenia). A business directory (bizi.si) lists Ogrinova ulica 17, Lavrica, 1291 Skofljica; add by hand if accepted. Site has a careers pag", "run_id": "51291952235", "date": "2026-12-23"}
+{"company": "Get Interactive", "link": "https://interactive.ag", "status": "rejected", "reason": "skipped by agent: No office address or city on the official site (interactive.ag, GetIn d.o.o.); only outside directories place it in Ljubljana.", "run_id": "51291952235", "date": "2026-12-23"}

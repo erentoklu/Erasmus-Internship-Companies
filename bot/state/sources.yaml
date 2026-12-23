@@ -300,12 +300,13 @@ sources:
   name: ADCV Valencian Designers Association Members
   country: Spain
   sector: DESIGN
-  status: partial
+  status: done
   added: '2026-12-22'
   updated: '2026-12-23'
   estimated_companies: 180
-  harvested: 24
-  notes: Member links are in the page HTML. Took 24 studios of about 50 matching links. Rest left for a later run.
+  harvested: 141
+  notes: All links on the single page read. 93 more added. Personal portfolios, social profiles, schools and sponsors left
+    out.
 - url: https://www.100archive.com/community
   name: 100 Archive Design Workplaces
   country: Ireland
@@ -525,3 +526,23 @@ sources:
   harvested: 0
   notes: Static. Website domain shown per entry. Also read /directory/loc/Denmark/Studios/2 and /directory/loc/Denmark/Firms.
     Older listing, check that sites still work; skip individuals, portfolios and museums.
+- url: https://www.soz.si/clanstvo/clani-soz
+  name: Slovenian Advertising Chamber (SOZ) Members
+  country: Slovenia
+  sector: MEDIA, CREATIVE
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 47
+  harvested: 46
+  notes: agency logo block only, 46 added with hand checked names, advertiser and media blocks left out on purpose
+- url: https://culture.si/en/Category:Architecture_studios
+  name: Culture.si Architecture Studios
+  country: Slovenia
+  sector: ARCHITECTURE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 30
+  harvested: 0
+  notes: Static, 32 profile pages (redirects to culture.gov.si); each profile links the studio website (page.py --links).
+    Check that sites still work, skip associations. Design studios are a further list of 40 at /en/Category:Design_studios.
