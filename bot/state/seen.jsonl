@@ -2007,3 +2007,36 @@
 {"company": "Clockwork", "link": "", "status": "rejected", "reason": "skipped by agent: Website clockwork-bg.com shows only the company name, with no content or contacts.", "run_id": "51342731455", "date": "2026-12-23"}
 {"company": "McCann Communication Sofia", "link": "", "status": "rejected", "reason": "skipped by agent: Website mccann.bg did not load (HTTP 503) on 2026-12-23; may be worth checking again by hand.", "run_id": "51342731455", "date": "2026-12-23"}
 {"company": "Tchapp Media", "link": "", "status": "rejected", "reason": "skipped by agent: No working website: the e-mail domain tchappmedia.com does not resolve and search found no other site.", "run_id": "51342731455", "date": "2026-12-23"}
+{"company": "D4L Cestelearchitetti", "link": "https://d4l.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Exup", "link": "https://exup.srl", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Hypnos", "link": "https://www.hypnos-studio.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Lenzi Consultant", "link": "https://www.lenziconsultant.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "MAParchitettura", "link": "https://www.maparchitettura.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Marsillo Architetti", "link": "https://www.marsillo.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "MMA Projects", "link": "https://mmaprojects.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "O+A Ori Arienti", "link": "https://www.oristudio.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Ossigeno", "link": "https://www.ossigeno.uno", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Paloma Architects", "link": "https://palomaarchitects.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "React Studio", "link": "https://www.reactstudio.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Roccatelier Associati", "link": "https://www.roccatelier.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "SOLIDS", "link": "https://www.sol-ids.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Studio Associato Tecne 2000", "link": "https://www.studiotecne2000.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Studio GISTO", "link": "https://gisto.net", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Studio Lauria", "link": "https://studiolaurianetwork.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Studio Perillo", "link": "https://www.perillosrl.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "studiodiffuso", "link": "https://www.studiodiffuso.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "TARI-Architects", "link": "https://www.tari-architects.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Cleverbit Software", "link": "https://cleverbit.software", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "CyberSift", "link": "https://www.cybersift.com", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "BIQUO", "link": "https://biquo.ai", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "AKE Architecture & Klima-Engineering", "link": "https://www.akedesign.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Architettura x Sostenibilità", "link": "https://www.studioaxs.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Bios-IS", "link": "https://www.bios-is.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Ciclostile Architettura", "link": "https://www.ciclostilearchitettura.me", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Computime", "link": "https://computime.mt", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Calamatta Cuschieri", "link": "https://cc.com.mt", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "MINAarch", "link": "https://www.minaarch.it", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "APS Bank", "link": "https://www.apsbank.com.mt", "status": "review", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "NAUTA architecture & research", "link": "https://www.nauta17.com", "status": "rejected", "reason": "skipped by agent: Looks dormant: latest news on the site is from April 2022. Listed office is in Rotterdam, not Italy.", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "studio ACME", "link": "", "status": "rejected", "reason": "skipped by agent: Website is only an image landing page; no contacts, and current activity could not be checked.", "run_id": "51344448933", "date": "2026-12-23"}
+{"company": "Studio Aerrekappa", "link": "", "status": "rejected", "reason": "skipped by agent: Website is only a landing page; no contacts, services or address on the official site.", "run_id": "51344448933", "date": "2026-12-23"}

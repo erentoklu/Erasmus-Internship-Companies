@@ -264,8 +264,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-23'
   estimated_companies: 320
-  harvested: 196
-  notes: 18 more studios added after checking their sites. More studios remain, skip sole architects and broken links
+  harvested: 419
+  notes: 27 more studios added after checking their sites. A few reachable studios may remain, sites that failed to load were
+    left out. Skip sole architects and broken links
 - url: https://ie.architectsdeclare.com
   name: Irish Architects Declare Signatories
   country: Ireland
@@ -280,12 +281,12 @@ sources:
   name: FinanceMalta Membership Directory
   country: Malta
   sector: BUSINESS, FINANCE
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 350
-  harvested: 0
-  notes: Static, 24 per page, next pages ?ded8d98a_page=N. Profiles /business-directory/slug show phone, protected e-mail
-    and LinkedIn but not always a website, so domains need checking. Mostly finance, legal and corporate services.
+  harvested: 19
+  notes: pages 1 to 3 read and 19 added, continue from page 4
 - url: https://cbdmalta.org/members
   name: Central Business District Malta Members
   country: Malta
