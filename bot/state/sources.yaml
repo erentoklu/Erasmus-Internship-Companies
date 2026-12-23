@@ -270,12 +270,12 @@ sources:
   name: Irish Architects Declare Signatories
   country: Ireland
   sector: ARCHITECTURE
-  status: todo
+  status: done
   added: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 200
-  harvested: 0
-  notes: Single static page, practice names link straight to websites. Some links point to the RIAI register, skip those and
-    non-practice bodies.
+  harvested: 29
+  notes: selection of established studios from single static page, 2 duplicates skipped
 - url: https://financemalta.org/business-directory
   name: FinanceMalta Membership Directory
   country: Malta
@@ -403,3 +403,24 @@ sources:
   notes: Static HTML, 46 members listed by producer with studio name and a www link (page.py --links). Also try /lv/biedri/all
     and genre pages such as /lv/biedri/filmu-serviss/ and /lv/biedri/animacijas-filmas/. Some links are Facebook pages or
     broken. E-mails are masked. The site carries unrelated injected spam links, ignore them
+- url: https://ddgk.hu/en/members-new-2
+  name: Southwest Hungarian Engineering Cluster Members
+  country: Hungary
+  sector: ENGINEERING
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 50
+  harvested: 0
+  notes: 'Static. Logo links without names to profiles /en/YYYY/MM/DD/slug/ (page.py --links). Profiles give description and
+    the company website. Websites may contain the ligature character fi (e.g. Hidrofilt): replace with plain fi. Skip the
+    chamber and the university.'
+- url: https://graphisoftpark.hu/en/berloink
+  name: Graphisoft Park Budapest Tenants
+  country: Hungary
+  sector: ENGINEERING, TECHNOLOGY, MEDIA
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 50
+  harvested: 20
+  notes: engineering design energy and research tenants added, schools shops and pure software skipped

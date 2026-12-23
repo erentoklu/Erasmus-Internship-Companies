@@ -1329,3 +1329,40 @@
 {"company": "Pebbles Games", "link": "", "status": "rejected", "reason": "skipped by agent: Office not verified: a 2025 press release says Copenhagen, while pebblesgames.com shows only a US address.", "run_id": "51235246498", "date": "2026-12-23"}
 {"company": "Polipong", "link": "", "status": "rejected", "reason": "skipped by agent: No website found; directory lists only one game from 2017, studio appears inactive.", "run_id": "51235246498", "date": "2026-12-23"}
 {"company": "Rainy Day Studio", "link": "", "status": "rejected", "reason": "skipped by agent: No website found; directory lists only one game from 2017, studio appears inactive.", "run_id": "51235246498", "date": "2026-12-23"}
+{"company": "Johanna King Photography", "link": "https://www.johannakingphotography.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "John Sexton Photography", "link": "https://www.johnsextonphotography.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "A2 Architects", "link": "https://a2.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "ACT", "link": "https://www.act-studio.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "ALTU Architects", "link": "https://altuarchitects.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "ARROW Architects", "link": "https://arrowarchitects.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Arthur Gibney & Partners", "link": "https://agparchitects.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Bucholz McEvoy Architects", "link": "https://www.bmcea.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "DATUM Architecture Studio", "link": "https://www.datumarchitecturestudio.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Donaghy Dimond Architects", "link": "http://donaghydimond.ie/", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "FKL Architects", "link": "https://www.fklarchitects.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "FMP Architects", "link": "https://fmp.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Gottstein Architects", "link": "https://gottsteinarchitects.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Hannigan Cooke Architects", "link": "https://hannigancooke.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Horan Rainsford Architects", "link": "https://horanrainsford.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Ailtirí Architects", "link": "https://www.ailtiri.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Howley Hayes Cooney", "link": "https://www.hhcarchitecture.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Meitheal Architects", "link": "https://meithealarchitects.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Metropolitan Workshop", "link": "https://metwork.co.uk", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "MOLA Architecture", "link": "https://www.mola.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Mosart", "link": "https://mosartgroup.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "MSA Architects", "link": "https://msaarchitects.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "MVK Architects", "link": "https://mvkarchitects.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "O'Connell Mahon Architects", "link": "https://www.oconnellmahon.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "RKD", "link": "https://rkd.ie", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Scott Tallon Walker Architects", "link": "https://www.stwarchitects.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Urban Agency", "link": "https://urban-agency.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Digic Pictures", "link": "https://digicgroup.com/pictures/", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Co&Co Designcommunication", "link": "https://coandco.cc", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "ThalesNano", "link": "https://thalesnano.com", "status": "review", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Box Architecture", "link": "", "status": "rejected", "reason": "skipped by agent: Website did not load (connection to www.box.ie timed out).", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Ciarán Ferrie Architects", "link": "https://cfarchitects.ie", "status": "rejected", "reason": "skipped by agent: Website does not load safely (self-signed certificate), so it could not be checked.", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Kavanagh Tuite Architects", "link": "", "status": "rejected", "reason": "skipped by agent: Website could not be loaded (robots.txt refusal in page.py, HTTP 404 in WebFetch).", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Scott+MacNeill", "link": "https://www.smn.ie", "status": "rejected", "reason": "skipped by agent: Website does not load: www.smn.ie has a certificate for another host name and smn.ie does not resolve; no other site found.", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Nordson", "link": "", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403), so the Hungarian office address and contacts could not be checked. Worth a manual check: https://www.nordson.com/en/Contact-Us/Co", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "Graphisoft", "link": "", "status": "rejected", "reason": "skipped by agent: Already on the site (id 48, domain graphisoft.com).", "run_id": "51237919535", "date": "2026-12-23"}
+{"company": "CAD Project", "link": "http://www.cadproject.hu/", "status": "rejected", "reason": "skipped by agent: Website has no content, only the title CAD PROJEKT. Search results say Nordic BIM Group acquired CAD Projekt Kft.", "run_id": "51237919535", "date": "2026-12-23"}
