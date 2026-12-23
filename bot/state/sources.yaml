@@ -311,14 +311,13 @@ sources:
   name: 100 Archive Design Workplaces
   country: Ireland
   sector: DESIGN
-  status: todo
+  status: partial
   added: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 250
-  harvested: 0
-  notes: 'Static. Workplaces list is in the second half of the page text (page.py --offset 11000). Profiles /workplaces/slug
-    (e.g. /workplaces/detail-design-studio) link the website and often an e-mail. page.py --links stops at 400 links by default,
-    use --match /workplaces/ to get the profiles. Mostly Irish studios, but some are abroad, closed, in-house teams or individuals:
-    check location'
+  harvested: 20
+  notes: 20 Irish studios added from A to C. About 82 of the first 300 profiles resolved, continue from Design Bank onwards.
+    List has 358 links and the harvest file is capped at 300. Some sites blocked or dead in the A to C range were left out
 - url: https://www.lzka.lt/nariai
   name: Lithuanian Game Developers Association Members
   country: Lithuania
@@ -487,3 +486,24 @@ sources:
   harvested: 0
   notes: Static list of names on the front page, no website links, so find and verify each domain. Skip foreign galleries,
     non-gallery exhibitors and sponsors.
+- url: https://cgda.eu/clanovi
+  name: Croatian Game Development Alliance (CGDA) Members
+  country: Croatia
+  sector: MEDIA, CREATIVE
+  status: partial
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 45
+  harvested: 22
+  notes: First 22 members added with websites, later members left for another run, university and community and conference
+    entries skipped
+- url: https://www.dexigner.com/directory/loc/Croatia
+  name: Dexigner Design Directory Croatia
+  country: Croatia
+  sector: DESIGN, ARCHITECTURE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 18
+  harvested: 0
+  notes: Static single page, each entry shows name, description, website domain, city and category (page.py, use --offset
+    2400 for the rest). Skip individuals, portfolios, blogs and stock sites; check that sites still work.

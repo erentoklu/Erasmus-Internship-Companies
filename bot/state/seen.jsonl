@@ -1538,3 +1538,33 @@
 {"company": "Tetra Kayser Associes", "link": "https://www.tetra.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
 {"company": "Georges Reuter Architectes", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: gra.lu has a certificate hostname mismatch and http://www.gra.lu returns 404. Worth retrying later.", "run_id": "51282109162", "date": "2026-12-23"}
 {"company": "Jean Petit Architectes", "link": "", "status": "rejected", "reason": "skipped by agent: Official site jean-petit.lu loads only its menu, with no office address, contacts or description to verify. Directory listings show an office in Luxembourg City; worth a manual check", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "53Six", "link": "https://www.53six.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Alkamee", "link": "https://www.alkamee.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Anchor Studio", "link": "https://www.anchorstudio.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Ashville Media", "link": "https://ashville.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Atelier David Smith", "link": "https://www.atelier.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Babelfís", "link": "https://www.babelfis.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Bammedia", "link": "https://www.bammedia.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "BBDO Dublin", "link": "https://bbdo.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Boys and Girls", "link": "https://www.boysandgirls.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Brandcentral", "link": "https://brandcentral.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "BrandNew Creative", "link": "https://www.brandnew.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Brennan & Stevens", "link": "https://www.brennanandstevens.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Chapter", "link": "https://www.chapter.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "CI Studio", "link": "https://www.cistudio.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Coolgrey", "link": "https://www.coolgrey.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Cream Creative", "link": "https://cream.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "TBWA Ireland", "link": "https://tbwa-ireland.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Croteam", "link": "https://www.croteam.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Gamepires", "link": "https://gamepires.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Pine Studio", "link": "https://pinestudio.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Nanobit", "link": "https://www.nanobit.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Ironward", "link": "https://www.ironward.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Fury Studios", "link": "https://furystudios.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Overseer Games", "link": "https://www.overseer-games.com", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "2x2 Games", "link": "https://2x2.hr", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Good Game Global", "link": "https://good.game", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Boyle Design Group", "link": "https://boyledesigngroup.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Bradley: The Brand Agency", "link": "https://bradleybrand.ie", "status": "review", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "brandlab", "link": "https://brandlab.ie", "status": "rejected", "reason": "skipped by agent: One-person freelance design practice; only a personal e-mail is published.", "run_id": "51283081836", "date": "2026-12-23"}
+{"company": "Cateia Games", "link": "https://cateia.com", "status": "rejected", "reason": "skipped by agent: Acquired by Playrix in 2020 and became Playrix Croatia (pocketgamer.biz); cateia.com gives no office address and no current Zagreb office could be checked.", "run_id": "51283081836", "date": "2026-12-23"}
