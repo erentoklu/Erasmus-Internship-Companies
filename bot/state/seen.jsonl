@@ -1765,3 +1765,53 @@
 {"company": "Dídac Ballester", "link": "https://www.didacballester.com", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked on it. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
 {"company": "Estiu", "link": "https://estiu.es", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403), so location and activity could not be checked on it. Worth a manual look.", "run_id": "51294291257", "date": "2026-12-23"}
 {"company": "Eduardo del Fraile", "link": "https://eduardodelfraile.com", "status": "rejected", "reason": "skipped by agent: No office city on the official site, only the regions Murcia and Valencia. Worth a manual check.", "run_id": "51294291257", "date": "2026-12-23"}
+{"company": "dènou", "link": "https://www.denou.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Manolo Durán Diseño", "link": "https://www.manoloduran.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Marisa Gallén", "link": "https://www.marisagallen.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Meteorito", "link": "https://meteoritoestudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "MOODO estudio", "link": "https://moodoestudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Nectar", "link": "https://www.nectarestudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Nixae", "link": "https://nixae.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Odosdesign", "link": "https://www.odosdesign.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Ordinari", "link": "https://www.ordinari.work", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Papila Studio", "link": "https://www.papila.es", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Culdesac", "link": "https://culdesac.es", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Gimeno Gràfic", "link": "https://www.gimenografic.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Pimpam Studio", "link": "https://www.pimpamestudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Arnau Reyna", "link": "https://arnaureyna.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Samaruc Estudio", "link": "https://www.samarucestudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Small*", "link": "https://wearesmall.es", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Studio Inma Bermúdez", "link": "https://www.inmabermudez.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Thelab", "link": "https://thelab.es", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "uai studio", "link": "https://www.uaistudio.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Uve Francés Studio", "link": "https://uvefrances.studio", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "zetáceo", "link": "https://www.zco.es", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Herman & partnerji", "link": "https://herman-partnerji.si", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Ideaz", "link": "https://www.ideaz.si", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Innovatif", "link": "https://www.innovatif.com", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "iPROM", "link": "https://iprom.si", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Ipsos", "link": "https://www.ipsos.com/sl-si", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Kliping", "link": "https://kliping.si", "status": "review", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Manolo Bañó – Free Design Bank", "link": "http://freedesignbank.org/", "status": "rejected", "reason": "skipped by agent: Website down (connection timed out)", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Mel Comunicació", "link": "https://melcomunicacio.es/", "status": "rejected", "reason": "skipped by agent: Website down (connection timed out)", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "monnou studio", "link": "http://monnou.com/", "status": "rejected", "reason": "skipped by agent: Website shows no readable content, so activity and location could not be checked", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Mou Disseny", "link": "https://moudisseny.com", "status": "rejected", "reason": "skipped by agent: Website refused automated access (HTTP 403 and a verification page), so details could not be checked on the site. Search results suggest an interior design studio in Valencia; worth ", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "PackCo", "link": "http://www.packco.eu", "status": "rejected", "reason": "skipped by agent: Website refused automated access (HTTP 403 and a verification page), so details could not be checked on the site. A directory lists a small packaging design agency near Valencia; wor", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "PerezOchando estudio", "link": "http://www.perezochando.com", "status": "rejected", "reason": "skipped by agent: Website returns HTTP 403, so location and contacts could not be checked on the official site.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Pilixip", "link": "http://www.pilixip.es", "status": "rejected", "reason": "skipped by agent: Personal page of a single freelance designer and illustrator.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Portega Estudio Creativo", "link": "http://www.portega.es/", "status": "rejected", "reason": "skipped by agent: Website down.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Ray Diaz Estudio", "link": "http://www.ray-diaz.com", "status": "rejected", "reason": "skipped by agent: The official site does not state a city or address.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Remedios Simón", "link": "https://www.rsfstudio.com/", "status": "rejected", "reason": "skipped by agent: Designer's personal studio; the website shows only an entry page with no content or contacts.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Sanserif.es", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load for the bot: HTTP 403 and a request verification page.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Sayavera", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: connection to sayavera.studio timed out on repeated tries.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Silvia Mar", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load for the bot: HTTP 403 and a request verification page.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Tapas Duras", "link": "https://tapasduras.com", "status": "rejected", "reason": "skipped by agent: Website is an empty placeholder with no description, location or contacts", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "theREVOLUTION", "link": "https://www.therevolution.es", "status": "rejected", "reason": "skipped by agent: Website does not load (HTTP 404 and SSL handshake failure)", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Vicent Martinez Disseny", "link": "https://vicentmartinezdisseny.com", "status": "rejected", "reason": "skipped by agent: Website blocks access (HTTP 403), so it could not be checked", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Vicente Malo", "link": "https://www.malobranding.com", "status": "rejected", "reason": "skipped by agent: Website blocks access (HTTP 403 and verification page), so it could not be checked", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Ximo Roca Diseño", "link": "https://ximoroca.net", "status": "rejected", "reason": "skipped by agent: Website blocks access (HTTP 403 and verification page), so it could not be checked", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Xufa – Diseño web", "link": "https://xufa.es", "status": "rejected", "reason": "skipped by agent: Website returns an empty page and a search found no other official information.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Yonoh", "link": "http://www.yonoh.es/", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and a verification page), so nothing could be checked on the official site. Search results suggest a design studio in Valencia; worth a manu", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "INSmedia", "link": "https://insmedia.eu", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Luna TBWA", "link": "https://www.lunatbwa.si", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
+{"company": "Markacija", "link": "https://www.markacija.si", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so the company could not be checked.", "run_id": "51297906550", "date": "2026-12-23"}
