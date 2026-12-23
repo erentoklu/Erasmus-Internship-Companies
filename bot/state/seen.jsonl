@@ -1941,3 +1941,39 @@
 {"company": "Graffiti BBDO", "link": "https://graffiti-bbdo.bg", "status": "rejected", "reason": "skipped by agent: Office address could not be checked on the official site (robots.txt blocks the helper and the home page shows no address). Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
 {"company": "Funfar Studios", "link": "https://funfarstudios.fi", "status": "rejected", "reason": "skipped by agent: The site shows only a title and meta description: no productions, address or contacts to confirm it is active. Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
 {"company": "Dentsu Bulgaria", "link": "https://www.dentsu.com/see/en", "status": "rejected", "reason": "skipped by agent: robots.txt blocks the helper, so the Sofia office could not be checked in an allowed way. Worth a manual check.", "run_id": "51337663634", "date": "2026-12-23"}
+{"company": "AFSa", "link": "https://www.studioafsa.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "ZEDAPLUS architetti", "link": "https://www.zedaplus.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "CREW Cremonesi Workshop", "link": "https://www.crew.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "GAIA Progetti", "link": "https://www.gaiaprogetti.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Iosa Ghini Associati", "link": "https://www.iosaghini.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "LASAstudio", "link": "https://www.lasastudio.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "LERUA", "link": "https://lerua.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "LFSN Architetti", "link": "https://www.lfsn.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "MDAlab", "link": "https://www.mdalab.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "MICROSCAPE", "link": "https://www.microscape.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Neatstudio", "link": "https://neatstudio.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "OGB Studio", "link": "https://www.ogb.group", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Ortles", "link": "https://www.ortles.eu", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Pool Landscape", "link": "https://pool-landscape.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "PTA Pagni Tolaini Architettura", "link": "https://www.ptarchitettura.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Urban-Gap", "link": "https://www.urban-gap.it", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "VALLE 3.0", "link": "https://www.valle3.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "winwinoffice", "link": "https://www.winwinoffice.eu", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Direct Media Kres", "link": "https://www.directmedia.bg", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Havas Group Bulgaria", "link": "https://havas.bg", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Media Club", "link": "https://mediaclub-bg.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Next DC", "link": "https://next-dc.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Nitram Communications", "link": "https://nitram.bg", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Noble Graphics", "link": "https://noblegraphics.eu", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "New Moment", "link": "https://www.newmoment.bg", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "proof.", "link": "https://agencyproof.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Publicis Groupe Bulgaria", "link": "https://www.publicisgroupe.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "The Smarts", "link": "http://www.thesmarts.eu", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "All Channels Communication", "link": "https://www.all-channels.com", "status": "review", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Knoway", "link": "https://knoway.eu", "status": "rejected", "reason": "skipped by agent: Website is only a logo and a slogan, with no information on the work or the office.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Wavemaker Sofia", "link": "https://wavemakerglobal.com", "status": "rejected", "reason": "skipped by agent: No official page confirms a Sofia office: the global site shows no Bulgaria entry in its office list and wmbulgaria.bg has a certificate error.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "MAG Advertising", "link": "http://mag.bg", "status": "rejected", "reason": "skipped by agent: Website down (HTTP 500).", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Proximity Sofia", "link": "https://proximitysofia.com", "status": "rejected", "reason": "skipped by agent: Official site shows only the agency name, so its work and office could not be checked.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "OM Group", "link": "https://omgroup.net", "status": "rejected", "reason": "skipped by agent: Official site shows only the group name and a one-line slogan: no Sofia office and no description of the work could be verified.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "EssenceMediacom Sofia", "link": "https://www.essencemediacom.com", "status": "rejected", "reason": "skipped by agent: Official site lists one office in Bulgaria but shows no city or address, so a Sofia office could not be verified.", "run_id": "51340361406", "date": "2026-12-23"}
+{"company": "Media Direction", "link": "https://www.mediadirection.bg", "status": "rejected", "reason": "skipped by agent: Official site shows only the logo and a Sofia address: the company's work could not be verified from an official page.", "run_id": "51340361406", "date": "2026-12-23"}
