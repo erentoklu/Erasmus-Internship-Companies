@@ -1508,3 +1508,33 @@
 {"company": "Takaneo", "link": "https://www.takaneo.lu", "status": "rejected", "reason": "skipped by agent: Official website blocks automated access (HTTP 403 and a verification screen), so details could not be checked.", "run_id": "51281008417", "date": "2026-12-23"}
 {"company": "The Funky Monkey", "link": "https://thefunkymonkey.agency", "status": "rejected", "reason": "skipped by agent: Website returns no readable content, so nothing could be checked on the official site.", "run_id": "51281008417", "date": "2026-12-23"}
 {"company": "Accent Aigu", "link": "https://accentaigu.lu", "status": "rejected", "reason": "skipped by agent: Website blocks automated access (HTTP 403 and verification page), so it could not be checked. Worth a manual look.", "run_id": "51281008417", "date": "2026-12-23"}
+{"company": "Claudia Eustergerling Design", "link": "https://www.eustergerling.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Adoraweb", "link": "https://adoraweb.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "At Architecture", "link": "https://www.atarchitecture.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Architectes Perry Weber et Associés", "link": "https://perry-weber.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Architecture + Aménagement", "link": "https://www.a-a.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Architecture et Environnement", "link": "https://www.archi-env.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "ARCO Architecture Company", "link": "https://arco.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Atelier B Architectes", "link": "https://www.atelierb.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Dagli Atelier d Architecture", "link": "https://dagli.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Ballinipitt Architectes Urbanistes", "link": "https://www.ballinipitt.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Belvedere Architecture", "link": "https://www.belvedere.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Beng Architectes Associes", "link": "https://www.beng.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Bruck + Weckerle Architekten", "link": "https://bruck-weckerle.com", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "CBA Architects", "link": "https://cba.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "COCA Christiansen Oberweis Cardoso Architects", "link": "https://coca.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Decker, Lammar et Associes", "link": "https://www.architect.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "DWA Architectes", "link": "https://dwa.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Fabeck Architectes", "link": "https://www.fabeckarchitectes.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Heisbourg Strotz Architectes", "link": "https://hsa.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "iPlan by Marc Gubbini Architectes", "link": "https://iplan.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Jim Clemes Associates", "link": "https://jimclemes.com", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Metaform", "link": "https://www.metaform.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Paul Bretz Architectes", "link": "https://www.paulbretz.com", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Romain Hoffmann Architectes et Urbanistes", "link": "https://rhau.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Schemel Wirtz Architectes Associes", "link": "https://swaa.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Schumacher Schmiz Architectes", "link": "https://splus.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "STDM", "link": "https://stdm.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Tetra Kayser Associes", "link": "https://www.tetra.lu", "status": "review", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Georges Reuter Architectes", "link": "", "status": "rejected", "reason": "skipped by agent: Website does not load: gra.lu has a certificate hostname mismatch and http://www.gra.lu returns 404. Worth retrying later.", "run_id": "51282109162", "date": "2026-12-23"}
+{"company": "Jean Petit Architectes", "link": "", "status": "rejected", "reason": "skipped by agent: Official site jean-petit.lu loads only its menu, with no office address, contacts or description to verify. Directory listings show an office in Luxembourg City; worth a manual check", "run_id": "51282109162", "date": "2026-12-23"}
