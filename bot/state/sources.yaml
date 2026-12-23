@@ -262,10 +262,10 @@ sources:
   sector: ARCHITECTURE
   status: partial
   added: '2026-12-22'
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 320
-  harvested: 35
-  notes: 35 larger studios added from the single page of 308 links. More studios remain, skip sole architects and broken links
+  harvested: 89
+  notes: 19 more studios added after checking their sites. More studios remain, skip sole architects and broken links
 - url: https://ie.architectsdeclare.com
   name: Irish Architects Declare Signatories
   country: Ireland
@@ -469,13 +469,12 @@ sources:
   name: Hellenic Film Commission Production Companies
   country: Greece
   sector: MEDIA, CREATIVE
-  status: todo
+  status: partial
   added: '2026-12-23'
+  updated: '2026-12-23'
   estimated_companies: 160
-  harvested: 0
-  notes: Static HTML, pages /production-company/page/N/ up to 11. Profiles /production-company/slug/ show the company website
-    and e-mail (page.py --links). A few entries are individuals, skip them. More service companies (post-production, VFX,
-    animation) by category from /industry-directory/.
+  harvested: 39
+  notes: pages 1 to 3 of 11 done, pages 4 to 11 left for a later run
 - url: https://art-athina.gr
   name: Art Athina 2026 Participating Galleries
   country: Greece
