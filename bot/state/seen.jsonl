@@ -1438,3 +1438,43 @@
 {"company": "Donaldson", "link": "", "status": "rejected", "reason": "skipped by agent: donaldson.hu does not resolve and no official page confirming a Hungarian office was found.", "run_id": "51241747527", "date": "2026-12-23"}
 {"company": "Dreamrise Studios", "link": "https://dreamrise.ai", "status": "rejected", "reason": "skipped by agent: Website shows only the company name; activity and office location could not be checked.", "run_id": "51241747527", "date": "2026-12-23"}
 {"company": "Gentlemen’s", "link": "https://lancaric.me", "status": "rejected", "reason": "skipped by agent: Website is the personal page of an independent user acquisition consultant, not a company.", "run_id": "51241747527", "date": "2026-12-23"}
+{"company": "Noise Artillery", "link": "https://www.noiseartillery.sk", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Outerra", "link": "https://www.outerra.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Playlytix", "link": "https://playlytix.gg", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Publicis Play", "link": "https://publicisgroupe.media/publicis-play/", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Rembrosoft", "link": "https://rembrosoft.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Retry Games", "link": "https://www.retrygames.sk", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "STUDIO 727", "link": "https://www.727.sk", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "SuperScale", "link": "https://superscale.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "TuuT", "link": "https://www.tuut.games", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "VIVUGA", "link": "https://vivuga.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Webnetic", "link": "https://webnetic.sk", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "WildRealm", "link": "https://wildrealm.ai", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Linnet Solutions", "link": "https://www.linnetsolutions.eu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Relicvar", "link": "https://relicvar.ro", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Sabot", "link": "https://galeria-sabot.ro", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "/SAC", "link": "https://sacbucharest.squarespace.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Sandwich Gallery", "link": "https://www.sandwichgallery.ro", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Himera", "link": "https://himera.ro", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Early Sun Games", "link": "https://www.earlysungames.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Binsfeld", "link": "https://binsfeld.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Vanksen", "link": "https://www.vanksen.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Fluo", "link": "https://www.fluo.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Adwire", "link": "https://www.adwire.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "marcwilmes.com", "link": "https://marcwilmes.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Mikado", "link": "https://www.mikado.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Brain and More", "link": "https://www.brain.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Vous Agency", "link": "https://vous.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Studio Blomst", "link": "https://studioblomst.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "OneArc", "link": "https://onearc.com", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "e-connect", "link": "https://www.e-connect.lu", "status": "review", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Poetic", "link": "", "status": "rejected", "reason": "skipped by agent: One-founder game studio working with freelancers; no office location on the official site.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Quiet Little Feet", "link": "", "status": "rejected", "reason": "skipped by agent: Two-person husband-and-wife studio; press release is dated Pecs, Hungary, and no office is given on the official site.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Ronge Games", "link": "", "status": "rejected", "reason": "skipped by agent: One-person label of a technical artist, unlikely to host interns.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Solo Gallery", "link": "", "status": "rejected", "reason": "skipped by agent: Website soloprojectspace.com shows a hosting suspended page.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "1mp", "link": "", "status": "rejected", "reason": "skipped by agent: Venue of the Eforie Colorat summer festival; no own website found.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Atelier 35", "link": "", "status": "rejected", "reason": "skipped by agent: Gallery website atelier35.eu does not load; atelier35.ro is an unrelated architecture studio.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Etaj", "link": "", "status": "rejected", "reason": "skipped by agent: No working own website found for the ETAJ artist-run space in Bucharest (etajartistrunspace.com loads as an empty page).", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Pharmakon", "link": "", "status": "rejected", "reason": "skipped by agent: No own website found for Pharmakon Gallery in Bucharest, only exhibition listings; pharmakon.ro is an unrelated medical portal.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "S.L.S.R.L.", "link": "", "status": "rejected", "reason": "skipped by agent: No own website found for this new Bucharest gallery.", "run_id": "51242778956", "date": "2026-12-23"}
+{"company": "Alien Pixel Studios", "link": "", "status": "rejected", "reason": "skipped by agent: No usable company website: alienpixelstudios.com now carries online casino articles and no contacts.", "run_id": "51242778956", "date": "2026-12-23"}

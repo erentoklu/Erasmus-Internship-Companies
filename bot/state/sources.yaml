@@ -446,3 +446,23 @@ sources:
     phone and often a personal e-mail, but those checked had no website link, so domains must be found and verified. E-mail
     domain can be a hint. office@filmcommission.sk is not the company's. Facilities and services at /223-en/facilities-and-services/
     is a further list
+- url: https://www.guideoai.lu/offices/architects-2026
+  name: OAI References Guide 2026 Architects (Luxembourg)
+  country: Luxembourg
+  sector: ARCHITECTURE
+  status: partial
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 115
+  harvested: 31
+  notes: 31 larger offices taken from first list page. Websites are plain text on profile pages. More offices and pages remain
+- url: https://www.markcom.lu/fr/communaute/agences-membres
+  name: MarkCom Luxembourg Communication Agencies Directory
+  country: Luxembourg
+  sector: MEDIA, CREATIVE, DESIGN
+  status: done
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 43
+  harvested: 42
+  notes: 43 member agencies on one page, websites resolved from profiles, 1 duplicate
