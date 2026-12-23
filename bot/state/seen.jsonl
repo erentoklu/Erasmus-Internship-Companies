@@ -1641,3 +1641,38 @@
 {"company": "Tinerasoft", "link": "https://tinerasoft.net", "status": "rejected", "reason": "skipped by agent: One-person studio according to its About page, which also says messages may not get a reply; not suited to hosting an intern.", "run_id": "51287609777", "date": "2026-12-23"}
 {"company": "Gamechuck", "link": "https://game-chuck.com", "status": "rejected", "reason": "skipped by agent: Website shows only a maintenance notice on 2026-12-23; the company appears to be a Zagreb game studio, so it may be worth checking again later.", "run_id": "51287609777", "date": "2026-12-23"}
 {"company": "Binx Games", "link": "https://www.binx.games", "status": "rejected", "reason": "skipped by agent: Looks inactive: the Fina and FinInfo registry pages list Binx Interactive d.o.o. (Zagreb) as deleted, and the website footer is dated 2022.", "run_id": "51287609777", "date": "2026-12-23"}
+{"company": "Benveniste Contemporary", "link": "https://www.benveniste.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Galeria BAT", "link": "https://www.galeriabat.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Galeria Alvaro Alcazar", "link": "https://galeriaalvaroalcazar.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Maisterra", "link": "https://maisterra.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "F2 Galeria", "link": "https://www.f2galeria.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Jose de la Mano", "link": "https://josedelamano.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Prats Nogueras Blanchard", "link": "https://www.pratsnoguerasblanchard.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Galeria Fernandez-Braso", "link": "https://galeriafernandez-braso.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Galeria Cayon", "link": "https://galeriacayon.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Camara Oscura", "link": "https://camaraoscura.net", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Visoid", "link": "https://www.visoid.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Visual360", "link": "https://www.visual360.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Symetri", "link": "https://www.symetri.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Loopfront", "link": "https://www.loopfront.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Attensi", "link": "https://attensi.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "NORBIT", "link": "https://norbit.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "sensiBel", "link": "https://sensibel.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Dory", "link": "https://www.dorysign.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Aquastructures", "link": "https://aquastructures.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Element Logic", "link": "https://www.elementlogic.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Hive Autonomy", "link": "https://hiveautonomy.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Saro Robotics", "link": "https://www.sarorobotics.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Spur Robotics", "link": "https://spur.inc", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Alva Technologies", "link": "https://www.alva.as", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Photoncycle", "link": "https://www.photoncycle.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Polynor", "link": "https://www.polynor.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Camina City", "link": "https://www.caminacity.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Installer.com", "link": "https://installer.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Evolys", "link": "https://evolys.no", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Casado Santapau", "link": "https://www.casadosantapau.com", "status": "review", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Brandpad", "link": "", "status": "rejected", "reason": "skipped by agent: No office address on the official site. A third-party source reports that BrandMaster acquired the company in 2022.", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Superside", "link": "https://www.superside.com", "status": "rejected", "reason": "skipped by agent: No office in Norway found on the official site; careers page says the company is fully remote and the structured address is in the US.", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Disruptive Engineering", "link": "", "status": "rejected", "reason": "skipped by agent: Website down: dengineering.no does not resolve.", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Nordiq Products", "link": "https://www.nordiqproducts.com", "status": "rejected", "reason": "skipped by agent: Website does not load (HTTP 429 on repeated attempts), so nothing could be checked.", "run_id": "51290418505", "date": "2026-12-23"}
+{"company": "Waveray", "link": "https://www.waveray.no", "status": "rejected", "reason": "skipped by agent: One-page site with a single sentence about grid condition monitoring; no office location and no shared mailbox.", "run_id": "51290418505", "date": "2026-12-23"}

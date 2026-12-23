@@ -71,13 +71,12 @@ sources:
   name: Oslo Science Park - Companies
   country: Norway
   sector: Technology, Life science
-  status: todo
+  status: done
   added: '2026-12-21'
+  updated: '2026-12-23'
   estimated_companies: 300
-  harvested: 0
-  notes: 'The company list (filter by industry, alphabetical) appears to be loaded by JavaScript: the fetched HTML shows only
-    news. Profile pages follow the pattern /en/company/slug (for example /en/company/oslotech). Check for a JSON endpoint
-    or use the Norwegian version /no/. Over 300 organisations, including 190 startups.'
+  harvested: 341
+  notes: read from Next.js JSON data, picked 30 design media and engineering companies for backlog
 - url: https://www.imirt.ie/directory/about
   name: Imirt Irish Game Developers Directory
   country: Ireland
@@ -189,12 +188,12 @@ sources:
   name: Arte Madrid Gallery Association Members
   country: Spain
   sector: ART GALLERY
-  status: partial
+  status: done
   added: '2026-12-22'
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   estimated_companies: 65
-  harvested: 80
-  notes: added through Cayon, 10 left on the same page from Casado Santapau to Fernandez-Braso
+  harvested: 171
+  notes: full page rechecked by domain, 11 more added, last entry Fernandez-Braso, no further pages seen
 - url: https://www.cartoonitalia.it/associati
   name: Cartoon Italia Animation Producers Members
   country: Italy
