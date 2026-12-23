@@ -170,9 +170,9 @@ sources:
   added: '2026-12-22'
   updated: '2026-12-23'
   estimated_companies: 200
-  harvested: 434
-  notes: 20 more producers added from A to F and I to K. A few entries still new, mostly G to Z and ones with only an email
-    address as website.
+  harvested: 893
+  notes: 25 more added from G to Z. What is left is mostly entries with only an email address or no website, plus a few doubtful
+    personal or unrelated links
 - url: https://iideassociation.com/associazione/soci
   name: IIDEA Italian Video Game Association Members
   country: Italy
@@ -587,3 +587,23 @@ sources:
   harvested: 0
   notes: Static single page, logo links without names straight to agency websites (page.py --links). Overlaps a little with
     BACA (All Channels, Distinkt, Publicis). Check that older http sites still work.
+- url: https://apfi.fi/tuotantoyhtioille/jasenlista
+  name: APFI Audiovisual Producers Finland Members
+  country: Finland
+  sector: MEDIA, CREATIVE
+  status: partial
+  added: '2026-12-23'
+  updated: '2026-12-23'
+  estimated_companies: 130
+  harvested: 20
+  notes: added 20 of about 110 members, rest left for a later run, link text has a Katso lisaa suffix
+- url: https://playfinland.fi/studios
+  name: PlayFinland Finnish Game Studio Profiles
+  country: Finland
+  sector: MEDIA, CREATIVE
+  status: todo
+  added: '2026-12-23'
+  estimated_companies: 50
+  harvested: 0
+  notes: Static. About 50 profile pages /studios/slug (page.py --links); each profile links the studio website as the external
+    link after Studio Profiles. Check that studios still operate.

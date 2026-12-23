@@ -1842,3 +1842,33 @@
 {"company": "Pepe Gimeno", "link": "https://www.pepegimeno.com/es", "status": "rejected", "reason": "skipped by agent: Personal website of an individual designer and artist showing a biography and artworks; no studio team or general mailbox found.", "run_id": "51299985292", "date": "2026-12-23"}
 {"company": "SUC Estudio", "link": "http://www.sucestudio.com", "status": "rejected", "reason": "skipped by agent: Office city could not be confirmed on the official site, which shows only a temporary landing page.", "run_id": "51299985292", "date": "2026-12-23"}
 {"company": "Media Publikum", "link": "https://www.media-publikum.si", "status": "rejected", "reason": "skipped by agent: Website shows no readable content (title and description only), so the office location and contacts could not be checked on the official site.", "run_id": "51299985292", "date": "2026-12-23"}
+{"company": "GK Media Studios", "link": "https://www.gkmediastudios.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Glass Knight", "link": "https://glassknightdigital.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Great Island Productions", "link": "https://www.greatislandproductions.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Hudsucker Media", "link": "https://www.hudsuckermedia.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Idiosync Films", "link": "https://idiosyncfilms.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Maxfilms", "link": "https://www.maxfilms.ie", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "MHK Productions", "link": "https://www.mhkproductions.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "New Departures Media", "link": "https://newdeparturesmedia.ie", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Nova Productions", "link": "https://www.novaproductionsireland.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Red Hopper Films", "link": "https://www.redhopperfilms.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "SoFFt Productions", "link": "https://www.sofftproductions.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "The Film Fountain", "link": "https://thefilmfountain.ie", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "The Tenth Man", "link": "https://thetenthman.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Tile Media", "link": "https://www.tilemedia.ie", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Tranza Studios", "link": "https://www.tranzastudios.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Tua Films", "link": "https://www.tuafilms.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Up On Blue Bridge Productions", "link": "https://www.uponbluebridgeproductions.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Vibrant", "link": "https://www.vibrant.ie", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Angel Films", "link": "https://angelfilms.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Anima Vitae", "link": "https://anima.fi", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Animagency", "link": "https://www.animagency.fi", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Art Films Production", "link": "https://www.artfilmsproduction.com/en/", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Newgrange Pictures", "link": "https://www.newgrangepictures.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Pale Rebel Productions", "link": "https://www.palerebelproductions.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Prelude Content", "link": "https://www.preludecontent.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "WaveWalker Films", "link": "https://www.wavewalkerfilms.com", "status": "review", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Pure Divilment Pictures", "link": "", "status": "rejected", "reason": "skipped by agent: Website shows only the company name and a short meta description; no contacts, and the location could not be confirmed outside the directory.", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Roisin Dearg Productions", "link": "", "status": "rejected", "reason": "skipped by agent: Website is an empty placeholder; the directory profile suggests a one-person producing, lighting and equipment rental service.", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Straywave Media", "link": "https://www.straywave.com", "status": "rejected", "reason": "skipped by agent: Website does not load (domain does not resolve) and a search found no other official site.", "run_id": "51301789336", "date": "2026-12-23"}
+{"company": "Akka Creative", "link": "https://www.akkacreative.fi", "status": "rejected", "reason": "skipped by agent: One-person producer and consultancy business; website still has placeholder text and no shared mailbox.", "run_id": "51301789336", "date": "2026-12-23"}
