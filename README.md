@@ -12,7 +12,7 @@ Search by country and field, save the companies you like and write to them with 
 
 <!-- internerasmus-readme:start: written every week from the company list, edits here are overwritten -->
 
-**1,813 companies**, last updated on 22 December 2026.
+**1,813 companies**, last updated on 29 December 2026.
 
 **By country:** [Germany](https://internerasmus.com/internships/germany/) (718) · [Netherlands](https://internerasmus.com/internships/netherlands/) (421) · [Poland](https://internerasmus.com/internships/poland/) (227) · [Portugal](https://internerasmus.com/internships/portugal/) (83) · [United Kingdom](https://internerasmus.com/internships/united-kingdom/) (74) · [Italy](https://internerasmus.com/internships/italy/) (41) · [Spain](https://internerasmus.com/internships/spain/) (41) · [France](https://internerasmus.com/internships/france/) (31) · [Switzerland](https://internerasmus.com/internships/switzerland/) (26) · [Austria](https://internerasmus.com/internships/austria/) (15) · [Belgium](https://internerasmus.com/internships/belgium/) (10) · [Türkiye](https://internerasmus.com/internships/turkiye/) (10) · [Sweden](https://internerasmus.com/internships/sweden/) (7) · [Czechia](https://internerasmus.com/internships/czechia/) (5)
 
